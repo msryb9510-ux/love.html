@@ -4,173 +4,411 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>باقة عافية لقلبك</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       min-height: 100vh;
-      background-color: #fff5f7;
+      background: linear-gradient(165deg, #fff5f7 0%, #fff9f2 60%, #fef0ec 100%);
       color: #4a2c38;
-      font-family: Tahoma, Arial, sans-serif;
+      font-family: 'Cairo', sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 18px;
+      padding: 20px 14px;
+      overflow-x: hidden;
     }
-    .box {
+
+    .page-wrapper {
       width: 100%;
-      max-width: 420px;
-      background: #ffffff;
-      border: 1px solid #f0c4d0;
-      border-radius: 24px;
-      padding: 24px 18px;
+      max-width: 440px;
       text-align: center;
-      box-shadow: 0 12px 30px rgba(181, 69, 96, 0.12);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(212, 114, 138, 0.22);
+      border-radius: 30px;
+      padding: 28px 18px 26px;
+      box-shadow: 0 20px 50px rgba(185, 87, 112, 0.12);
     }
-    h1 { color: #b54560; font-size: 1.4rem; margin-bottom: 6px; }
-    .sub { color: #7c5866; font-size: 0.9rem; margin-bottom: 10px; }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #b54560;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #7c5866;
+      margin-bottom: 12px;
+    }
+
     .counter {
       display: inline-block;
       background: #ffe8ee;
       color: #a63d57;
-      font-weight: bold;
-      font-size: 0.85rem;
-      padding: 4px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 4px 16px;
       border-radius: 999px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(181, 69, 96, 0.2);
     }
-    .bouquet {
-      background: #fff0f4;
-      border: 1px solid #f5ced9;
-      border-radius: 22px;
-      padding: 18px 12px;
-      margin-bottom: 14px;
+
+    .bouquet-stage {
+      position: relative;
+      width: 290px;
+      height: 315px;
+      margin: 0 auto 10px;
     }
-    .roses-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 14px;
+
+    .wrap-back {
+      position: absolute;
+      bottom: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 224px;
+      height: 205px;
+      background: linear-gradient(180deg, #ffe2ea 0%, #f8c8d6 100%);
+      clip-path: polygon(0% 18%, 50% 0%, 100% 18%, 74% 100%, 26% 100%);
+      border-radius: 16px;
+      z-index: 1;
     }
+
+    .leaf {
+      position: absolute;
+      width: 36px;
+      height: 62px;
+      background: linear-gradient(135deg, #9ec49b, #7ba677);
+      border-radius: 0 100% 0 100%;
+      z-index: 2;
+    }
+
+    .leaf.l1 { top: 96px; left: 40px; transform: rotate(-48deg); }
+    .leaf.l2 { top: 96px; right: 40px; transform: rotate(48deg) scaleX(-1); }
+    .leaf.l3 { top: 44px; left: 96px; transform: rotate(-22deg); }
+    .leaf.l4 { top: 44px; right: 96px; transform: rotate(22deg) scaleX(-1); }
+
     .rose-btn {
-      width: 92px;
-      padding: 10px 6px;
-      border: 2px solid #f2c2cf;
-      border-radius: 18px;
-      background: #ffffff;
-      cursor: pointer;
-      font-family: inherit;
-      color: #8f344b;
-      font-weight: bold;
-    }
-    .rose-btn.special {
-      background: #ffe4eb;
-      border-color: #c94a6a;
-      color: #8f1d35;
-    }
-    .rose-btn.opened {
-      border-color: #4caf50;
-      background: #f4fbf5;
-    }
-    .rose-emoji { font-size: 28px; display: block; margin-bottom: 4px; }
-    .ribbon {
-      display: inline-block;
-      background: #8f1d35;
-      color: #fff;
-      font-size: 0.85rem;
-      font-weight: bold;
-      padding: 6px 22px;
-      border-radius: 999px;
-    }
-    .msg-box {
-      display: none;
-      background: #fff9f5;
-      border: 1px solid #e7b5c3;
-      border-radius: 18px;
-      padding: 16px;
-      text-align: center;
-      margin-top: 12px;
-    }
-    .msg-box.show { display: block; }
-    .msg-title { color: #a63d57; font-weight: bold; margin-bottom: 8px; font-size: 1rem; }
-    .msg-text { color: #4a2c38; font-size: 0.94rem; line-height: 1.8; white-space: pre-line; margin-bottom: 12px; }
-    .close-btn {
-      background: #b54560;
-      color: #fff;
+      position: absolute;
       border: none;
-      padding: 7px 20px;
-      border-radius: 999px;
+      background: none;
       cursor: pointer;
-      font-family: inherit;
-      font-weight: bold;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .rose-btn:hover {
+      transform: scale(1.1);
+      z-index: 6;
+    }
+
+    .rose-btn.r1 { top: 112px; left: 32px; }
+    .rose-btn.r2 { top: 112px; right: 32px; }
+    .rose-btn.r3 { top: 38px; left: 66px; }
+    .rose-btn.r4 { top: 38px; right: 66px; }
+    .rose-btn.r5 { top: 82px; left: 50%; transform: translateX(-50%); z-index: 5; }
+    .rose-btn.r5:hover { transform: translateX(-50%) scale(1.1); }
+
+    .rose-icon {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+      position: relative;
+    }
+
+    .rose-btn.r5 .rose-icon {
+      width: 74px;
+      height: 74px;
+      font-size: 38px;
+      background: radial-gradient(circle at 35% 30%, #d94a64, #8f1d35);
+      box-shadow: 0 10px 24px rgba(143, 29, 53, 0.35);
+    }
+
+    .rose-btn.r1 .rose-icon,
+    .rose-btn.r4 .rose-icon {
+      background: radial-gradient(circle at 35% 30%, #fff7f0, #f5d8c8);
+    }
+
+    .rose-btn.r2 .rose-icon,
+    .rose-btn.r3 .rose-icon {
+      background: radial-gradient(circle at 35% 30%, #ffcbd8, #e6829d);
+    }
+
+    .day-tag {
+      margin-top: 4px;
+      background: rgba(255, 255, 255, 0.94);
+      color: #8f344b;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 1px 8px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .rose-btn.opened .rose-icon::after {
+      content: "✓";
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 22px;
+      height: 22px;
+      background: #4caf50;
+      color: #fff;
+      font-size: 12px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #fff;
+    }
+
+    .wrap-front {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 196px;
+      height: 122px;
+      background: linear-gradient(135deg, #fffaf2 0%, #f5e6d8 100%);
+      clip-path: polygon(0% 0%, 50% 24%, 100% 0%, 72% 100%, 28% 100%);
+      z-index: 7;
+    }
+
+    .ribbon-wrap {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bow-knot {
+      width: 24px;
+      height: 24px;
+      background: #7c1f35;
+      border-radius: 50%;
+      position: relative;
+      z-index: 2;
+    }
+
+    .bow-wing {
+      position: absolute;
+      width: 40px;
+      height: 28px;
+      background: linear-gradient(135deg, #992943, #6e182c);
+      border-radius: 50%;
+      top: -2px;
+    }
+
+    .bow-wing.left { right: 15px; transform: rotate(-16deg); }
+    .bow-wing.right { left: 15px; transform: rotate(16deg); }
+
+    .bow-tail {
+      position: absolute;
+      width: 16px;
+      height: 42px;
+      background: #7c1f35;
+      top: 14px;
+      border-radius: 4px;
+    }
+
+    .bow-tail.left { right: 12px; transform: rotate(22deg); }
+    .bow-tail.right { left: 12px; transform: rotate(-22deg); }
+
+    .hint-text {
+      font-size: 0.85rem;
+      color: #8c6674;
+      margin-top: 8px;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 30, 41, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: #fffaf5;
+      border: 1px solid rgba(181, 69, 96, 0.25);
+      border-radius: 26px;
+      padding: 26px 22px 22px;
+      text-align: center;
+      box-shadow: 0 24px 55px rgba(80, 30, 45, 0.25);
+    }
+
+    .modal-rose {
+      font-size: 42px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #a63d57;
+      margin-bottom: 12px;
+    }
+
+    .modal-message {
+      font-size: 0.98rem;
+      color: #4a2c38;
+      line-height: 1.85;
+      margin-bottom: 20px;
+      white-space: pre-line;
+    }
+
+    .close-btn {
+      background: linear-gradient(135deg, #c95673, #a63d57);
+      color: #ffffff;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 999px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <div class="box">
+  <main class="page-wrapper">
     <h1>باقتك يا حبيبتي</h1>
-    <p class="sub">اضغطي عالوردات.. كل يوم بمرضك إلك وردة ورسالة</p>
+    <p class="subtitle">اضغطي عالوردات.. كل يوم بمرضك إلك وردة ورسالة</p>
     <div class="counter" id="counter">0 من 5</div>
 
-    <div class="bouquet">
-      <div class="roses-row">
-        <button class="rose-btn" onclick="openRose(0)"><span class="rose-emoji">🪷</span>يوم ١</button>
-        <button class="rose-btn" onclick="openRose(1)"><span class="rose-emoji">🌸</span>يوم ٢</button>
-        <button class="rose-btn" onclick="openRose(2)"><span class="rose-emoji">🌷</span>يوم ٣</button>
-        <button class="rose-btn" onclick="openRose(3)"><span class="rose-emoji">🌼</span>يوم ٤</button>
-        <button class="rose-btn special" onclick="openRose(4)"><span class="rose-emoji">🌹</span>يوم ٥</button>
+    <div class="bouquet-stage">
+      <div class="wrap-back"></div>
+
+      <div class="leaf l1"></div>
+      <div class="leaf l2"></div>
+      <div class="leaf l3"></div>
+      <div class="leaf l4"></div>
+
+      <button class="rose-btn r1" onclick="openRose(0)" aria-label="وردة اليوم الأول">
+        <div class="rose-icon">🪷</div>
+        <span class="day-tag">يوم ١</span>
+      </button>
+
+      <button class="rose-btn r2" onclick="openRose(1)" aria-label="وردة اليوم الثاني">
+        <div class="rose-icon">🌸</div>
+        <span class="day-tag">يوم ٢</span>
+      </button>
+
+      <button class="rose-btn r3" onclick="openRose(2)" aria-label="وردة اليوم الثالث">
+        <div class="rose-icon">🌷</div>
+        <span class="day-tag">يوم ٣</span>
+      </button>
+
+      <button class="rose-btn r4" onclick="openRose(3)" aria-label="وردة اليوم الرابع">
+        <div class="rose-icon">🌼</div>
+        <span class="day-tag">يوم ٤</span>
+      </button>
+
+      <button class="rose-btn r5" onclick="openRose(4)" aria-label="وردة اليوم الخامس">
+        <div class="rose-icon">🌹</div>
+        <span class="day-tag">يوم ٥</span>
+      </button>
+
+      <div class="wrap-front"></div>
+
+      <div class="ribbon-wrap">
+        <div class="bow-wing left"></div>
+        <div class="bow-wing right"></div>
+        <div class="bow-tail left"></div>
+        <div class="bow-tail right"></div>
+        <div class="bow-knot"></div>
       </div>
-      <div class="ribbon">🎀 باقة ما بتدبل</div>
     </div>
 
-    <div class="msg-box" id="msgBox">
-      <div class="msg-title" id="msgTitle"></div>
-      <div class="msg-text" id="msgText"></div>
-      <button class="close-btn" onclick="closeMsg()">إغلاق</button>
+    <p class="hint-text">باقة ورد ما بتدبل.. متل محبتي إلك</p>
+  </main>
+
+  <div class="modal-overlay" id="modal" onclick="closeModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <span class="modal-rose" id="modalRose">🌹</span>
+      <h2 class="modal-title" id="modalTitle">اليوم الأول</h2>
+      <p class="modal-message" id="modalMessage"></p>
+      <button class="close-btn" onclick="closeModal()">رجوع للباقة</button>
     </div>
   </div>
 
   <script>
-    var roses = [
+    const roses = [
       {
+        icon: "🪷",
         title: "الوردة الأولى — اليوم الأول",
-        text: "ما على قلبك شر يا حبيبتي.\nاليوم أول يوم بهالوعكة، بس بدي إياك تعرفي إنك مو لحالك، قلبي معك وعم يدعيلك بكل لحظة.\nارتاحي ونامي منيح وبإذن الله بتعدي على خير."
+        message: "ما على قلبك شر يا حبيبتي.\nاليوم أول يوم بهالوعكة، بس بدي إياك تعرفي إنك مو لحالك، قلبي معك وعم يدعيلك بكل لحظة.\nارتاحي ونامي منيح وبإذن الله بتعدي على خير."
       },
       {
+        icon: "🌸",
         title: "الوردة الثانية — اليوم الثاني",
-        text: "أجر وعافية يا روحي.\nلا تستعجلي، خدي وقتك بالراحة واشربي شي دافي وخدي دواك بوقته.\nضحكتك عندي بالدنيا كلها، وإن شاء الله بتردلك عافيتك شوي شوي."
+        message: "أجر وعافية يا روحي.\nلا تستعجلي، خدي وقتك بالراحة واشربي شي دافي وخدي دواك بوقته.\nضحكتك عندي بالدنيا كلها، وإن شاء الله بتردلك عافيتك شوي شوي."
       },
       {
+        icon: "🌷",
         title: "الوردة الثالثة — اليوم الثالث",
-        text: "يا ريت الوجع عندي ولا عندك.\nيمكن اليوم لسا حاسة بشوية تعب، بس تذكري إنو هالفترة مؤقتة ورح تخلص.\nخلي بالك من حالك، ولا تفكري بشي يزعلك أو يشغل بالك."
+        message: "يا ريت الوجع عندي ولا عندك.\nيمكن اليوم لسا حاسة بشوية تعب، بس تذكري إنو هالفترة مؤقتة ورح تخلص.\nخلي بالك من حالك، ولا تفكري بشي يزعلك أو يشغل بالك."
       },
       {
+        icon: "🌼",
         title: "الوردة الرابعة — اليوم الرابع",
-        text: "هانت يا عمري، إن شاء الله أحسن اليوم.\nقوتك وصبرك دايماً بيخلوني فخور فيكِ.\nبتستاهلي كل الدفا والراحة، وما بدي شوف غير الابتسامة راجعة لوجهك الحلو."
+        message: "هانت يا عمري، إن شاء الله أحسن اليوم.\nقوتك وصبرك دايماً بيخلوني فخور فيكِ.\nبتستاهلي كل الدفا والراحة، وما بدي شوف غير الابتسامة راجعة لوجهك الحلو."
       },
       {
+        icon: "🌹",
         title: "الوردة الحمراء — اليوم الخامس.. المميزة",
-        text: "هي الوردة الحمرا.. لأنك إنتِ الوحيدة يلي بتستاهلي أحلى ورد بالعالم وما بيدبل أبداً.\nإذا كان غيري بيجيب ورد بيدبل بأسبوع، فأنا جبتلك باقة تضل معك كل يوم وتذكّرك إني جنبك بكل تعبك قبل فرحك.\nالحمد لله عسلامتك مقدماً يا حبيبتي، الله لا يحرمني منك، وكل يوم بحبك أكتر من يلي قبله."
+        message: "هي الوردة الحمرا.. لأنك إنتِ الوحيدة يلي بتستاهلي أحلى ورد بالعالم وما بيدبل أبداً.\nإذا كان غيري بيجيب ورد بيدبل بأسبوع، فأنا جبتلك باقة تضل معك كل يوم وتذكّرك إني جنبك بكل تعبك قبل فرحك.\nالحمد لله عسلامتك مقدماً يا حبيبتي، الله لا يحرمني منك، وكل يوم بحبك أكتر من يلي قبله."
       }
     ];
-    var opened = {};
 
-    function openRose(i) {
-      var r = roses[i];
-      document.getElementById("msgTitle").textContent = r.title;
-      document.getElementById("msgText").textContent = r.text;
-      document.getElementById("msgBox").classList.add("show");
+    const openedSet = new Set();
 
-      opened[i] = true;
-      var btns = document.querySelectorAll(".rose-btn");
-      if (btns[i]) btns[i].classList.add("opened");
+    function openRose(index) {
+      const data = roses[index];
+      document.getElementById("modalRose").textContent = data.icon;
+      document.getElementById("modalTitle").textContent = data.title;
+      document.getElementById("modalMessage").textContent = data.message;
+      document.getElementById("modal").classList.add("show");
 
-      var count = Object.keys(opened).length;
-      document.getElementById("counter").textContent = count + " من 5";
+      if (!openedSet.has(index)) {
+        openedSet.add(index);
+        const btn = document.querySelectorAll(".rose-btn")[index];
+        btn.classList.add("opened");
+        document.getElementById("counter").textContent = `${openedSet.size} من ${roses.length}`;
+      }
     }
 
-    function closeMsg() {
-      document.getElementById("msgBox").classList.remove("show");
+    function closeModal() {
+      document.getElementById("modal").classList.remove("show");
     }
   </script>
 </body>
