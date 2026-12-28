@@ -182,13 +182,13 @@
       box-shadow: 0 0 12px rgba(255, 46, 108, 0.4);
     }
 
-    .dress-svg-box {
+    .dress-preview-img {
       width: 100%;
-      height: 90px;
+      height: 130px;
+      object-fit: cover;
+      border-radius: 10px;
       margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border: 1px solid rgba(255, 92, 141, 0.15);
     }
 
     .dress-name {
@@ -345,8 +345,8 @@
     }
 
     .dress-3d-pivot {
-      width: 240px;
-      height: 310px;
+      width: 260px;
+      height: 380px;
       position: relative;
       transform-style: preserve-3d;
       transition: transform 0.06s linear;
@@ -360,9 +360,10 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 26px;
-      background: radial-gradient(circle at 50% 30%, rgba(255, 92, 141, 0.16), rgba(20, 5, 12, 0.15));
-      border: 1px solid rgba(247, 198, 110, 0.25);
+      border-radius: 20px;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(247, 198, 110, 0.3);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
 
@@ -484,6 +485,7 @@
       خلصت أيام الأعذار، ورجعتي بكامل فتنتك. جهّزي حالك من هلق لليلة نار ما رح تنساها أبداً.
     </p>
 
+    <!-- مؤقت السهرة -->
     <div class="timer-box">
       <div class="timer-label" id="timerLabel">⏳ باقي على بداية سهرتنا (10:00 المسا)</div>
       <div class="timer-grid">
@@ -493,49 +495,31 @@
       </div>
     </div>
 
+    <!-- قسم اختيار الفستان -->
     <div class="dress-section">
       <div class="dress-title">💋 اختاري الفستان يلي رح تلبسيلي ياه الليلة:</div>
       <div class="dress-hint">اضغطي عالفستان ليعرضه بملء الشاشة وتفتليه من كل الجهات</div>
       <div class="dress-grid">
+        <!-- فستان 1 -->
         <div class="dress-card" onclick="openViewer(0)">
           <div class="dress-check">✓</div>
-          <div class="dress-svg-box">
-            <svg viewBox="0 0 100 120" width="100%" height="100%">
-              <path d="M50 15 L42 22 Q50 20 58 22 Z" fill="#d4af37" />
-              <path d="M38 24 C34 24 32 30 36 38 C39 44 42 42 50 45 C58 42 61 44 64 38 C68 30 66 24 62 24 C57 24 53 30 50 30 C47 30 43 24 38 24 Z" fill="#800a26" />
-              <path d="M36 38 C35 50 34 65 32 95 C45 99 55 99 68 95 C66 65 65 50 64 38 C58 42 42 42 36 38 Z" fill="#9e0f33" />
-              <path d="M40 50 Q50 56 60 50" stroke="#ff4d79" stroke-width="1.5" fill="none" />
-              <path d="M36 68 Q50 74 64 68" stroke="#ff4d79" stroke-width="1.5" fill="none" />
-            </svg>
-          </div>
+          <img class="dress-preview-img" src="archive_932f04_copy.jpg" style="object-position: 0% 0%;" alt="المخملي العنابي">
           <div class="dress-name">المخملي العنابي</div>
           <div class="dress-tagline">مثيرة وجريئة</div>
         </div>
 
+        <!-- فستان 2 -->
         <div class="dress-card" onclick="openViewer(1)">
           <div class="dress-check">✓</div>
-          <div class="dress-svg-box">
-            <svg viewBox="0 0 100 120" width="100%" height="100%">
-              <path d="M50 15 L42 22 Q50 20 58 22 Z" fill="#d4af37" />
-              <path d="M37 22 C34 22 31 32 36 40 C42 48 50 46 64 40 C69 32 66 22 63 22 C56 22 52 32 50 32 C48 32 44 22 37 22 Z" fill="#151518" />
-              <path d="M36 40 C35 52 34 68 31 100 C45 104 55 104 69 100 C66 68 65 52 64 40 Z" fill="#1c1c22" />
-              <path d="M38 52 C45 56 55 56 62 52" stroke="#d4af37" stroke-width="1" fill="none" />
-            </svg>
-          </div>
+          <img class="dress-preview-img" src="archive_932f04_copy.jpg" style="object-position: 50% 0%;" alt="الحرير الأسود">
           <div class="dress-name">الحرير الأسود</div>
           <div class="dress-tagline">قمة الجاذبية</div>
         </div>
 
+        <!-- فستان 3 -->
         <div class="dress-card" onclick="openViewer(2)">
           <div class="dress-check">✓</div>
-          <div class="dress-svg-box">
-            <svg viewBox="0 0 100 120" width="100%" height="100%">
-              <path d="M50 15 L42 22 Q50 20 58 22 Z" fill="#d4af37" />
-              <path d="M30 26 C30 26 40 28 50 32 C60 28 70 26 70 26 C66 36 62 42 50 44 C38 42 34 36 30 26 Z" fill="#084729" />
-              <path d="M34 38 C34 52 32 68 29 100 C45 103 55 103 71 100 C68 68 66 52 66 38 C58 43 42 43 34 38 Z" fill="#0c633a" />
-              <path d="M33 55 Q50 60 67 55" stroke="#129658" stroke-width="1.2" fill="none" />
-            </svg>
-          </div>
+          <img class="dress-preview-img" src="archive_932f04_copy.jpg" style="object-position: 100% 0%;" alt="الأخضر الزمردي">
           <div class="dress-name">الأخضر الزمردي</div>
           <div class="dress-tagline">سحر وأنوثة</div>
         </div>
@@ -573,7 +557,7 @@
     <div class="viewer-controls">
       <div class="angle-row">
         <button class="angle-btn active" id="btnFront" onclick="setAngle(0, 0, this)">الأمام</button>
-        <button class="angle-btn" id="btnSide" onclick="setAngle(75, 0, this)">الجنب</button>
+        <button class="angle-btn" id="btnSide" onclick="setAngle(80, 0, this)">الجنب</button>
         <button class="angle-btn" id="btnBack" onclick="setAngle(180, 0, this)">الخلف</button>
         <button class="angle-btn" id="btnAuto" onclick="toggleAutoSpin(this)">دوران ↻</button>
       </div>
@@ -599,24 +583,24 @@
         note: "اخترتِ المخملي العنابي 🍷؟ لون الإثارة والدلع.. الليلة رح تطلعي فيه بتجنني!",
         modalTitle: "خطة الليلة بالمخملي العنابي 😈🔥",
         modalText: "تجهّزي للمخملي العنابي 🍷\n\nلون دافئ ومثير وجريء لأقصى حد..\nرح تطلعي فيه أميرة ليلتي، وجهّزي حالك لأنو الشوق واصل حده ومستحيل أقاوم جمالك فيه!",
-        frontSvg: '<svg viewBox="0 0 140 190" width="88%" height="88%"><path d="M70 18 L56 30 Q70 26 84 30 Z" fill="#d4af37"/><path d="M46 34 C38 34 35 46 42 60 C48 70 56 68 70 72 C84 68 92 70 98 60 C105 46 102 34 94 34 C84 34 76 44 70 44 C64 44 56 34 46 34 Z" fill="#7c0824"/><path d="M42 60 C40 84 38 116 34 170 C58 178 82 178 106 170 C102 116 100 84 98 60 C84 68 56 68 42 60 Z" fill="#a81038"/><path d="M48 86 Q70 96 92 86" stroke="#ff6b94" stroke-width="2.5" fill="none"/><path d="M42 124 Q70 134 98 124" stroke="#ff6b94" stroke-width="2.5" fill="none"/></svg>',
-        backSvg: '<svg viewBox="0 0 140 190" width="88%" height="88%"><path d="M46 34 C38 34 35 46 42 60 L54 115 L34 170 C58 178 82 178 106 170 L86 115 L98 60 C105 46 102 34 94 34 L82 34 L76 110 L64 110 L58 34 Z" fill="#6b061e"/><path d="M52 52 L88 76 M88 52 L52 76 M50 84 L90 104 M90 84 L50 104" stroke="#f7c66e" stroke-width="2.4" stroke-linecap="round"/></svg>'
+        imgPosFront: "0% 0%",
+        imgPosBack: "0% 100%"
       },
       {
         name: "الحرير الأسود 🖤",
         note: "اخترتِ الحرير الأسود 🖤؟ قمة الجاذبية والجرأة.. رح تدوخيني فيه الليلة!",
         modalTitle: "خطة الليلة بالحرير الأسود 😈🔥",
         modalText: "تجهّزي للحرير الأسود 🖤\n\nالأسود دايماً بياخد العقل، فكيف لما يكون حرير ناعم عليكي؟\nالليلة رح تدوخي قلبي وتخليني عاجز قدام فتنتك وجاذبيتك، ناطر اللحظة على أحر من الجمر!",
-        frontSvg: '<svg viewBox="0 0 140 190" width="88%" height="88%"><path d="M48 26 L48 56 M92 26 L92 56" stroke="#d4af37" stroke-width="2.5"/><path d="M44 48 C38 48 36 62 44 74 C56 86 84 86 96 74 C104 62 102 48 96 48 C84 56 56 56 44 48 Z" fill="#18181d"/><path d="M44 74 C42 102 40 132 34 174 C58 180 82 180 106 174 C100 132 98 102 96 74 Z" fill="#26262f"/><path d="M46 106 Q70 116 94 106" stroke="#d4af37" stroke-width="1.6" fill="none"/></svg>',
-        backSvg: '<svg viewBox="0 0 140 190" width="88%" height="88%"><path d="M48 26 L48 58 M92 26 L92 58" stroke="#d4af37" stroke-width="2.5"/><path d="M44 54 C36 72 38 110 34 174 C58 180 82 180 106 174 C102 110 104 72 96 54 L82 64 L80 125 L60 125 L58 64 Z" fill="#121216"/><line x1="70" y1="62" x2="70" y2="174" stroke="#d4af37" stroke-width="2" stroke-dasharray="5 5"/></svg>'
+        imgPosFront: "50% 0%",
+        imgPosBack: "50% 100%"
       },
       {
         name: "الأخضر الزمردي 💚",
         note: "اخترتِ الأخضر الزمردي 💚؟ سحر وأنوثة بياخدوا العقل.. ناطر أشوفك فيه!",
         modalTitle: "خطة الليلة بالأخضر الزمردي 😈🔥",
         modalText: "تجهّزي للأخضر الزمردي 💚\n\nلون ملكي وفاتن بيبرز كل تفاصيل جمالك وجاذبيتك..\nرح تكوني الليلة ملكة متوجة بقلبي، وجهّزي حالك لليلة مليانة غزل ودلال ما إلو نهاية!",
-        frontSvg: '<svg viewBox="0 0 140 190" width="88%" height="88%"><path d="M70 18 L56 30 Q70 26 84 30 Z" fill="#d4af37"/><path d="M32 42 C46 46 58 50 70 56 C82 50 94 46 108 42 C102 60 94 72 70 76 C46 72 38 60 32 42 Z" fill="#084729"/><path d="M42 70 C40 100 38 134 32 174 C58 180 82 180 108 174 C102 134 100 100 98 70 C82 78 58 78 42 70 Z" fill="#0f7344"/><path d="M42 112 Q70 122 98 112" stroke="#45d38f" stroke-width="2" fill="none"/></svg>',
-        backSvg: '<svg viewBox="0 0 140 190" width="88%" height="88%"><path d="M32 42 C46 46 58 50 70 56 C82 50 94 46 108 42 L96 86 L108 174 C82 180 58 180 32 174 L44 86 Z" fill="#073d23"/><path d="M54 68 Q70 84 86 68" stroke="#f7c66e" stroke-width="2.6" fill="none"/><circle cx="70" cy="84" r="5" fill="#f7c66e"/></svg>'
+        imgPosFront: "100% 0%",
+        imgPosBack: "100% 100%"
       }
     ];
 
@@ -653,8 +637,16 @@
       activeDressIdx = idx;
       var d = dresses[idx];
       document.getElementById("viewerTitle").textContent = d.name;
-      document.getElementById("dressFront").innerHTML = d.frontSvg;
-      document.getElementById("dressBack").innerHTML = d.backSvg;
+      
+      var front = document.getElementById("dressFront");
+      var back = document.getElementById("dressBack");
+      
+      front.style.backgroundImage = "url('archive_932f04_copy.jpg')";
+      front.style.backgroundPosition = d.imgPosFront;
+      
+      back.style.backgroundImage = "url('archive_932f04_copy.jpg')";
+      back.style.backgroundPosition = d.imgPosBack;
+      
       rotY = 0;
       rotX = 0;
       stopAutoSpin();
