@@ -93,67 +93,68 @@
       background: linear-gradient(135deg, #ff2e6c, #9e0f3f); color: #fff;
       font-family: inherit; font-size: 0.95rem; font-weight: bold; cursor: pointer;
     }
+
+    /* عرض الفستان بملء الشاشة فقط */
     .viewer-overlay {
-      position: fixed; inset: 0;
-      background: radial-gradient(circle at center, #350a1e 0%, #100309 75%, #060103 100%);
-      z-index: 120; display: none; flex-direction: column;
-      justify-content: space-between; align-items: center; padding: 20px 16px 24px;
-      touch-action: none;
+      position: fixed;
+      inset: 0;
+      background: #080205;
+      z-index: 120;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px;
     }
     .viewer-overlay.show { display: flex; }
-    .viewer-top { width: 100%; max-width: 440px; display: flex; justify-content: space-between; align-items: center; }
-    .viewer-title { color: #ff94b5; font-weight: bold; }
+    .viewer-top {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+    }
+    .viewer-title { color: #ff94b5; font-weight: bold; font-size: 1rem; }
     .viewer-close {
-      border: 1px solid rgba(255, 148, 181, 0.45); background: rgba(255, 255, 255, 0.08);
-      color: #fff; border-radius: 999px; padding: 6px 14px; cursor: pointer; font-family: inherit;
+      border: 1px solid rgba(255, 148, 181, 0.45);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 16px;
+      cursor: pointer;
+      font-family: inherit;
     }
-    .stage-3d-wrap {
-      flex: 1; width: 100%; max-width: 420px; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; perspective: 1100px; cursor: grab;
+    .viewer-photo-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 0;
+      overflow: hidden;
     }
-    .dress-3d-pivot {
-      width: 260px; height: 370px; position: relative;
-      transform-style: preserve-3d; transition: transform 0.08s linear;
+    .viewer-photo-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 18px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.8);
     }
-    .dress-face {
-      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-      border-radius: 20px; overflow: hidden; border: 1px solid rgba(247, 198, 110, 0.35);
-      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
+    .viewer-bottom {
+      width: 100%;
+      max-width: 520px;
+      z-index: 2;
     }
-    .dress-face img.real-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .dress-face.back { transform: rotateY(180deg); background: #14050c; }
-
-    .back-luxury-card {
-      width: 100%; height: 100%;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 24px 18px; text-align: center; position: relative;
-      border: 1px solid rgba(247, 198, 110, 0.35);
-    }
-    .back-luxury-card::before {
-      content: ""; position: absolute; inset: 10px;
-      border: 1px dashed rgba(247, 198, 110, 0.35); border-radius: 14px; pointer-events: none;
-    }
-    .back-badge {
-      font-size: 0.72rem; color: #f7c66e; letter-spacing: 0.4px;
-      background: rgba(0, 0, 0, 0.35); padding: 4px 12px; border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    .back-title { font-size: 1.15rem; font-weight: bold; color: #fff; margin-bottom: 10px; }
-    .back-desc { font-size: 0.84rem; color: #f3d9e2; line-height: 1.7; max-width: 210px; }
-
-    .viewer-hint { margin-top: 12px; font-size: 0.82rem; color: #f7c66e; }
-    .viewer-controls { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 10px; }
-    .angle-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .angle-btn {
-      border: 1px solid rgba(255, 92, 141, 0.35); background: #260a18; color: #ffd8e5;
-      border-radius: 12px; padding: 8px 4px; font-family: inherit; font-weight: bold; cursor: pointer;
-    }
-    .angle-btn.active { background: #7c133b; border-color: #ff6b9a; color: #fff; }
     .confirm-dress-btn {
       width: 100%; border: none; border-radius: 999px; padding: 13px 18px;
       background: linear-gradient(135deg, #ff2e6c, #9e0f3f); color: #fff;
       font-family: inherit; font-size: 0.98rem; font-weight: bold; cursor: pointer;
     }
+
     .modal {
       position: fixed; inset: 0; background: rgba(8, 2, 5, 0.82); display: none;
       align-items: center; justify-content: center; padding: 18px; z-index: 50;
@@ -189,7 +190,7 @@
 
     <div class="dress-section">
       <div class="dress-title">💋 اختاري الفستان يلي رح تلبسيلي ياه الليلة:</div>
-      <div class="dress-hint">اضغطي عالفستان ليعرضه بملء الشاشة وتفتليه من كل الجهات</div>
+      <div class="dress-hint">اضغطي عالفستان ليعرضه بملء الشاشة</div>
       <div class="dress-grid">
         <div class="dress-card" onclick="openViewer(0)">
           <div class="dress-check">✓</div>
@@ -216,25 +217,15 @@
     <button class="surprise-btn" onclick="openSurprise()">افتحي خطة الليلة 💌</button>
   </main>
 
-  <section class="viewer-overlay" id="viewerOverlay">
-    <div class="viewer-top">
+  <section class="viewer-overlay" id="viewerOverlay" onclick="closeViewer()">
+    <div class="viewer-top" onclick="event.stopPropagation()">
       <div class="viewer-title" id="viewerTitle">المخملي العنابي 🍷</div>
       <button class="viewer-close" onclick="closeViewer()">إغلاق ✕</button>
     </div>
-    <div class="stage-3d-wrap" id="stage3dWrap">
-      <div class="dress-3d-pivot" id="dressPivot">
-        <div class="dress-face front"><img id="frontImg" class="real-photo" src="" alt="" /></div>
-        <div class="dress-face back" id="backFace"></div>
-      </div>
-      <div class="viewer-hint">اسحبي يمين ويسار أو فوق وتحت لتشوفيه من كل الجهات</div>
+    <div class="viewer-photo-wrap">
+      <img id="viewerImg" src="" alt="" onclick="event.stopPropagation()" />
     </div>
-    <div class="viewer-controls">
-      <div class="angle-row">
-        <button class="angle-btn active" id="btnFront" onclick="setAngle(0,0,this)">الأمام</button>
-        <button class="angle-btn" id="btnSide" onclick="setAngle(80,0,this)">الجنب</button>
-        <button class="angle-btn" id="btnBack" onclick="setAngle(180,0,this)">الخلف</button>
-        <button class="angle-btn" id="btnAuto" onclick="toggleAutoSpin(this)">دوران ↻</button>
-      </div>
+    <div class="viewer-bottom" onclick="event.stopPropagation()">
       <button class="confirm-dress-btn" onclick="confirmSelectedDress()">اعتمد هاد الفستان لليلة 💋</button>
     </div>
   </section>
@@ -251,8 +242,6 @@
     var dresses = [
       {
         file: "1798459046762.png",
-        backFile: "back1.png",
-        bg: "radial-gradient(circle at top, #6b0f29 0%, #24050e 80%)",
         name: "المخملي العنابي 🍷",
         note: "اخترتِ المخملي العنابي 🍷؟ الليلة رح تطلعي فيه بتجنني!",
         modalTitle: "خطة الليلة بالمخملي العنابي 😈🔥",
@@ -260,8 +249,6 @@
       },
       {
         file: "1798458984774.png",
-        backFile: "back2.png",
-        bg: "radial-gradient(circle at top, #2c2833 0%, #0d0b10 80%)",
         name: "الحرير الأسود 🖤",
         note: "اخترتِ الحرير الأسود 🖤؟ قمة الجاذبية والجرأة!",
         modalTitle: "خطة الليلة بالحرير الأسود 😈🔥",
@@ -269,8 +256,6 @@
       },
       {
         file: "1798458977843.png",
-        backFile: "back3.png",
-        bg: "radial-gradient(circle at top, #0d5c37 0%, #051c12 80%)",
         name: "الأخضر الزمردي 💚",
         note: "اخترتِ الأخضر الزمردي 💚؟ سحر وأنوثة بياخدوا العقل!",
         modalTitle: "خطة الليلة بالأخضر الزمردي 😈🔥",
@@ -278,72 +263,30 @@
       }
     ];
 
-    var activeIdx = 0, confirmedIdx = -1, rotY = 0, rotX = 0, dragging = false, sx = 0, sy = 0, spinTimer = null;
+    var activeIdx = 0, confirmedIdx = -1;
 
-    function buildBackCardHtml(d) {
-      return (
-        '<div class="back-luxury-card" style="background:' + d.bg + ';">' +
-          '<div class="back-badge">زاوية خلفية</div>' +
-          '<div class="back-title">' + d.name + '</div>' +
-          '<div class="back-desc">صورة الظهر غير متوفرة حالياً، ارفعي ' + d.backFile + ' لتظهر هنا تلقائياً.</div>' +
-        '</div>'
-      );
-    }
-
-    function applyRot() {
-      document.getElementById("dressPivot").style.transform = "rotateX(" + rotX + "deg) rotateY(" + rotY + "deg)";
-    }
-    function stopSpin() {
-      if (spinTimer) { clearInterval(spinTimer); spinTimer = null; }
-      document.getElementById("btnAuto").classList.remove("active");
-    }
     function openViewer(i) {
       activeIdx = i;
       var d = dresses[i];
       document.getElementById("viewerTitle").textContent = d.name;
-      document.getElementById("frontImg").src = d.file;
-
-      var backFace = document.getElementById("backFace");
-      backFace.innerHTML = buildBackCardHtml(d);
-      var testBack = new Image();
-      testBack.onload = function() {
-        backFace.innerHTML = '<img class="real-photo" src="' + d.backFile + '" alt="" />';
-      };
-      testBack.src = d.backFile;
-
-      rotY = 0; rotX = 0; stopSpin(); applyRot();
-      document.querySelectorAll(".angle-btn").forEach(b => b.classList.remove("active"));
-      document.getElementById("btnFront").classList.add("active");
+      document.getElementById("viewerImg").src = d.file;
+      document.getElementById("viewerImg").alt = d.name;
       document.getElementById("viewerOverlay").classList.add("show");
     }
-    function closeViewer() { stopSpin(); document.getElementById("viewerOverlay").classList.remove("show"); }
-    function setAngle(y, x, btn) {
-      stopSpin(); rotY = y; rotX = x; applyRot();
-      document.querySelectorAll(".angle-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+
+    function closeViewer() {
+      document.getElementById("viewerOverlay").classList.remove("show");
     }
-    function toggleAutoSpin(btn) {
-      if (spinTimer) { stopSpin(); return; }
-      btn.classList.add("active");
-      spinTimer = setInterval(function() { rotY = (rotY + 2.2) % 360; applyRot(); }, 30);
-    }
+
     function confirmSelectedDress() {
       confirmedIdx = activeIdx;
       var cards = document.querySelectorAll(".dress-card");
-      cards.forEach(c => c.classList.remove("selected"));
+      cards.forEach(function(c) { c.classList.remove("selected"); });
       cards[confirmedIdx].classList.add("selected");
       document.getElementById("noteBox").textContent = dresses[confirmedIdx].note;
       closeViewer();
     }
-    var stage = document.getElementById("stage3dWrap");
-    stage.addEventListener("pointerdown", e => { stopSpin(); dragging = true; sx = e.clientX; sy = e.clientY; });
-    window.addEventListener("pointermove", e => {
-      if (!dragging) return;
-      rotY += (e.clientX - sx) * 0.9;
-      rotX = Math.max(-28, Math.min(28, rotX - (e.clientY - sy) * 0.45));
-      sx = e.clientX; sy = e.clientY; applyRot();
-    });
-    window.addEventListener("pointerup", () => dragging = false);
+
     function openSurprise() {
       if (confirmedIdx >= 0) {
         document.getElementById("modalTitle").textContent = dresses[confirmedIdx].modalTitle;
@@ -351,8 +294,10 @@
       }
       document.getElementById("modal").classList.add("show");
     }
+
     function closeSurprise() { document.getElementById("modal").classList.remove("show"); }
     function pad(n) { return n < 10 ? "0" + n : "" + n; }
+
     function updateTimer() {
       var now = new Date(), target = new Date();
       target.setHours(22, 0, 0, 0);
@@ -366,7 +311,9 @@
       minutes.textContent = pad(Math.floor((s % 3600) / 60));
       seconds.textContent = pad(s % 60);
     }
-    updateTimer(); setInterval(updateTimer, 1000);
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
   </script>
 </body>
 </html>
