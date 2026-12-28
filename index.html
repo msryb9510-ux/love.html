@@ -123,29 +123,19 @@
     .dress-face img.real-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
     .dress-face.back { transform: rotateY(180deg); background: #14050c; }
 
-    /* الظهر التخيلي الواقعي */
     .back-concept {
       position: relative; width: 100%; height: 100%;
       display: flex; align-items: center; justify-content: center; overflow: hidden;
-    }
-    .back-concept img.ghost-photo {
-      width: 100%; height: 100%; object-fit: cover;
-      filter: blur(10px) brightness(0.32) saturate(1.25);
-      transform: scale(1.12) scaleX(-1);
-    }
-    .back-concept .veil {
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(circle at 50% 24%, rgba(247, 198, 110, 0.16), transparent 46%),
-        linear-gradient(180deg, rgba(12, 3, 8, 0.55) 0%, rgba(16, 4, 11, 0.25) 45%, rgba(10, 2, 7, 0.78) 100%);
+      background: radial-gradient(circle at 50% 20%, rgba(247, 198, 110, 0.14), rgba(14, 4, 10, 0.96) 72%);
     }
     .back-concept svg.back-cut {
-      position: relative; z-index: 2; width: 100%; height: 100%;
+      position: relative; z-index: 2; width: 92%; height: 92%;
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.65));
     }
     .back-tag {
       position: absolute; top: 12px; left: 12px; z-index: 3;
-      background: rgba(15, 4, 10, 0.78); color: #f7c66e;
-      border: 1px solid rgba(247, 198, 110, 0.45);
+      background: rgba(15, 4, 10, 0.85); color: #f7c66e;
+      border: 1px solid rgba(247, 198, 110, 0.5);
       border-radius: 999px; padding: 3px 10px; font-size: 0.7rem; font-weight: bold;
     }
 
@@ -298,28 +288,30 @@
       var details = "";
       if (d.backStyle === "lace-corset") {
         details =
-          '<path d="M98 78 L162 114 M162 78 L98 114 M94 114 L166 146 M166 114 L94 146 M96 146 L164 176 M164 146 L96 176" stroke="' + d.lace + '" stroke-width="2.4" stroke-linecap="round" opacity="0.88"/>' +
-          '<path d="M72 86 Q130 106 188 86" stroke="rgba(255,255,255,0.22)" stroke-width="2" fill="none"/>';
+          '<path d="M96 92 Q130 148 164 92" stroke="' + d.lace + '" stroke-width="2.5" fill="none"/>' +
+          '<path d="M100 126 L160 156 M160 126 L100 156 M96 156 L164 186 M164 156 L96 186 M100 186 L160 214 M160 186 L100 214" stroke="' + d.lace + '" stroke-width="2.2" stroke-linecap="round"/>' +
+          '<path d="M130 214 L112 248 M130 214 L148 248" stroke="' + d.lace + '" stroke-width="2.2" stroke-linecap="round"/>';
       } else if (d.backStyle === "robe-tie") {
         details =
-          '<line x1="130" y1="68" x2="130" y2="338" stroke="' + d.lace + '" stroke-width="2" stroke-dasharray="6 6" opacity="0.65"/>' +
-          '<path d="M76 196 Q130 218 184 196" stroke="' + d.lace + '" stroke-width="3" fill="none"/>' +
-          '<path d="M130 207 L102 252 M130 207 L158 252" stroke="' + d.lace + '" stroke-width="2.6" stroke-linecap="round"/>';
+          '<path d="M102 74 L102 332 M158 74 L158 332" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>' +
+          '<path d="M130 74 L130 332" stroke="' + d.lace + '" stroke-width="1.8" stroke-dasharray="5 6"/>' +
+          '<path d="M84 198 Q130 220 176 198" stroke="' + d.lace + '" stroke-width="3.2" fill="none"/>' +
+          '<circle cx="130" cy="208" r="7" fill="' + d.lace + '"/>' +
+          '<path d="M130 214 L104 264 M130 214 L156 264" stroke="' + d.lace + '" stroke-width="2.8" stroke-linecap="round"/>';
       } else {
         details =
-          '<path d="M90 86 Q130 138 170 86" stroke="' + d.lace + '" stroke-width="2.6" fill="none" opacity="0.9"/>' +
-          '<circle cx="130" cy="116" r="5" fill="' + d.lace + '"/>' +
-          '<path d="M76 192 Q130 212 184 192" stroke="rgba(255,255,255,0.26)" stroke-width="2" fill="none"/>';
+          '<path d="M112 42 L94 128 M148 42 L166 128" stroke="' + d.lace + '" stroke-width="2.6"/>' +
+          '<path d="M94 92 Q130 158 166 92" stroke="' + d.lace + '" stroke-width="2.5" fill="none"/>' +
+          '<path d="M78 198 Q130 216 182 198" stroke="rgba(255,255,255,0.28)" stroke-width="2" fill="none"/>';
       }
 
       return (
         '<div class="back-concept">' +
           '<span class="back-tag">تخيل الظهر</span>' +
-          '<img class="ghost-photo" src="' + d.file + '" alt="" />' +
-          '<div class="veil"></div>' +
           '<svg class="back-cut" viewBox="0 0 260 370" fill="none">' +
-            '<path d="M130 24 L104 58 L80 68 L62 152 L48 344 L212 344 L198 152 L180 68 L156 58 Z" fill="' + d.accent + '" fill-opacity="0.34" stroke="' + d.lace + '" stroke-width="1.6" stroke-opacity="0.55"/>' +
-            '<path d="M104 58 Q130 185 92 344 M156 58 Q130 185 168 344" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>' +
+            '<ellipse cx="130" cy="54" rx="24" ry="28" fill="#d8b4a0" fill-opacity="0.35" stroke="' + d.lace + '" stroke-width="1.4"/>' +
+            '<path d="M106 78 L78 86 L60 164 L46 346 L214 346 L200 164 L182 86 L154 78 Q130 102 106 78 Z" fill="' + d.accent + '" fill-opacity="0.55" stroke="' + d.lace + '" stroke-width="1.8"/>' +
+            '<path d="M98 118 Q130 220 92 346 M162 118 Q130 220 168 346" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>' +
             details +
           '</svg>' +
         '</div>'
