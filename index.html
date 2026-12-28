@@ -4,47 +4,41 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>تجهّزي من هلق.. الليلة غير</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
-      background: linear-gradient(160deg, #fff0f4 0%, #fff8f2 52%, #f8eef4 100%);
-      color: #381b29;
-      font-family: 'Cairo', sans-serif;
+      background-color: #12060c;
+      background-image: radial-gradient(circle at top, #3a0d22 0%, #17070f 65%, #0c0307 100%);
+      color: #fff2f6;
+      font-family: Tahoma, Arial, sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 20px 14px;
-      overflow-x: hidden;
+      padding: 18px 14px;
       position: relative;
+      overflow-x: hidden;
     }
 
     .confetti-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      overflow: hidden;
       z-index: 0;
     }
 
     .float-piece {
       position: absolute;
-      top: -30px;
+      top: -28px;
       font-size: 19px;
-      opacity: 0;
-      animation: fallGentle linear forwards;
+      animation: fallPiece linear forwards;
     }
 
-    @keyframes fallGentle {
+    @keyframes fallPiece {
       0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.95; }
-      85% { opacity: 0.95; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
       100% { transform: translateY(105vh) rotate(240deg); opacity: 0; }
     }
 
@@ -53,102 +47,319 @@
       z-index: 1;
       width: 100%;
       max-width: 430px;
-      background: rgba(255, 255, 255, 0.95);
-      border: 1px solid rgba(196, 56, 102, 0.28);
-      border-radius: 30px;
-      padding: 30px 20px 26px;
+      background-color: #1f0a14;
+      border: 1px solid rgba(255, 64, 118, 0.38);
+      border-radius: 28px;
+      padding: 28px 18px 24px;
       text-align: center;
-      box-shadow: 0 22px 55px rgba(170, 48, 92, 0.18);
+      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
     }
 
     .badge {
       display: inline-block;
-      background: #ffe0ea;
-      color: #9c1b47;
-      border: 1px solid rgba(156, 27, 71, 0.25);
+      background-color: rgba(255, 46, 108, 0.16);
+      color: #ff7aa2;
+      border: 1px solid rgba(255, 122, 162, 0.35);
       font-size: 0.82rem;
-      font-weight: 700;
-      padding: 4px 14px;
+      font-weight: bold;
+      padding: 5px 14px;
       border-radius: 999px;
       margin-bottom: 14px;
     }
 
     .hero-icon {
-      width: 76px;
-      height: 76px;
+      width: 74px;
+      height: 74px;
       margin: 0 auto 12px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #ffd1e2, #ffece0);
-      border: 2px solid #ffffff;
-      box-shadow: 0 10px 24px rgba(196, 56, 102, 0.24);
+      background: linear-gradient(135deg, #7a0f35, #380618);
+      border: 2px solid #ff5c8d;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 38px;
-      animation: breathe 2.4s ease-in-out infinite;
-    }
-
-    @keyframes breathe {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.08); }
+      font-size: 36px;
+      box-shadow: 0 0 26px rgba(255, 46, 108, 0.35);
     }
 
     h1 {
-      font-size: 1.48rem;
-      font-weight: 800;
-      color: #9c1b47;
+      font-size: 1.42rem;
+      color: #ff8fb1;
       margin-bottom: 8px;
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .lead {
-      font-size: 0.96rem;
-      color: #5f3448;
-      line-height: 1.8;
-      margin-bottom: 20px;
+      font-size: 0.93rem;
+      color: #e6c6d1;
+      line-height: 1.75;
+      margin-bottom: 16px;
+    }
+
+    /* مؤقت السهرة */
+    .timer-box {
+      background-color: #14050c;
+      border: 1px solid rgba(247, 198, 110, 0.4);
+      border-radius: 20px;
+      padding: 14px 12px;
+      margin-bottom: 18px;
+    }
+
+    .timer-label {
+      font-size: 0.82rem;
+      color: #f7c66e;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .time-cell {
+      background-color: #290b19;
+      border: 1px solid rgba(255, 92, 141, 0.25);
+      border-radius: 14px;
+      padding: 8px 4px;
+    }
+
+    .time-num {
+      font-size: 1.28rem;
+      font-weight: bold;
+      color: #ffffff;
+      display: block;
+    }
+
+    .time-unit {
+      font-size: 0.74rem;
+      color: #d9a7b8;
     }
 
     .chips {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 9px;
+      margin-bottom: 14px;
     }
 
     .chip {
-      background: #ffedf3;
-      border: 1px solid rgba(196, 56, 102, 0.28);
-      border-radius: 18px;
-      padding: 12px 6px;
+      background-color: #2b0c1b;
+      border: 1px solid rgba(255, 92, 141, 0.3);
+      border-radius: 16px;
+      padding: 11px 6px;
       cursor: pointer;
       font-family: inherit;
-      color: #84183d;
-      font-size: 0.82rem;
-      font-weight: 700;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .chip:hover {
-      transform: translateY(-2px);
-      background: #ffdfe9;
+      color: #ffd6e3;
+      font-size: 0.8rem;
+      font-weight: bold;
     }
 
     .chip.active {
-      background: #ffd1e2;
-      border-color: #a81d4c;
-      box-shadow: 0 6px 16px rgba(168, 29, 76, 0.18);
+      background-color: #59112b;
+      border-color: #ff5c8d;
+      color: #ffffff;
     }
 
     .chip span {
       display: block;
-      font-size: 22px;
-      margin-bottom: 4px;
+      font-size: 20px;
+      margin-bottom: 3px;
     }
 
     .note-box {
-      background: #fff6f9;
-      border: 1px dashed rgba(156, 27, 71, 0.45);
-      border-radius: 20px;
-      padding: 16px 14px;
-      font-size: 0.94rem;
-      
+      background-color: #15060d;
+      border: 1px dashed rgba(255, 92, 141, 0.45);
+      border-radius: 18px;
+      padding: 15px 13px;
+      font-size: 0.92rem;
+      color: #ffe8ef;
+      line-height: 1.75;
+      margin-bottom: 18px;
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .surprise-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 18px;
+      background: linear-gradient(135deg, #ff2e6c, #9e0f3f);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(255, 46, 108, 0.35);
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(8, 2, 5, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modal.show { display: flex; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 370px;
+      background-color: #210915;
+      border: 1px solid rgba(255, 92, 141, 0.5);
+      border-radius: 24px;
+      padding: 24px 18px 20px;
+      text-align: center;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .modal-card h2 {
+      color: #ff7aa2;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-card p {
+      color: #ffeaf0;
+      font-size: 0.95rem;
+      line-height: 1.85;
+      white-space: pre-line;
+      margin-bottom: 18px;
+    }
+
+    .close-btn {
+      border: none;
+      background-color: #d61c58;
+      color: #ffffff;
+      font-family: inherit;
+      font-weight: bold;
+      font-size: 0.9rem;
+      padding: 9px 26px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="confetti-layer" id="confettiLayer"></div>
+
+  <main class="card">
+    <div class="badge">🔥 انتهى وقت الانتظار.. تجهّزي من هلق</div>
+    <div class="hero-icon">🥂</div>
+    <h1>الحمد لله عالسلامة.. والليلة إلك حساب تاني</h1>
+    <p class="lead">
+      خلصت أيام الأعذار، ورجعتي بكامل فتنتك. جهّزي حالك من هلق لليلة نار ما رح تنساها أبداً.
+    </p>
+
+    <div class="timer-box">
+      <div class="timer-label" id="timerLabel">⏳ باقي على بداية سهرتنا (10:00 المسا)</div>
+      <div class="timer-grid">
+        <div class="time-cell"><span class="time-num" id="hours">00</span><span class="time-unit">ساعة</span></div>
+        <div class="time-cell"><span class="time-num" id="minutes">00</span><span class="time-unit">دقيقة</span></div>
+        <div class="time-cell"><span class="time-num" id="seconds">00</span><span class="time-unit">ثانية</span></div>
+      </div>
+    </div>
+
+    <div class="chips">
+      <button class="chip active" onclick="showNote(0, this)"><span>🔥</span>عدّاد الليلة</button>
+      <button class="chip" onclick="showNote(1, this)"><span>🖤</span>إطلالة الليلة</button>
+      <button class="chip" onclick="showNote(2, this)"><span>⚡</span>بدون قيود</button>
+    </div>
+
+    <div class="note-box" id="noteBox">
+      لا تضيعي وقت.. بلّشي جهّزي حالك من هلق، لأنو الليلة مو متل أي ليلة ولهفتي وصلت لأقصاها.
+    </div>
+
+    <button class="surprise-btn" onclick="openSurprise()">افتحي خطة الليلة 💌</button>
+  </main>
+
+  <div class="modal" id="modal" onclick="closeSurprise()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h2>ما في تراجع الليلة 😈🔥</h2>
+      <p>صبرت بما فيه الكفاية، وهلق رجعتي بكامل طاقتك.
+تجهّزي من هلق، خدي راحتك وزبطي مزاجك،
+لأنو الليلة رح تكون مثيرة بكل معنى الكلمة،
+وما رح أخليكي تنسي ولا ثانية منها.</p>
+      <button class="close-btn" onclick="closeSurprise()">جاهزة يا قلبي 😉</button>
+    </div>
+  </div>
+
+  <script>
+    var notes = [
+      "لا تضيعي وقت.. بلّشي جهّزي حالك من هلق، لأنو الليلة مو متل أي ليلة ولهفتي وصلت لأقصاها.",
+      "اختاري أكتر شي بيليق بجرأتك اليوم، لأنو عيوني وقلبي ناطرينك على أحر من الجمر.",
+      "اليوم ما في حدود ولا هدوء.. بس أنا وإنتِ وليلة بتشعل الجو."
+    ];
+
+    function showNote(index, el) {
+      document.getElementById("noteBox").textContent = notes[index];
+      var btns = document.querySelectorAll(".chip");
+      for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+      el.classList.add("active");
+    }
+
+    function openSurprise() {
+      document.getElementById("modal").classList.add("show");
+      launchConfetti();
+    }
+
+    function closeSurprise() {
+      document.getElementById("modal").classList.remove("show");
+    }
+
+    function launchConfetti() {
+      var layer = document.getElementById("confettiLayer");
+      var icons = ["🔥", "❤️", "💋", "✨", "🥂"];
+      for (var i = 0; i < 20; i++) {
+        (function(idx) {
+          var piece = document.createElement("div");
+          piece.className = "float-piece";
+          piece.textContent = icons[idx % icons.length];
+          piece.style.left = (Math.random() * 100) + "%";
+          piece.style.animationDuration = (2.2 + Math.random() * 1.8) + "s";
+          layer.appendChild(piece);
+          setTimeout(function() { piece.remove(); }, 4800);
+        })(i);
+      }
+    }
+
+    function pad(n) { return n < 10 ? "0" + n : "" + n; }
+
+    function updateTimer() {
+      var now = new Date();
+      var target = new Date();
+      target.setHours(22, 0, 0, 0);
+
+      var diff = target.getTime() - now.getTime();
+      var label = document.getElementById("timerLabel");
+
+      if (diff <= 0) {
+        label.textContent = "🔥 بلشت سهرتنا.. ما عاد في وقت للانتظار";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        return;
+      }
+
+      var totalSec = Math.floor(diff / 1000);
+      var h = Math.floor(totalSec / 3600);
+      var m = Math.floor((totalSec % 3600) / 60);
+      var s = totalSec % 60;
+
+      document.getElementById("hours").textContent = pad(h);
+      document.getElementById("minutes").textContent = pad(m);
+      document.getElementById("seconds").textContent = pad(s);
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
