@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>نورت الدنيا برجعة عافيتك يا حبيبتي</title>
+  <title>تجهّزي من هلق.. الليلة غير</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     * {
@@ -14,8 +14,8 @@
 
     body {
       min-height: 100vh;
-      background: linear-gradient(160deg, #fff4f7 0%, #fffaf2 52%, #eefaf4 100%);
-      color: #3f2632;
+      background: linear-gradient(160deg, #fff0f4 0%, #fff8f2 52%, #f8eef4 100%);
+      color: #381b29;
       font-family: 'Cairo', sans-serif;
       display: flex;
       justify-content: center;
@@ -36,15 +36,15 @@
     .float-piece {
       position: absolute;
       top: -30px;
-      font-size: 18px;
+      font-size: 19px;
       opacity: 0;
       animation: fallGentle linear forwards;
     }
 
     @keyframes fallGentle {
       0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
-      15% { opacity: 0.9; }
-      85% { opacity: 0.9; }
+      15% { opacity: 0.95; }
+      85% { opacity: 0.95; }
       100% { transform: translateY(105vh) rotate(240deg); opacity: 0; }
     }
 
@@ -53,19 +53,19 @@
       z-index: 1;
       width: 100%;
       max-width: 430px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(217, 108, 139, 0.22);
+      background: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(196, 56, 102, 0.28);
       border-radius: 30px;
       padding: 30px 20px 26px;
       text-align: center;
-      box-shadow: 0 22px 55px rgba(190, 92, 122, 0.14);
+      box-shadow: 0 22px 55px rgba(170, 48, 92, 0.18);
     }
 
     .badge {
       display: inline-block;
-      background: #e9f8f0;
-      color: #2f7d5b;
-      border: 1px solid rgba(47, 125, 91, 0.22);
+      background: #ffe0ea;
+      color: #9c1b47;
+      border: 1px solid rgba(156, 27, 71, 0.25);
       font-size: 0.82rem;
       font-weight: 700;
       padding: 4px 14px;
@@ -74,36 +74,36 @@
     }
 
     .hero-icon {
-      width: 74px;
-      height: 74px;
+      width: 76px;
+      height: 76px;
       margin: 0 auto 12px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #ffe0e9, #fff2d9);
+      background: linear-gradient(135deg, #ffd1e2, #ffece0);
       border: 2px solid #ffffff;
-      box-shadow: 0 10px 24px rgba(217, 108, 139, 0.18);
+      box-shadow: 0 10px 24px rgba(196, 56, 102, 0.24);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 36px;
-      animation: breathe 3s ease-in-out infinite;
+      font-size: 38px;
+      animation: breathe 2.4s ease-in-out infinite;
     }
 
     @keyframes breathe {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.06); }
+      50% { transform: scale(1.08); }
     }
 
     h1 {
-      font-size: 1.52rem;
+      font-size: 1.48rem;
       font-weight: 800;
-      color: #b84263;
+      color: #9c1b47;
       margin-bottom: 8px;
       line-height: 1.4;
     }
 
     .lead {
       font-size: 0.96rem;
-      color: #6b4b59;
+      color: #5f3448;
       line-height: 1.8;
       margin-bottom: 20px;
     }
@@ -116,13 +116,13 @@
     }
 
     .chip {
-      background: #fff4f7;
-      border: 1px solid rgba(217, 108, 139, 0.24);
+      background: #ffedf3;
+      border: 1px solid rgba(196, 56, 102, 0.28);
       border-radius: 18px;
       padding: 12px 6px;
       cursor: pointer;
       font-family: inherit;
-      color: #7d364c;
+      color: #84183d;
       font-size: 0.82rem;
       font-weight: 700;
       transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
@@ -130,13 +130,13 @@
 
     .chip:hover {
       transform: translateY(-2px);
-      background: #ffe8ef;
+      background: #ffdfe9;
     }
 
     .chip.active {
-      background: #ffe0e9;
-      border-color: #c44d6e;
-      box-shadow: 0 6px 16px rgba(196, 77, 110, 0.14);
+      background: #ffd1e2;
+      border-color: #a81d4c;
+      box-shadow: 0 6px 16px rgba(168, 29, 76, 0.18);
     }
 
     .chip span {
@@ -146,163 +146,9 @@
     }
 
     .note-box {
-      background: #fffaf5;
-      border: 1px dashed rgba(184, 66, 99, 0.35);
+      background: #fff6f9;
+      border: 1px dashed rgba(156, 27, 71, 0.45);
       border-radius: 20px;
       padding: 16px 14px;
-      font-size: 0.93rem;
-      color: #4a2d3a;
-      line-height: 1.8;
-      margin-bottom: 20px;
-      min-height: 78px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .surprise-btn {
-      width: 100%;
-      border: none;
-      border-radius: 999px;
-      padding: 13px 20px;
-      background: linear-gradient(135deg, #d45d7e, #b03d5d);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 10px 24px rgba(176, 61, 93, 0.28);
-      transition: transform 0.2s ease;
-    }
-
-    .surprise-btn:active {
-      transform: scale(0.98);
-    }
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(61, 29, 43, 0.45);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 50;
-    }
-
-    .modal.show {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 370px;
-      background: #fffaf7;
-      border: 1px solid rgba(184, 66, 99, 0.25);
-      border-radius: 26px;
-      padding: 26px 20px 22px;
-      text-align: center;
-      box-shadow: 0 24px 50px rgba(70, 25, 42, 0.25);
-    }
-
-    .modal-card h2 {
-      color: #b03d5d;
-      font-size: 1.22rem;
-      margin-bottom: 10px;
-    }
-
-    .modal-card p {
-      color: #4a2d3a;
-      font-size: 0.96rem;
-      line-height: 1.85;
-      margin-bottom: 18px;
-      white-space: pre-line;
-    }
-
-    .close-btn {
-      border: none;
-      background: #b03d5d;
-      color: #fff;
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 9px 26px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-  </style>
-</head>
-<body>
-  <div class="confetti-layer" id="confettiLayer"></div>
-
-  <main class="card">
-    <div class="badge">🌿 عودة العافية والنشاط</div>
-    <div class="hero-icon">🌷</div>
-    <h1>الحمد لله على سلامتك يا حبيبتي</h1>
-    <p class="lead">
-      خلصت أيام التعب والوجع، ورجعت حيويتك وضحكتك يلي بتنور أيامي كلها. اليوم يومك لحتى تفرحي وتدللي حالك.
-    </p>
-
-    <div class="chips">
-      <button class="chip active" onclick="showNote(0, this)"><span>☕</span>روقان الصبح</button>
-      <button class="chip" onclick="showNote(1, this)"><span>✨</span>طاقة حلوة</button>
-      <button class="chip" onclick="showNote(2, this)"><span>🍓</span>دلال اليوم</button>
-    </div>
-
-    <div class="note-box" id="noteBox">
-      ابدئي يومك بكاسة قهوة أو شاي بتحبيها، وعيشي اللحظة بهدوء من دون أي ثقل.
-    </div>
-
-    <button class="surprise-btn" onclick="openSurprise()">افتحي مفاجأة العافية 💌</button>
-  </main>
-
-  <div class="modal" id="modal" onclick="closeSurprise()">
-    <div class="modal-card" onclick="event.stopPropagation()">
-      <h2>أحلى تهنئة لقلبك 🌸</h2>
-      <p>يا أحلى شي بحياتي،
-عدّت هالأيام وكنتِ قدها وقدود.
-هلق رجعلك نشاطك وراحتك، وبدي شوف ضحكتك راجعة متل ما بحبها وأحلى.
-الله يديم عليكِ الصحة والعافية، ويبقى قلبي دايماً سندك وفرحتك.</p>
-      <button class="close-btn" onclick="closeSurprise()">يا رب 🤍</button>
-    </div>
-  </div>
-
-  <script>
-    const notes = [
-      "ابدئي يومك بكاسة قهوة أو شاي بتحبيها، وعيشي اللحظة بهدوء من دون أي ثقل.",
-      "رجعتلك خفتك وحيويتك، وكل شي حلو عم يستناك من اليوم وطالع.",
-      "اليوم مسموحلك تختاري الحلو يلي بنفسك: أكلة طيبة، طلعة رايقة، أو جلسة بتفرح قلبك."
-    ];
-
-    function showNote(index, el) {
-      document.getElementById("noteBox").textContent = notes[index];
-      document.querySelectorAll(".chip").forEach(btn => btn.classList.remove("active"));
-      el.classList.add("active");
-    }
-
-    function openSurprise() {
-      document.getElementById("modal").classList.add("show");
-      launchConfetti();
-    }
-
-    function closeSurprise() {
-      document.getElementById("modal").classList.remove("show");
-    }
-
-    function launchConfetti() {
-      const layer = document.getElementById("confettiLayer");
-      const icons = ["🌸", "🌷", "✨", "🤍", "🌿"];
-      for (let i = 0; i < 18; i++) {
-        const piece = document.createElement("div");
-        piece.className = "float-piece";
-        piece.textContent = icons[i % icons.length];
-        piece.style.left = Math.random() * 100 + "%";
-        piece.style.animationDuration = (2.6 + Math.random() * 2.2) + "s";
-        piece.style.animationDelay = (Math.random() * 0.6) + "s";
-        layer.appendChild(piece);
-        setTimeout(() => piece.remove(), 5500);
-      }
-    }
-  </script>
-</body>
-</html>
+      font-size: 0.94rem;
+      
