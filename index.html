@@ -6,58 +6,30 @@
   <title>تجهّزي من هلق.. الليلة غير</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
       min-height: 100vh;
-      background-color: #12060c;
-      background-image: radial-gradient(circle at top, #3d0d22 0%, #170710 65%, #0d0308 100%);
+      background: radial-gradient(circle at top, #3d0d22 0%, #170710 65%, #0d0308 100%);
       color: #fff2f6;
       font-family: Tahoma, Arial, sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 18px 14px;
-      position: relative;
       overflow-x: hidden;
     }
-
-    .confetti-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .float-piece {
-      position: absolute;
-      top: -28px;
-      font-size: 19px;
-      animation: fallPiece linear forwards;
-    }
-
-    @keyframes fallPiece {
-      0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
-      15% { opacity: 1; }
-      85% { opacity: 1; }
-      100% { transform: translateY(105vh) rotate(240deg); opacity: 0; }
-    }
-
     .card {
-      position: relative;
-      z-index: 1;
       width: 100%;
       max-width: 430px;
-      background-color: #1f0a15;
+      background: #1f0a15;
       border: 1px solid rgba(255, 64, 118, 0.4);
       border-radius: 28px;
       padding: 24px 16px;
       text-align: center;
       box-shadow: 0 22px 60px rgba(0, 0, 0, 0.7);
     }
-
     .badge {
       display: inline-block;
-      background-color: rgba(255, 46, 108, 0.18);
+      background: rgba(255, 46, 108, 0.18);
       color: #ff7aa2;
       border: 1px solid rgba(255, 122, 162, 0.38);
       font-size: 0.8rem;
@@ -66,424 +38,266 @@
       border-radius: 999px;
       margin-bottom: 12px;
     }
-
     .hero-icon {
-      width: 68px;
-      height: 68px;
-      margin: 0 auto 10px;
-      border-radius: 50%;
+      width: 68px; height: 68px; margin: 0 auto 10px; border-radius: 50%;
       background: linear-gradient(135deg, #7a0f35, #380618);
-      border: 2px solid #ff5c8d;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      border: 2px solid #ff5c8d; display: flex; align-items: center; justify-content: center;
       font-size: 32px;
-      box-shadow: 0 0 24px rgba(255, 46, 108, 0.35);
     }
-
-    h1 {
-      font-size: 1.35rem;
-      color: #ff8fb1;
-      margin-bottom: 6px;
-      line-height: 1.4;
-    }
-
-    .lead {
-      font-size: 0.9rem;
-      color: #e6c6d1;
-      line-height: 1.7;
-      margin-bottom: 14px;
-    }
-
+    h1 { font-size: 1.35rem; color: #ff8fb1; margin-bottom: 6px; line-height: 1.4; }
+    .lead { font-size: 0.9rem; color: #e6c6d1; line-height: 1.7; margin-bottom: 14px; }
     .timer-box {
-      background-color: #14050c;
-      border: 1px solid rgba(247, 198, 110, 0.4);
-      border-radius: 18px;
-      padding: 12px 10px;
-      margin-bottom: 16px;
+      background: #14050c; border: 1px solid rgba(247, 198, 110, 0.4);
+      border-radius: 18px; padding: 12px 10px; margin-bottom: 16px;
     }
-
-    .timer-label {
-      font-size: 0.8rem;
-      color: #f7c66e;
-      font-weight: bold;
-      margin-bottom: 6px;
-    }
-
-    .timer-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
+    .timer-label { font-size: 0.8rem; color: #f7c66e; font-weight: bold; margin-bottom: 8px; }
+    .timer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .time-cell {
-      background-color: #290b19;
-      border: 1px solid rgba(255, 92, 141, 0.25);
-      border-radius: 12px;
-      padding: 6px 2px;
+      background: #290b19; border: 1px solid rgba(255, 92, 141, 0.25);
+      border-radius: 12px; padding: 8px 4px;
     }
-
-    .time-num {
-      font-size: 1.2rem;
-      font-weight: bold;
-      color: #ffffff;
-      display: block;
-    }
-
-    .time-unit {
-      font-size: 0.7rem;
-      color: #d9a7b8;
-    }
-
+    .time-num { font-size: 1.25rem; font-weight: bold; color: #fff; display: block; }
+    .time-unit { font-size: 0.72rem; color: #d9a7b8; }
     .dress-section {
-      background-color: #16060e;
-      border: 1px solid rgba(255, 92, 141, 0.25);
-      border-radius: 20px;
-      padding: 14px 10px;
-      margin-bottom: 16px;
+      background: #16060e; border: 1px solid rgba(255, 92, 141, 0.25);
+      border-radius: 20px; padding: 14px 10px; margin-bottom: 16px;
     }
-
-    .dress-title {
-      font-size: 0.88rem;
-      color: #ff8fb1;
-      font-weight: bold;
-      margin-bottom: 4px;
-    }
-
-    .dress-hint {
-      font-size: 0.72rem;
-      color: #d8a9ba;
-      margin-bottom: 10px;
-    }
-
-    .dress-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
+    .dress-title { font-size: 0.9rem; color: #ff8fb1; font-weight: bold; margin-bottom: 4px; }
+    .dress-hint { font-size: 0.72rem; color: #d8a9ba; margin-bottom: 10px; }
+    .dress-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .dress-card {
-      background-color: #260a18;
-      border: 1px solid rgba(255, 92, 141, 0.2);
-      border-radius: 14px;
-      padding: 8px 4px;
-      cursor: pointer;
-      transition: transform 0.2s, border-color 0.2s;
-      position: relative;
+      background: #260a18; border: 1px solid rgba(255, 92, 141, 0.22);
+      border-radius: 14px; padding: 6px; cursor: pointer; position: relative;
     }
-
-    .dress-card:hover { transform: translateY(-2px); }
-
-    .dress-card.selected {
-      border-color: #ff2e6c;
-      background-color: #420f23;
-      box-shadow: 0 0 12px rgba(255, 46, 108, 0.4);
-    }
-
-    .dress-thumb {
-      width: 100%;
-      height: 118px;
-      border-radius: 10px;
-      margin-bottom: 6px;
-      border: 1px solid rgba(255, 92, 141, 0.18);
-      overflow: hidden;
-      background-size: cover;
-      background-position: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: #1c0711;
-    }
-
-    .dress-name {
-      font-size: 0.75rem;
-      font-weight: bold;
-      color: #ffe6ef;
-      margin-bottom: 2px;
-    }
-
-    .dress-tagline {
-      font-size: 0.65rem;
-      color: #ff7aa2;
-    }
-
+    .dress-card.selected { border-color: #ff2e6c; background: #420f23; }
     .dress-check {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      width: 18px;
-      height: 18px;
-      background-color: #4caf50;
-      border-radius: 50%;
-      color: white;
-      font-size: 11px;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 2;
+      position: absolute; top: 6px; right: 6px; width: 18px; height: 18px;
+      background: #4caf50; border-radius: 50%; color: #fff; font-size: 11px;
+      display: none; align-items: center; justify-content: center;
     }
-
     .dress-card.selected .dress-check { display: flex; }
-
-    .chips {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
+    .dress-img {
+      width: 100%; height: 124px; object-fit: cover; border-radius: 10px;
+      margin-bottom: 6px; background: #1c0711;
     }
-
-    .chip {
-      background-color: #2b0c1b;
-      border: 1px solid rgba(255, 92, 141, 0.25);
-      border-radius: 14px;
-      padding: 10px 4px;
-      cursor: pointer;
-      font-family: inherit;
-      color: #ffd6e3;
-      font-size: 0.78rem;
-      font-weight: bold;
-    }
-
-    .chip.active {
-      background-color: #59112b;
-      border-color: #ff5c8d;
-      color: #ffffff;
-    }
-
-    .chip span {
-      display: block;
-      font-size: 18px;
-      margin-bottom: 2px;
-    }
-
+    .dress-name { font-size: 0.74rem; font-weight: bold; color: #ffe6ef; }
+    .dress-tagline { font-size: 0.64rem; color: #ff7aa2; }
     .note-box {
-      background-color: #15060d;
-      border: 1px dashed rgba(255, 92, 141, 0.4);
-      border-radius: 16px;
-      padding: 12px;
-      font-size: 0.88rem;
-      color: #ffe8ef;
-      line-height: 1.7;
-      margin-bottom: 16px;
-      min-height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: #15060d; border: 1px dashed rgba(255, 92, 141, 0.4);
+      border-radius: 16px; padding: 12px; font-size: 0.88rem; color: #ffe8ef;
+      line-height: 1.7; margin-bottom: 14px; min-height: 60px;
+      display: flex; align-items: center; justify-content: center;
     }
-
     .surprise-btn {
-      width: 100%;
-      border: none;
-      border-radius: 999px;
-      padding: 12px 18px;
-      background: linear-gradient(135deg, #ff2e6c, #9e0f3f);
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 8px 24px rgba(255, 46, 108, 0.35);
+      width: 100%; border: none; border-radius: 999px; padding: 12px 18px;
+      background: linear-gradient(135deg, #ff2e6c, #9e0f3f); color: #fff;
+      font-family: inherit; font-size: 0.95rem; font-weight: bold; cursor: pointer;
     }
-
     .viewer-overlay {
-      position: fixed;
-      inset: 0;
+      position: fixed; inset: 0;
       background: radial-gradient(circle at center, #350a1e 0%, #100309 75%, #060103 100%);
-      z-index: 120;
-      display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      padding: 20px 16px 24px;
+      z-index: 120; display: none; flex-direction: column;
+      justify-content: space-between; align-items: center; padding: 20px 16px 24px;
       touch-action: none;
     }
-
     .viewer-overlay.show { display: flex; }
-
-    .viewer-top {
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .viewer-title {
-      font-size: 1rem;
-      font-weight: bold;
-      color: #ff94b5;
-    }
-
+    .viewer-top { width: 100%; max-width: 440px; display: flex; justify-content: space-between; align-items: center; }
+    .viewer-title { color: #ff94b5; font-weight: bold; }
     .viewer-close {
-      border: 1px solid rgba(255, 148, 181, 0.45);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-family: inherit;
-      font-size: 0.85rem;
-      cursor: pointer;
+      border: 1px solid rgba(255, 148, 181, 0.45); background: rgba(255, 255, 255, 0.08);
+      color: #fff; border-radius: 999px; padding: 6px 14px; cursor: pointer; font-family: inherit;
     }
-
     .stage-3d-wrap {
-      flex: 1;
-      width: 100%;
-      max-width: 420px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      perspective: 1100px;
-      cursor: grab;
-      user-select: none;
+      flex: 1; width: 100%; max-width: 420px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; perspective: 1100px; cursor: grab;
     }
-
-    .stage-3d-wrap:active { cursor: grabbing; }
-
-    .dress-3d-pivot {
-      width: 260px;
-      height: 370px;
-      position: relative;
-      transform-style: preserve-3d;
-      transition: transform 0.06s linear;
-    }
-
+    .dress-3d-pivot { width: 260px; height: 370px; position: relative; transform-style: preserve-3d; }
     .dress-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 22px;
-      background-size: cover;
-      background-position: center;
-      background-color: #1c0711;
-      border: 1px solid rgba(247, 198, 110, 0.3);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-      overflow: hidden;
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: 20px; overflow: hidden; border: 1px solid rgba(247, 198, 110, 0.3);
     }
-
+    .dress-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .dress-face.back { transform: rotateY(180deg); }
-
-    .viewer-hint {
-      margin-top: 12px;
-      font-size: 0.82rem;
-      color: #f7c66e;
-    }
-
-    .viewer-controls {
-      width: 100%;
-      max-width: 420px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .angle-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-
+    .viewer-hint { margin-top: 12px; font-size: 0.82rem; color: #f7c66e; }
+    .viewer-controls { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 10px; }
+    .angle-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
     .angle-btn {
-      border: 1px solid rgba(255, 92, 141, 0.35);
-      background: #260a18;
-      color: #ffd8e5;
-      border-radius: 12px;
-      padding: 8px 4px;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: bold;
-      cursor: pointer;
+      border: 1px solid rgba(255, 92, 141, 0.35); background: #260a18; color: #ffd8e5;
+      border-radius: 12px; padding: 8px 4px; font-family: inherit; font-weight: bold; cursor: pointer;
     }
-
-    .angle-btn.active {
-      background: #7c133b;
-      border-color: #ff6b9a;
-      color: #fff;
-    }
-
+    .angle-btn.active { background: #7c133b; border-color: #ff6b9a; color: #fff; }
     .confirm-dress-btn {
-      width: 100%;
-      border: none;
-      border-radius: 999px;
-      padding: 13px 18px;
-      background: linear-gradient(135deg, #ff2e6c, #9e0f3f);
-      color: #fff;
-      font-family: inherit;
-      font-size: 0.98rem;
-      font-weight: bold;
-      cursor: pointer;
-      box-shadow: 0 10px 26px rgba(255, 46, 108, 0.4);
+      width: 100%; border: none; border-radius: 999px; padding: 13px 18px;
+      background: linear-gradient(135deg, #ff2e6c, #9e0f3f); color: #fff;
+      font-family: inherit; font-size: 0.98rem; font-weight: bold; cursor: pointer;
     }
-
     .modal {
-      position: fixed;
-      inset: 0;
-      background-color: rgba(8, 2, 5, 0.82);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 50;
+      position: fixed; inset: 0; background: rgba(8, 2, 5, 0.82); display: none;
+      align-items: center; justify-content: center; padding: 18px; z-index: 50;
     }
-
     .modal.show { display: flex; }
-
     .modal-card {
-      width: 100%;
-      max-width: 370px;
-      background-color: #210915;
-      border: 1px solid rgba(255, 92, 141, 0.5);
-      border-radius: 24px;
-      padding: 24px 18px 20px;
-      text-align: center;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7);
+      width: 100%; max-width: 370px; background: #210915; border: 1px solid rgba(255, 92, 141, 0.5);
+      border-radius: 24px; padding: 24px 18px 20px; text-align: center;
     }
-
-    .modal-card h2 {
-      color: #ff7aa2;
-      font-size: 1.15rem;
-      margin-bottom: 10px;
-    }
-
-    .modal-card p {
-      color: #ffeaf0;
-      font-size: 0.92rem;
-      line-height: 1.8;
-      white-space: pre-line;
-      margin-bottom: 18px;
-    }
-
+    .modal-card h2 { color: #ff7aa2; font-size: 1.15rem; margin-bottom: 10px; }
+    .modal-card p { color: #ffeaf0; font-size: 0.92rem; line-height: 1.8; white-space: pre-line; margin-bottom: 18px; }
     .close-btn {
-      border: none;
-      background-color: #d61c58;
-      color: #ffffff;
-      font-family: inherit;
-      font-weight: bold;
-      font-size: 0.88rem;
-      padding: 8px 24px;
-      border-radius: 999px;
-      cursor: pointer;
+      border: none; background: #d61c58; color: #fff; font-family: inherit;
+      font-weight: bold; padding: 8px 24px; border-radius: 999px; cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <div class="confetti-layer" id="confettiLayer"></div>
-
   <main class="card">
     <div class="badge">🔥 انتهى وقت الانتظار.. تجهّزي من هلق</div>
     <div class="hero-icon">🥂</div>
     <h1>الحمد لله عالسلامة.. والليلة إلك حساب تاني</h1>
-    <p class="lead">
-      خلصت أيام الأعذار، ورجعتي بكامل فتنتك. جهّزي حالك من هلق لليلة نار ما رح تنساها أبداً.
-    </p>
+    <p class="lead">خلصت أيام الأعذار، ورجعتي بكامل فتنتك. جهّزي حالك من هلق لليلة نار ما رح تنساها أبداً.</p>
 
     <div class="timer-box">
       <div class="timer-label" id="timerLabel">⏳ باقي على بداية سهرتنا (10:00 المسا)</div>
       <div class="timer-grid">
         <div class="time-cell"><span class="time-num" id="hours">00</span><span class="time-unit">ساعة</span></div>
-        <div class="time-cell"><span class="time-num" id="minutes">00</span>
+        <div class="time-cell"><span class="time-num" id="minutes">00</span><span class="time-unit">دقيقة</span></div>
+        <div class="time-cell"><span class="time-num" id="seconds">00</span><span class="time-unit">ثانية</span></div>
+      </div>
+    </div>
+
+    <div class="dress-section">
+      <div class="dress-title">💋 اختاري الفستان يلي رح تلبسيلي ياه الليلة:</div>
+      <div class="dress-hint">اضغطي عالفستان ليعرضه بملء الشاشة وتفتليه من كل الجهات</div>
+      <div class="dress-grid">
+        <div class="dress-card" onclick="openViewer(0)">
+          <div class="dress-check">✓</div>
+          <img class="dress-img" src="1798459046762.png" alt="المخملي العنابي" />
+          <div class="dress-name">المخملي العنابي</div>
+          <div class="dress-tagline">مثيرة وجريئة</div>
+        </div>
+        <div class="dress-card" onclick="openViewer(1)">
+          <div class="dress-check">✓</div>
+          <img class="dress-img" src="1798458984774.png" alt="الحرير الأسود" />
+          <div class="dress-name">الحرير الأسود</div>
+          <div class="dress-tagline">قمة الجاذبية</div>
+        </div>
+        <div class="dress-card" onclick="openViewer(2)">
+          <div class="dress-check">✓</div>
+          <img class="dress-img" src="1798458977843.png" alt="الأخضر الزمردي" />
+          <div class="dress-name">الأخضر الزمردي</div>
+          <div class="dress-tagline">سحر وأنوثة</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-box" id="noteBox">لا تضيعي وقت.. بلّشي جهّزي حالك من هلق، لأنو الليلة مو متل أي ليلة ولهفتي وصلت لأقصاها.</div>
+    <button class="surprise-btn" onclick="openSurprise()">افتحي خطة الليلة 💌</button>
+  </main>
+
+  <section class="viewer-overlay" id="viewerOverlay">
+    <div class="viewer-top">
+      <div class="viewer-title" id="viewerTitle">المخملي العنابي 🍷</div>
+      <button class="viewer-close" onclick="closeViewer()">إغلاق ✕</button>
+    </div>
+    <div class="stage-3d-wrap" id="stage3dWrap">
+      <div class="dress-3d-pivot" id="dressPivot">
+        <div class="dress-face front"><img id="frontImg" src="" alt="" /></div>
+        <div class="dress-face back"><img id="backImg" src="" alt="" /></div>
+      </div>
+      <div class="viewer-hint">اسحبي يمين ويسار أو فوق وتحت لتشوفيه من كل الجهات</div>
+    </div>
+    <div class="viewer-controls">
+      <div class="angle-row">
+        <button class="angle-btn active" id="btnFront" onclick="setAngle(0,0,this)">الأمام</button>
+        <button class="angle-btn" id="btnSide" onclick="setAngle(80,0,this)">الجنب</button>
+        <button class="angle-btn" id="btnBack" onclick="setAngle(180,0,this)">الخلف</button>
+        <button class="angle-btn" id="btnAuto" onclick="toggleAutoSpin(this)">دوران ↻</button>
+      </div>
+      <button class="confirm-dress-btn" onclick="confirmSelectedDress()">اعتمد هاد الفستان لليلة 💋</button>
+    </div>
+  </section>
+
+  <div class="modal" id="modal" onclick="closeSurprise()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <h2 id="modalTitle">ما في تراجع الليلة 😈🔥</h2>
+      <p id="modalMessage">صبرت بما فيه الكفاية، وهلق رجعتي بكامل طاقتك. تجهّزي من هلق لليلة ما رح تنسيها.</p>
+      <button class="close-btn" onclick="closeSurprise()">جاهزة يا قلبي 😉</button>
+    </div>
+  </div>
+
+  <script>
+    var dresses = [
+      { file: "1798459046762.png", name: "المخملي العنابي 🍷", note: "اخترتِ المخملي العنابي 🍷؟ الليلة رح تطلعي فيه بتجنني!", modalTitle: "خطة الليلة بالمخملي العنابي 😈🔥", modalText: "تجهّزي للمخملي العنابي 🍷\nلون دافئ ومثير وجريء لأقصى حد." },
+      { file: "1798458984774.png", name: "الحرير الأسود 🖤", note: "اخترتِ الحرير الأسود 🖤؟ قمة الجاذبية والجرأة!", modalTitle: "خطة الليلة بالحرير الأسود 😈🔥", modalText: "تجهّزي للحرير الأسود 🖤\nالليلة رح تدوخي قلبي." },
+      { file: "1798458977843.png", name: "الأخضر الزمردي 💚", note: "اخترتِ الأخضر الزمردي 💚؟ سحر وأنوثة بياخدوا العقل!", modalTitle: "خطة الليلة بالأخضر الزمردي 😈🔥", modalText: "تجهّزي للأخضر الزمردي 💚\nملكة متوجة بقلبي." }
+    ];
+    var activeIdx = 0, confirmedIdx = -1, rotY = 0, rotX = 0, dragging = false, sx = 0, sy = 0, spinTimer = null;
+
+    function applyRot() {
+      document.getElementById("dressPivot").style.transform = "rotateX(" + rotX + "deg) rotateY(" + rotY + "deg)";
+    }
+    function stopSpin() {
+      if (spinTimer) { clearInterval(spinTimer); spinTimer = null; }
+      document.getElementById("btnAuto").classList.remove("active");
+    }
+    function openViewer(i) {
+      activeIdx = i; var d = dresses[i];
+      document.getElementById("viewerTitle").textContent = d.name;
+      document.getElementById("frontImg").src = d.file;
+      document.getElementById("backImg").src = d.file;
+      rotY = 0; rotX = 0; stopSpin(); applyRot();
+      document.getElementById("viewerOverlay").classList.add("show");
+    }
+    function closeViewer() { stopSpin(); document.getElementById("viewerOverlay").classList.remove("show"); }
+    function setAngle(y, x, btn) {
+      stopSpin(); rotY = y; rotX = x; applyRot();
+      document.querySelectorAll(".angle-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+    function toggleAutoSpin(btn) {
+      if (spinTimer) { stopSpin(); return; }
+      btn.classList.add("active");
+      spinTimer = setInterval(function() { rotY = (rotY + 2.2) % 360; applyRot(); }, 30);
+    }
+    function confirmSelectedDress() {
+      confirmedIdx = activeIdx;
+      var cards = document.querySelectorAll(".dress-card");
+      cards.forEach(c => c.classList.remove("selected"));
+      cards[confirmedIdx].classList.add("selected");
+      document.getElementById("noteBox").textContent = dresses[confirmedIdx].note;
+      closeViewer();
+    }
+    var stage = document.getElementById("stage3dWrap");
+    stage.addEventListener("pointerdown", e => { stopSpin(); dragging = true; sx = e.clientX; sy = e.clientY; });
+    window.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      rotY += (e.clientX - sx) * 0.9;
+      rotX = Math.max(-28, Math.min(28, rotX - (e.clientY - sy) * 0.45));
+      sx = e.clientX; sy = e.clientY; applyRot();
+    });
+    window.addEventListener("pointerup", () => dragging = false);
+    function openSurprise() {
+      if (confirmedIdx >= 0) {
+        document.getElementById("modalTitle").textContent = dresses[confirmedIdx].modalTitle;
+        document.getElementById("modalMessage").textContent = dresses[confirmedIdx].modalText;
+      }
+      document.getElementById("modal").classList.add("show");
+    }
+    function closeSurprise() { document.getElementById("modal").classList.remove("show"); }
+    function pad(n) { return n < 10 ? "0" + n : "" + n; }
+    function updateTimer() {
+      var now = new Date(), target = new Date();
+      target.setHours(22, 0, 0, 0);
+      var diff = target.getTime() - now.getTime();
+      if (diff <= 0) {
+        document.getElementById("timerLabel").textContent = "🔥 بلشت سهرتنا.. ما عاد في وقت للانتظار";
+        hours.textContent = minutes.textContent = seconds.textContent = "00"; return;
+      }
+      var s = Math.floor(diff / 1000);
+      hours.textContent = pad(Math.floor(s / 3600));
+      minutes.textContent = pad(Math.floor((s % 3600) / 60));
+      seconds.textContent = pad(s % 60);
+    }
+    updateTimer(); setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
