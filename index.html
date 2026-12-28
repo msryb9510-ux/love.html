@@ -95,7 +95,6 @@
       margin-bottom: 14px;
     }
 
-    /* مؤقت السهرة */
     .timer-box {
       background-color: #14050c;
       border: 1px solid rgba(247, 198, 110, 0.4);
@@ -136,7 +135,6 @@
       color: #d9a7b8;
     }
 
-    /* قسم الفساتين */
     .dress-section {
       background-color: #16060e;
       border: 1px solid rgba(255, 92, 141, 0.25);
@@ -149,6 +147,12 @@
       font-size: 0.88rem;
       color: #ff8fb1;
       font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .dress-hint {
+      font-size: 0.72rem;
+      color: #d8a9ba;
       margin-bottom: 10px;
     }
 
@@ -162,7 +166,7 @@
       background-color: #260a18;
       border: 1px solid rgba(255, 92, 141, 0.2);
       border-radius: 14px;
-      padding: 6px;
+      padding: 8px 4px;
       cursor: pointer;
       transition: transform 0.2s, border-color 0.2s;
       position: relative;
@@ -178,24 +182,32 @@
       box-shadow: 0 0 12px rgba(255, 46, 108, 0.4);
     }
 
-    .dress-img {
+    .dress-svg-box {
       width: 100%;
-      aspect-ratio: 3/4;
-      border-radius: 10px;
-      object-fit: cover;
+      height: 90px;
       margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .dress-name {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       font-weight: bold;
       color: #ffe6ef;
+      margin-bottom: 2px;
+    }
+
+    .dress-tagline {
+      font-size: 0.65rem;
+      color: #ff7aa2;
+      font-weight: normal;
     }
 
     .dress-check {
       position: absolute;
-      top: 10px;
-      right: 10px;
+      top: 6px;
+      right: 6px;
       width: 18px;
       height: 18px;
       background-color: #4caf50;
@@ -271,6 +283,145 @@
       box-shadow: 0 8px 24px rgba(255, 46, 108, 0.35);
     }
 
+    /* عارض الفستان 360 بملء الشاشة */
+    .viewer-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #350a1e 0%, #100309 75%, #060103 100%);
+      z-index: 120;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 16px 24px;
+      touch-action: none;
+    }
+
+    .viewer-overlay.show {
+      display: flex;
+    }
+
+    .viewer-top {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .viewer-title {
+      font-size: 1rem;
+      font-weight: bold;
+      color: #ff94b5;
+    }
+
+    .viewer-close {
+      border: 1px solid rgba(255, 148, 181, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .stage-3d-wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      perspective: 1100px;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .stage-3d-wrap:active {
+      cursor: grabbing;
+    }
+
+    .dress-3d-pivot {
+      width: 240px;
+      height: 310px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.06s linear;
+    }
+
+    .dress-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 26px;
+      background: radial-gradient(circle at 50% 30%, rgba(255, 92, 141, 0.16), rgba(20, 5, 12, 0.15));
+      border: 1px solid rgba(247, 198, 110, 0.25);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .dress-face.back {
+      transform: rotateY(180deg);
+    }
+
+    .viewer-hint {
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: #f7c66e;
+    }
+
+    .viewer-controls {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .angle-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .angle-btn {
+      border: 1px solid rgba(255, 92, 141, 0.35);
+      background: #260a18;
+      color: #ffd8e5;
+      border-radius: 12px;
+      padding: 8px 4px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .angle-btn.active {
+      background: #7c133b;
+      border-color: #ff6b9a;
+      color: #fff;
+    }
+
+    .confirm-dress-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 18px;
+      background: linear-gradient(135deg, #ff2e6c, #9e0f3f);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(255, 46, 108, 0.4);
+    }
+
     .modal {
       position: fixed;
       inset: 0;
@@ -333,7 +484,6 @@
       خلصت أيام الأعذار، ورجعتي بكامل فتنتك. جهّزي حالك من هلق لليلة نار ما رح تنساها أبداً.
     </p>
 
-    <!-- مؤقت السهرة -->
     <div class="timer-box">
       <div class="timer-label" id="timerLabel">⏳ باقي على بداية سهرتنا (10:00 المسا)</div>
       <div class="timer-grid">
@@ -343,24 +493,51 @@
       </div>
     </div>
 
-    <!-- قسم اختيار الفستان -->
     <div class="dress-section">
       <div class="dress-title">💋 اختاري الفستان يلي رح تلبسيلي ياه الليلة:</div>
+      <div class="dress-hint">اضغطي عالفستان ليعرضه بملء الشاشة وتفتليه من كل الجهات</div>
       <div class="dress-grid">
-        <div class="dress-card" onclick="selectDress(0, 'المخملي العنابي 🍷')">
+        <div class="dress-card" onclick="openViewer(0)">
           <div class="dress-check">✓</div>
-          <img class="dress-img" src="cb18f5-0-ready_to_use.jpg" alt="مخملي عنابي">
+          <div class="dress-svg-box">
+            <svg viewBox="0 0 100 120" width="100%" height="100%">
+              <path d="M50 15 L42 22 Q50 20 58 22 Z" fill="#d4af37" />
+              <path d="M38 24 C34 24 32 30 36 38 C39 44 42 42 50 45 C58 42 61 44 64 38 C68 30 66 24 62 24 C57 24 53 30 50 30 C47 30 43 24 38 24 Z" fill="#800a26" />
+              <path d="M36 38 C35 50 34 65 32 95 C45 99 55 99 68 95 C66 65 65 50 64 38 C58 42 42 42 36 38 Z" fill="#9e0f33" />
+              <path d="M40 50 Q50 56 60 50" stroke="#ff4d79" stroke-width="1.5" fill="none" />
+              <path d="M36 68 Q50 74 64 68" stroke="#ff4d79" stroke-width="1.5" fill="none" />
+            </svg>
+          </div>
           <div class="dress-name">المخملي العنابي</div>
+          <div class="dress-tagline">مثيرة وجريئة</div>
         </div>
-        <div class="dress-card" onclick="selectDress(1, 'الحرير الأسود 🖤')">
+
+        <div class="dress-card" onclick="openViewer(1)">
           <div class="dress-check">✓</div>
-          <img class="dress-img" src="15810918493276893192.jpg" alt="حرير أسود">
+          <div class="dress-svg-box">
+            <svg viewBox="0 0 100 120" width="100%" height="100%">
+              <path d="M50 15 L42 22 Q50 20 58 22 Z" fill="#d4af37" />
+              <path d="M37 22 C34 22 31 32 36 40 C42 48 50 46 64 40 C69 32 66 22 63 22 C56 22 52 32 50 32 C48 32 44 22 37 22 Z" fill="#151518" />
+              <path d="M36 40 C35 52 34 68 31 100 C45 104 55 104 69 100 C66 68 65 52 64 40 Z" fill="#1c1c22" />
+              <path d="M38 52 C45 56 55 56 62 52" stroke="#d4af37" stroke-width="1" fill="none" />
+            </svg>
+          </div>
           <div class="dress-name">الحرير الأسود</div>
+          <div class="dress-tagline">قمة الجاذبية</div>
         </div>
-        <div class="dress-card" onclick="selectDress(2, 'الأخضر الزمردي 💚')">
+
+        <div class="dress-card" onclick="openViewer(2)">
           <div class="dress-check">✓</div>
-          <img class="dress-img" src="e8d879-2-v3.jpg" alt="أخضر زمردي">
+          <div class="dress-svg-box">
+            <svg viewBox="0 0 100 120" width="100%" height="100%">
+              <path d="M50 15 L42 22 Q50 20 58 22 Z" fill="#d4af37" />
+              <path d="M30 26 C30 26 40 28 50 32 C60 28 70 26 70 26 C66 36 62 42 50 44 C38 42 34 36 30 26 Z" fill="#084729" />
+              <path d="M34 38 C34 52 32 68 29 100 C45 103 55 103 71 100 C68 68 66 52 66 38 C58 43 42 43 34 38 Z" fill="#0c633a" />
+              <path d="M33 55 Q50 60 67 55" stroke="#129658" stroke-width="1.2" fill="none" />
+            </svg>
+          </div>
           <div class="dress-name">الأخضر الزمردي</div>
+          <div class="dress-tagline">سحر وأنوثة</div>
         </div>
       </div>
     </div>
@@ -378,6 +555,32 @@
     <button class="surprise-btn" onclick="openSurprise()">افتحي خطة الليلة 💌</button>
   </main>
 
+  <!-- عارض 360 بملء الشاشة -->
+  <section class="viewer-overlay" id="viewerOverlay" aria-label="معاينة الفستان بزاوية 360">
+    <div class="viewer-top">
+      <div class="viewer-title" id="viewerTitle">المخملي العنابي 🍷</div>
+      <button class="viewer-close" onclick="closeViewer()">إغلاق ✕</button>
+    </div>
+
+    <div class="stage-3d-wrap" id="stage3dWrap">
+      <div class="dress-3d-pivot" id="dressPivot">
+        <div class="dress-face front" id="dressFront"></div>
+        <div class="dress-face back" id="dressBack"></div>
+      </div>
+      <div class="viewer-hint">اسحبي يمين ويسار أو فوق وتحت لتشوفيه من كل الجهات</div>
+    </div>
+
+    <div class="viewer-controls">
+      <div class="angle-row">
+        <button class="angle-btn active" id="btnFront" onclick="setAngle(0, 0, this)">الأمام</button>
+        <button class="angle-btn" id="btnSide" onclick="setAngle(75, 0, this)">الجنب</button>
+        <button class="angle-btn" id="btnBack" onclick="setAngle(180, 0, this)">الخلف</button>
+        <button class="angle-btn" id="btnAuto" onclick="toggleAutoSpin(this)">دوران ↻</button>
+      </div>
+      <button class="confirm-dress-btn" onclick="confirmSelectedDress()">اعتمد هاد الفستان لليلة 💋</button>
+    </div>
+  </section>
+
   <div class="modal" id="modal" onclick="closeSurprise()">
     <div class="modal-card" onclick="event.stopPropagation()">
       <h2 id="modalTitle">ما في تراجع الليلة 😈🔥</h2>
@@ -390,25 +593,142 @@
   </div>
 
   <script>
+    var dresses = [
+      {
+        name: "المخملي العنابي 🍷",
+        note: "اخترتِ المخملي العنابي 🍷؟ لون الإثارة والدلع.. الليلة رح تطلعي فيه بتجنني!",
+        modalTitle: "خطة الليلة بالمخملي العنابي 😈🔥",
+        modalText: "تجهّزي للمخملي العنابي 🍷\n\nلون دافئ ومثير وجريء لأقصى حد..\nرح تطلعي فيه أميرة ليلتي، وجهّزي حالك لأنو الشوق واصل حده ومستحيل أقاوم جمالك فيه!",
+        frontSvg: '<svg viewBox="0 0 140 190" width="88%" height="88%"><path d="M70 18 L56 30 Q70 26 84 30 Z" fill="#d4af37"/><path d="M46 34 C38 34 35 46 42 60 C48 70 56 68 70 72 C84 68 92 70 98 60 C105 46 102 34 94 34 C84 34 76 44 70 44 C64 44 56 34 46 34 Z" fill="#7c0824"/><path d="M42 60 C40 84 38 116 34 170 C58 178 82 178 106 170 C102 116 100 84 98 60 C84 68 56 68 42 60 Z" fill="#a81038"/><path d="M48 86 Q70 96 92 86" stroke="#ff6b94" stroke-width="2.5" fill="none"/><path d="M42 124 Q70 134 98 124" stroke="#ff6b94" stroke-width="2.5" fill="none"/></svg>',
+        backSvg: '<svg viewBox="0 0 140 190" width="88%" height="88%"><path d="M46 34 C38 34 35 46 42 60 L54 115 L34 170 C58 178 82 178 106 170 L86 115 L98 60 C105 46 102 34 94 34 L82 34 L76 110 L64 110 L58 34 Z" fill="#6b061e"/><path d="M52 52 L88 76 M88 52 L52 76 M50 84 L90 104 M90 84 L50 104" stroke="#f7c66e" stroke-width="2.4" stroke-linecap="round"/></svg>'
+      },
+      {
+        name: "الحرير الأسود 🖤",
+        note: "اخترتِ الحرير الأسود 🖤؟ قمة الجاذبية والجرأة.. رح تدوخيني فيه الليلة!",
+        modalTitle: "خطة الليلة بالحرير الأسود 😈🔥",
+        modalText: "تجهّزي للحرير الأسود 🖤\n\nالأسود دايماً بياخد العقل، فكيف لما يكون حرير ناعم عليكي؟\nالليلة رح تدوخي قلبي وتخليني عاجز قدام فتنتك وجاذبيتك، ناطر اللحظة على أحر من الجمر!",
+        frontSvg: '<svg viewBox="0 0 140 190" width="88%" height="88%"><path d="M48 26 L48 56 M92 26 L92 56" stroke="#d4af37" stroke-width="2.5"/><path d="M44 48 C38 48 36 62 44 74 C56 86 84 86 96 74 C104 62 102 48 96 48 C84 56 56 56 44 48 Z" fill="#18181d"/><path d="M44 74 C42 102 40 132 34 174 C58 180 82 180 106 174 C100 132 98 102 96 74 Z" fill="#26262f"/><path d="M46 106 Q70 116 94 106" stroke="#d4af37" stroke-width="1.6" fill="none"/></svg>',
+        backSvg: '<svg viewBox="0 0 140 190" width="88%" height="88%"><path d="M48 26 L48 58 M92 26 L92 58" stroke="#d4af37" stroke-width="2.5"/><path d="M44 54 C36 72 38 110 34 174 C58 180 82 180 106 174 C102 110 104 72 96 54 L82 64 L80 125 L60 125 L58 64 Z" fill="#121216"/><line x1="70" y1="62" x2="70" y2="174" stroke="#d4af37" stroke-width="2" stroke-dasharray="5 5"/></svg>'
+      },
+      {
+        name: "الأخضر الزمردي 💚",
+        note: "اخترتِ الأخضر الزمردي 💚؟ سحر وأنوثة بياخدوا العقل.. ناطر أشوفك فيه!",
+        modalTitle: "خطة الليلة بالأخضر الزمردي 😈🔥",
+        modalText: "تجهّزي للأخضر الزمردي 💚\n\nلون ملكي وفاتن بيبرز كل تفاصيل جمالك وجاذبيتك..\nرح تكوني الليلة ملكة متوجة بقلبي، وجهّزي حالك لليلة مليانة غزل ودلال ما إلو نهاية!",
+        frontSvg: '<svg viewBox="0 0 140 190" width="88%" height="88%"><path d="M70 18 L56 30 Q70 26 84 30 Z" fill="#d4af37"/><path d="M32 42 C46 46 58 50 70 56 C82 50 94 46 108 42 C102 60 94 72 70 76 C46 72 38 60 32 42 Z" fill="#084729"/><path d="M42 70 C40 100 38 134 32 174 C58 180 82 180 108 174 C102 134 100 100 98 70 C82 78 58 78 42 70 Z" fill="#0f7344"/><path d="M42 112 Q70 122 98 112" stroke="#45d38f" stroke-width="2" fill="none"/></svg>',
+        backSvg: '<svg viewBox="0 0 140 190" width="88%" height="88%"><path d="M32 42 C46 46 58 50 70 56 C82 50 94 46 108 42 L96 86 L108 174 C82 180 58 180 32 174 L44 86 Z" fill="#073d23"/><path d="M54 68 Q70 84 86 68" stroke="#f7c66e" stroke-width="2.6" fill="none"/><circle cx="70" cy="84" r="5" fill="#f7c66e"/></svg>'
+      }
+    ];
+
     var notes = [
       "لا تضيعي وقت.. بلّشي جهّزي حالك من هلق، لأنو الليلة مو متل أي ليلة ولهفتي وصلت لأقصاها.",
       "اختاري أكتر شي بيليق بجرأتك اليوم، لأنو عيوني وقلبي ناطرينك على أحر من الجمر.",
       "اليوم ما في حدود ولا هدوء.. بس أنا وإنتِ وليلة بتشعل الجو."
     ];
 
-    var selectedDressName = "";
+    var activeDressIdx = 0;
+    var confirmedDressIdx = -1;
+    var rotY = 0;
+    var rotX = 0;
+    var isDragging = false;
+    var startX = 0;
+    var startY = 0;
+    var autoSpinTimer = null;
 
-    function selectDress(idx, name) {
-      var cards = document.querySelectorAll(".dress-card");
-      for (var i = 0; i < cards.length; i++) {
-        cards[i].classList.remove("selected");
+    function applyTransform() {
+      var pivot = document.getElementById("dressPivot");
+      pivot.style.transform = "rotateX(" + rotX + "deg) rotateY(" + rotY + "deg)";
+    }
+
+    function stopAutoSpin() {
+      if (autoSpinTimer) {
+        clearInterval(autoSpinTimer);
+        autoSpinTimer = null;
       }
-      cards[idx].classList.add("selected");
-      selectedDressName = name;
-      
-      document.getElementById("noteBox").textContent = "اخترتِ " + name + "؟ اختيار بياخد العقل.. الليلة رح تطلعي فيه بتجنني!";
+      var btnAuto = document.getElementById("btnAuto");
+      if (btnAuto) btnAuto.classList.remove("active");
+    }
+
+    function openViewer(idx) {
+      activeDressIdx = idx;
+      var d = dresses[idx];
+      document.getElementById("viewerTitle").textContent = d.name;
+      document.getElementById("dressFront").innerHTML = d.frontSvg;
+      document.getElementById("dressBack").innerHTML = d.backSvg;
+      rotY = 0;
+      rotX = 0;
+      stopAutoSpin();
+      setActiveAngleBtn("btnFront");
+      applyTransform();
+      document.getElementById("viewerOverlay").classList.add("show");
+    }
+
+    function closeViewer() {
+      stopAutoSpin();
+      document.getElementById("viewerOverlay").classList.remove("show");
+    }
+
+    function setActiveAngleBtn(id) {
+      var ids = ["btnFront", "btnSide", "btnBack", "btnAuto"];
+      for (var i = 0; i < ids.length; i++) {
+        document.getElementById(ids[i]).classList.remove("active");
+      }
+      if (id) document.getElementById(id).classList.add("active");
+    }
+
+    function setAngle(y, x, btn) {
+      stopAutoSpin();
+      rotY = y;
+      rotX = x;
+      applyTransform();
+      setActiveAngleBtn(btn.id);
+    }
+
+    function toggleAutoSpin(btn) {
+      if (autoSpinTimer) {
+        stopAutoSpin();
+        return;
+      }
+      setActiveAngleBtn(btn.id);
+      autoSpinTimer = setInterval(function() {
+        rotY = (rotY + 2.2) % 360;
+        applyTransform();
+      }, 30);
+    }
+
+    function confirmSelectedDress() {
+      confirmedDressIdx = activeDressIdx;
+      var cards = document.querySelectorAll(".dress-card");
+      for (var i = 0; i < cards.length; i++) cards[i].classList.remove("selected");
+      cards[confirmedDressIdx].classList.add("selected");
+      document.getElementById("noteBox").textContent = dresses[confirmedDressIdx].note;
+      closeViewer();
       launchConfetti();
     }
+
+    var stage = document.getElementById("stage3dWrap");
+    stage.addEventListener("pointerdown", function(e) {
+      stopAutoSpin();
+      setActiveAngleBtn("");
+      isDragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+    });
+
+    window.addEventListener("pointermove", function(e) {
+      if (!isDragging) return;
+      var dx = e.clientX - startX;
+      var dy = e.clientY - startY;
+      startX = e.clientX;
+      startY = e.clientY;
+      rotY += dx * 0.9;
+      rotX = Math.max(-28, Math.min(28, rotX - dy * 0.45));
+      applyTransform();
+    });
+
+    window.addEventListener("pointerup", function() {
+      isDragging = false;
+    });
 
     function showNote(index, el) {
       document.getElementById("noteBox").textContent = notes[index];
@@ -420,15 +740,13 @@
     function openSurprise() {
       var title = document.getElementById("modalTitle");
       var msg = document.getElementById("modalMessage");
-      
-      if (selectedDressName) {
-        title.textContent = "ناطر أشوفك فيه 😈🔥";
-        msg.textContent = "اخترتِ " + selectedDressName + "؟ ذوقك بياخد العقل وما برحم!\n\nصبرت بما فيه الكفاية، وهلق رجعتي بكامل طاقتك.\nتجهّزي من هلق، خدي راحتك وزبطي مزاجك، لأنو الليلة رح تكون مثيرة ومختلفة بكل تفاصيلها، وما رح أخليكي تنسي ولا ثانية منها.";
+      if (confirmedDressIdx >= 0) {
+        title.textContent = dresses[confirmedDressIdx].modalTitle;
+        msg.textContent = dresses[confirmedDressIdx].modalText;
       } else {
         title.textContent = "ما في تراجع الليلة 😈🔥";
         msg.textContent = "صبرت بما فيه الكفاية، وهلق رجعتي بكامل طاقتك.\nتجهّزي من هلق، خدي راحتك وزبطي مزاجك،\nلأنو الليلة رح تكون مثيرة بكل معنى الكلمة،\nوما رح أخليكي تنسي ولا ثانية منها.";
       }
-      
       document.getElementById("modal").classList.add("show");
       launchConfetti();
     }
