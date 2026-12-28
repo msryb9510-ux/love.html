@@ -111,13 +111,44 @@
       flex: 1; width: 100%; max-width: 420px; display: flex; flex-direction: column;
       align-items: center; justify-content: center; perspective: 1100px; cursor: grab;
     }
-    .dress-3d-pivot { width: 260px; height: 370px; position: relative; transform-style: preserve-3d; }
+    .dress-3d-pivot {
+      width: 260px; height: 370px; position: relative;
+      transform-style: preserve-3d; transition: transform 0.08s linear;
+    }
     .dress-face {
       position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-      border-radius: 20px; overflow: hidden; border: 1px solid rgba(247, 198, 110, 0.3);
+      border-radius: 20px; overflow: hidden; border: 1px solid rgba(247, 198, 110, 0.35);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.65);
     }
-    .dress-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .dress-face.back { transform: rotateY(180deg); }
+    .dress-face img.real-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dress-face.back { transform: rotateY(180deg); background: #14050c; }
+
+    /* الظهر التخيلي الواقعي */
+    .back-concept {
+      position: relative; width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .back-concept img.ghost-photo {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: blur(10px) brightness(0.32) saturate(1.25);
+      transform: scale(1.12) scaleX(-1);
+    }
+    .back-concept .veil {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 50% 24%, rgba(247, 198, 110, 0.16), transparent 46%),
+        linear-gradient(180deg, rgba(12, 3, 8, 0.55) 0%, rgba(16, 4, 11, 0.25) 45%, rgba(10, 2, 7, 0.78) 100%);
+    }
+    .back-concept svg.back-cut {
+      position: relative; z-index: 2; width: 100%; height: 100%;
+    }
+    .back-tag {
+      position: absolute; top: 12px; left: 12px; z-index: 3;
+      background: rgba(15, 4, 10, 0.78); color: #f7c66e;
+      border: 1px solid rgba(247, 198, 110, 0.45);
+      border-radius: 999px; padding: 3px 10px; font-size: 0.7rem; font-weight: bold;
+    }
+
     .viewer-hint { margin-top: 12px; font-size: 0.82rem; color: #f7c66e; }
     .viewer-controls { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 10px; }
     .angle-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
@@ -200,8 +231,8 @@
     </div>
     <div class="stage-3d-wrap" id="stage3dWrap">
       <div class="dress-3d-pivot" id="dressPivot">
-        <div class="dress-face front"><img id="frontImg" src="" alt="" /></div>
-        <div class="dress-face back"><img id="backImg" src="" alt="" /></div>
+        <div class="dress-face front"><img id="frontImg" class="real-photo" src="" alt="" /></div>
+        <div class="dress-face back" id="backFace"></div>
       </div>
       <div class="viewer-hint">اسحبي يمين ويسار أو فوق وتحت لتشوفيه من كل الجهات</div>
     </div>
@@ -226,11 +257,74 @@
 
   <script>
     var dresses = [
-      { file: "1798459046762.png", name: "المخملي العنابي 🍷", note: "اخترتِ المخملي العنابي 🍷؟ الليلة رح تطلعي فيه بتجنني!", modalTitle: "خطة الليلة بالمخملي العنابي 😈🔥", modalText: "تجهّزي للمخملي العنابي 🍷\nلون دافئ ومثير وجريء لأقصى حد." },
-      { file: "1798458984774.png", name: "الحرير الأسود 🖤", note: "اخترتِ الحرير الأسود 🖤؟ قمة الجاذبية والجرأة!", modalTitle: "خطة الليلة بالحرير الأسود 😈🔥", modalText: "تجهّزي للحرير الأسود 🖤\nالليلة رح تدوخي قلبي." },
-      { file: "1798458977843.png", name: "الأخضر الزمردي 💚", note: "اخترتِ الأخضر الزمردي 💚؟ سحر وأنوثة بياخدوا العقل!", modalTitle: "خطة الليلة بالأخضر الزمردي 😈🔥", modalText: "تجهّزي للأخضر الزمردي 💚\nملكة متوجة بقلبي." }
+      {
+        file: "1798459046762.png",
+        backFile: "back1.png",
+        accent: "#b5173f",
+        lace: "#f7c66e",
+        backStyle: "lace-corset",
+        name: "المخملي العنابي 🍷",
+        note: "اخترتِ المخملي العنابي 🍷؟ الليلة رح تطلعي فيه بتجنني!",
+        modalTitle: "خطة الليلة بالمخملي العنابي 😈🔥",
+        modalText: "تجهّزي للمخملي العنابي 🍷\nلون دافئ ومثير وجريء لأقصى حد."
+      },
+      {
+        file: "1798458984774.png",
+        backFile: "back2.png",
+        accent: "#2d2a32",
+        lace: "#e5c158",
+        backStyle: "robe-tie",
+        name: "الحرير الأسود 🖤",
+        note: "اخترتِ الحرير الأسود 🖤؟ قمة الجاذبية والجرأة!",
+        modalTitle: "خطة الليلة بالحرير الأسود 😈🔥",
+        modalText: "تجهّزي للحرير الأسود 🖤\nالليلة رح تدوخي قلبي."
+      },
+      {
+        file: "1798458977843.png",
+        backFile: "back3.png",
+        accent: "#0f7344",
+        lace: "#f7d488",
+        backStyle: "open-halter",
+        name: "الأخضر الزمردي 💚",
+        note: "اخترتِ الأخضر الزمردي 💚؟ سحر وأنوثة بياخدوا العقل!",
+        modalTitle: "خطة الليلة بالأخضر الزمردي 😈🔥",
+        modalText: "تجهّزي للأخضر الزمردي 💚\nملكة متوجة بقلبي."
+      }
     ];
+
     var activeIdx = 0, confirmedIdx = -1, rotY = 0, rotX = 0, dragging = false, sx = 0, sy = 0, spinTimer = null;
+
+    function buildBackConceptHtml(d) {
+      var details = "";
+      if (d.backStyle === "lace-corset") {
+        details =
+          '<path d="M98 78 L162 114 M162 78 L98 114 M94 114 L166 146 M166 114 L94 146 M96 146 L164 176 M164 146 L96 176" stroke="' + d.lace + '" stroke-width="2.4" stroke-linecap="round" opacity="0.88"/>' +
+          '<path d="M72 86 Q130 106 188 86" stroke="rgba(255,255,255,0.22)" stroke-width="2" fill="none"/>';
+      } else if (d.backStyle === "robe-tie") {
+        details =
+          '<line x1="130" y1="68" x2="130" y2="338" stroke="' + d.lace + '" stroke-width="2" stroke-dasharray="6 6" opacity="0.65"/>' +
+          '<path d="M76 196 Q130 218 184 196" stroke="' + d.lace + '" stroke-width="3" fill="none"/>' +
+          '<path d="M130 207 L102 252 M130 207 L158 252" stroke="' + d.lace + '" stroke-width="2.6" stroke-linecap="round"/>';
+      } else {
+        details =
+          '<path d="M90 86 Q130 138 170 86" stroke="' + d.lace + '" stroke-width="2.6" fill="none" opacity="0.9"/>' +
+          '<circle cx="130" cy="116" r="5" fill="' + d.lace + '"/>' +
+          '<path d="M76 192 Q130 212 184 192" stroke="rgba(255,255,255,0.26)" stroke-width="2" fill="none"/>';
+      }
+
+      return (
+        '<div class="back-concept">' +
+          '<span class="back-tag">تخيل الظهر</span>' +
+          '<img class="ghost-photo" src="' + d.file + '" alt="" />' +
+          '<div class="veil"></div>' +
+          '<svg class="back-cut" viewBox="0 0 260 370" fill="none">' +
+            '<path d="M130 24 L104 58 L80 68 L62 152 L48 344 L212 344 L198 152 L180 68 L156 58 Z" fill="' + d.accent + '" fill-opacity="0.34" stroke="' + d.lace + '" stroke-width="1.6" stroke-opacity="0.55"/>' +
+            '<path d="M104 58 Q130 185 92 344 M156 58 Q130 185 168 344" stroke="rgba(255,255,255,0.14)" stroke-width="1.5"/>' +
+            details +
+          '</svg>' +
+        '</div>'
+      );
+    }
 
     function applyRot() {
       document.getElementById("dressPivot").style.transform = "rotateX(" + rotX + "deg) rotateY(" + rotY + "deg)";
@@ -240,11 +334,22 @@
       document.getElementById("btnAuto").classList.remove("active");
     }
     function openViewer(i) {
-      activeIdx = i; var d = dresses[i];
+      activeIdx = i;
+      var d = dresses[i];
       document.getElementById("viewerTitle").textContent = d.name;
       document.getElementById("frontImg").src = d.file;
-      document.getElementById("backImg").src = d.file;
+
+      var backFace = document.getElementById("backFace");
+      backFace.innerHTML = buildBackConceptHtml(d);
+      var testBack = new Image();
+      testBack.onload = function() {
+        backFace.innerHTML = '<img class="real-photo" src="' + d.backFile + '" alt="" />';
+      };
+      testBack.src = d.backFile;
+
       rotY = 0; rotX = 0; stopSpin(); applyRot();
+      document.querySelectorAll(".angle-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("btnFront").classList.add("active");
       document.getElementById("viewerOverlay").classList.add("show");
     }
     function closeViewer() { stopSpin(); document.getElementById("viewerOverlay").classList.remove("show"); }
