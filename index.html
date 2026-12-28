@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>باقة عافية لقلبك</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>نورت الدنيا برجعة عافيتك يا حبيبتي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -14,401 +14,294 @@
 
     body {
       min-height: 100vh;
-      background: linear-gradient(165deg, #fff5f7 0%, #fff9f2 60%, #fef0ec 100%);
-      color: #4a2c38;
+      background: linear-gradient(160deg, #fff4f7 0%, #fffaf2 52%, #eefaf4 100%);
+      color: #3f2632;
       font-family: 'Cairo', sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 20px 14px;
       overflow-x: hidden;
+      position: relative;
     }
 
-    .page-wrapper {
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .float-piece {
+      position: absolute;
+      top: -30px;
+      font-size: 18px;
+      opacity: 0;
+      animation: fallGentle linear forwards;
+    }
+
+    @keyframes fallGentle {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.9; }
+      85% { opacity: 0.9; }
+      100% { transform: translateY(105vh) rotate(240deg); opacity: 0; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
       width: 100%;
-      max-width: 440px;
-      text-align: center;
-      background: rgba(255, 255, 255, 0.86);
-      border: 1px solid rgba(212, 114, 138, 0.22);
+      max-width: 430px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(217, 108, 139, 0.22);
       border-radius: 30px;
-      padding: 28px 18px 26px;
-      box-shadow: 0 20px 50px rgba(185, 87, 112, 0.12);
+      padding: 30px 20px 26px;
+      text-align: center;
+      box-shadow: 0 22px 55px rgba(190, 92, 122, 0.14);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #e9f8f0;
+      color: #2f7d5b;
+      border: 1px solid rgba(47, 125, 91, 0.22);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero-icon {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffe0e9, #fff2d9);
+      border: 2px solid #ffffff;
+      box-shadow: 0 10px 24px rgba(217, 108, 139, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      animation: breathe 3s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
     }
 
     h1 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: #b54560;
-      margin-bottom: 6px;
+      font-size: 1.52rem;
+      font-weight: 800;
+      color: #b84263;
+      margin-bottom: 8px;
+      line-height: 1.4;
     }
 
-    .subtitle {
-      font-size: 0.9rem;
-      color: #7c5866;
-      margin-bottom: 12px;
+    .lead {
+      font-size: 0.96rem;
+      color: #6b4b59;
+      line-height: 1.8;
+      margin-bottom: 20px;
     }
 
-    .counter {
-      display: inline-block;
-      background: #ffe8ee;
-      color: #a63d57;
-      font-size: 0.86rem;
-      font-weight: 700;
-      padding: 4px 16px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-      border: 1px solid rgba(181, 69, 96, 0.2);
+    .chips {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
-    .bouquet-stage {
-      position: relative;
-      width: 290px;
-      height: 315px;
-      margin: 0 auto 10px;
-    }
-
-    .wrap-back {
-      position: absolute;
-      bottom: 62px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 224px;
-      height: 205px;
-      background: linear-gradient(180deg, #ffe2ea 0%, #f8c8d6 100%);
-      clip-path: polygon(0% 18%, 50% 0%, 100% 18%, 74% 100%, 26% 100%);
-      border-radius: 16px;
-      z-index: 1;
-    }
-
-    .leaf {
-      position: absolute;
-      width: 36px;
-      height: 62px;
-      background: linear-gradient(135deg, #9ec49b, #7ba677);
-      border-radius: 0 100% 0 100%;
-      z-index: 2;
-    }
-
-    .leaf.l1 { top: 96px; left: 40px; transform: rotate(-48deg); }
-    .leaf.l2 { top: 96px; right: 40px; transform: rotate(48deg) scaleX(-1); }
-    .leaf.l3 { top: 44px; left: 96px; transform: rotate(-22deg); }
-    .leaf.l4 { top: 44px; right: 96px; transform: rotate(22deg) scaleX(-1); }
-
-    .rose-btn {
-      position: absolute;
-      border: none;
-      background: none;
+    .chip {
+      background: #fff4f7;
+      border: 1px solid rgba(217, 108, 139, 0.24);
+      border-radius: 18px;
+      padding: 12px 6px;
       cursor: pointer;
-      z-index: 4;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transition: transform 0.2s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .rose-btn:hover {
-      transform: scale(1.1);
-      z-index: 6;
-    }
-
-    .rose-btn.r1 { top: 112px; left: 32px; }
-    .rose-btn.r2 { top: 112px; right: 32px; }
-    .rose-btn.r3 { top: 38px; left: 66px; }
-    .rose-btn.r4 { top: 38px; right: 66px; }
-    .rose-btn.r5 { top: 82px; left: 50%; transform: translateX(-50%); z-index: 5; }
-    .rose-btn.r5:hover { transform: translateX(-50%) scale(1.1); }
-
-    .rose-icon {
-      width: 66px;
-      height: 66px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 34px;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
-      position: relative;
-    }
-
-    .rose-btn.r5 .rose-icon {
-      width: 74px;
-      height: 74px;
-      font-size: 38px;
-      background: radial-gradient(circle at 35% 30%, #d94a64, #8f1d35);
-      box-shadow: 0 10px 24px rgba(143, 29, 53, 0.35);
-    }
-
-    .rose-btn.r1 .rose-icon,
-    .rose-btn.r4 .rose-icon {
-      background: radial-gradient(circle at 35% 30%, #fff7f0, #f5d8c8);
-    }
-
-    .rose-btn.r2 .rose-icon,
-    .rose-btn.r3 .rose-icon {
-      background: radial-gradient(circle at 35% 30%, #ffcbd8, #e6829d);
-    }
-
-    .day-tag {
-      margin-top: 4px;
-      background: rgba(255, 255, 255, 0.94);
-      color: #8f344b;
-      font-size: 0.74rem;
+      font-family: inherit;
+      color: #7d364c;
+      font-size: 0.82rem;
       font-weight: 700;
-      padding: 1px 8px;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .chip:hover {
+      transform: translateY(-2px);
+      background: #ffe8ef;
+    }
+
+    .chip.active {
+      background: #ffe0e9;
+      border-color: #c44d6e;
+      box-shadow: 0 6px 16px rgba(196, 77, 110, 0.14);
+    }
+
+    .chip span {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .note-box {
+      background: #fffaf5;
+      border: 1px dashed rgba(184, 66, 99, 0.35);
+      border-radius: 20px;
+      padding: 16px 14px;
+      font-size: 0.93rem;
+      color: #4a2d3a;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .surprise-btn {
+      width: 100%;
+      border: none;
       border-radius: 999px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      padding: 13px 20px;
+      background: linear-gradient(135deg, #d45d7e, #b03d5d);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(176, 61, 93, 0.28);
+      transition: transform 0.2s ease;
     }
 
-    .rose-btn.opened .rose-icon::after {
-      content: "✓";
-      position: absolute;
-      bottom: -2px;
-      right: -2px;
-      width: 22px;
-      height: 22px;
-      background: #4caf50;
-      color: #fff;
-      font-size: 12px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid #fff;
+    .surprise-btn:active {
+      transform: scale(0.98);
     }
 
-    .wrap-front {
-      position: absolute;
-      bottom: 8px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 196px;
-      height: 122px;
-      background: linear-gradient(135deg, #fffaf2 0%, #f5e6d8 100%);
-      clip-path: polygon(0% 0%, 50% 24%, 100% 0%, 72% 100%, 28% 100%);
-      z-index: 7;
-    }
-
-    .ribbon-wrap {
-      position: absolute;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .bow-knot {
-      width: 24px;
-      height: 24px;
-      background: #7c1f35;
-      border-radius: 50%;
-      position: relative;
-      z-index: 2;
-    }
-
-    .bow-wing {
-      position: absolute;
-      width: 40px;
-      height: 28px;
-      background: linear-gradient(135deg, #992943, #6e182c);
-      border-radius: 50%;
-      top: -2px;
-    }
-
-    .bow-wing.left { right: 15px; transform: rotate(-16deg); }
-    .bow-wing.right { left: 15px; transform: rotate(16deg); }
-
-    .bow-tail {
-      position: absolute;
-      width: 16px;
-      height: 42px;
-      background: #7c1f35;
-      top: 14px;
-      border-radius: 4px;
-    }
-
-    .bow-tail.left { right: 12px; transform: rotate(22deg); }
-    .bow-tail.right { left: 12px; transform: rotate(-22deg); }
-
-    .hint-text {
-      font-size: 0.85rem;
-      color: #8c6674;
-      margin-top: 8px;
-    }
-
-    .modal-overlay {
+    .modal {
       position: fixed;
       inset: 0;
-      background: rgba(58, 30, 41, 0.45);
+      background: rgba(61, 29, 43, 0.45);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      z-index: 100;
+      z-index: 50;
     }
 
-    .modal-overlay.show {
+    .modal.show {
       display: flex;
     }
 
     .modal-card {
       width: 100%;
-      max-width: 380px;
-      background: #fffaf5;
-      border: 1px solid rgba(181, 69, 96, 0.25);
+      max-width: 370px;
+      background: #fffaf7;
+      border: 1px solid rgba(184, 66, 99, 0.25);
       border-radius: 26px;
-      padding: 26px 22px 22px;
+      padding: 26px 20px 22px;
       text-align: center;
-      box-shadow: 0 24px 55px rgba(80, 30, 45, 0.25);
+      box-shadow: 0 24px 50px rgba(70, 25, 42, 0.25);
     }
 
-    .modal-rose {
-      font-size: 42px;
-      margin-bottom: 6px;
-      display: block;
+    .modal-card h2 {
+      color: #b03d5d;
+      font-size: 1.22rem;
+      margin-bottom: 10px;
     }
 
-    .modal-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #a63d57;
-      margin-bottom: 12px;
-    }
-
-    .modal-message {
-      font-size: 0.98rem;
-      color: #4a2c38;
+    .modal-card p {
+      color: #4a2d3a;
+      font-size: 0.96rem;
       line-height: 1.85;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       white-space: pre-line;
     }
 
     .close-btn {
-      background: linear-gradient(135deg, #c95673, #a63d57);
-      color: #ffffff;
       border: none;
-      padding: 10px 28px;
-      border-radius: 999px;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.92rem;
+      background: #b03d5d;
+      color: #fff;
+      font-family: inherit;
       font-weight: 700;
+      font-size: 0.9rem;
+      padding: 9px 26px;
+      border-radius: 999px;
       cursor: pointer;
     }
   </style>
 </head>
 <body>
-  <main class="page-wrapper">
-    <h1>باقتك يا حبيبتي</h1>
-    <p class="subtitle">اضغطي عالوردات.. كل يوم بمرضك إلك وردة ورسالة</p>
-    <div class="counter" id="counter">0 من 5</div>
+  <div class="confetti-layer" id="confettiLayer"></div>
 
-    <div class="bouquet-stage">
-      <div class="wrap-back"></div>
+  <main class="card">
+    <div class="badge">🌿 عودة العافية والنشاط</div>
+    <div class="hero-icon">🌷</div>
+    <h1>الحمد لله على سلامتك يا حبيبتي</h1>
+    <p class="lead">
+      خلصت أيام التعب والوجع، ورجعت حيويتك وضحكتك يلي بتنور أيامي كلها. اليوم يومك لحتى تفرحي وتدللي حالك.
+    </p>
 
-      <div class="leaf l1"></div>
-      <div class="leaf l2"></div>
-      <div class="leaf l3"></div>
-      <div class="leaf l4"></div>
-
-      <button class="rose-btn r1" onclick="openRose(0)" aria-label="وردة اليوم الأول">
-        <div class="rose-icon">🪷</div>
-        <span class="day-tag">يوم ١</span>
-      </button>
-
-      <button class="rose-btn r2" onclick="openRose(1)" aria-label="وردة اليوم الثاني">
-        <div class="rose-icon">🌸</div>
-        <span class="day-tag">يوم ٢</span>
-      </button>
-
-      <button class="rose-btn r3" onclick="openRose(2)" aria-label="وردة اليوم الثالث">
-        <div class="rose-icon">🌷</div>
-        <span class="day-tag">يوم ٣</span>
-      </button>
-
-      <button class="rose-btn r4" onclick="openRose(3)" aria-label="وردة اليوم الرابع">
-        <div class="rose-icon">🌼</div>
-        <span class="day-tag">يوم ٤</span>
-      </button>
-
-      <button class="rose-btn r5" onclick="openRose(4)" aria-label="وردة اليوم الخامس">
-        <div class="rose-icon">🌹</div>
-        <span class="day-tag">يوم ٥</span>
-      </button>
-
-      <div class="wrap-front"></div>
-
-      <div class="ribbon-wrap">
-        <div class="bow-wing left"></div>
-        <div class="bow-wing right"></div>
-        <div class="bow-tail left"></div>
-        <div class="bow-tail right"></div>
-        <div class="bow-knot"></div>
-      </div>
+    <div class="chips">
+      <button class="chip active" onclick="showNote(0, this)"><span>☕</span>روقان الصبح</button>
+      <button class="chip" onclick="showNote(1, this)"><span>✨</span>طاقة حلوة</button>
+      <button class="chip" onclick="showNote(2, this)"><span>🍓</span>دلال اليوم</button>
     </div>
 
-    <p class="hint-text">باقة ورد ما بتدبل.. متل محبتي إلك</p>
+    <div class="note-box" id="noteBox">
+      ابدئي يومك بكاسة قهوة أو شاي بتحبيها، وعيشي اللحظة بهدوء من دون أي ثقل.
+    </div>
+
+    <button class="surprise-btn" onclick="openSurprise()">افتحي مفاجأة العافية 💌</button>
   </main>
 
-  <div class="modal-overlay" id="modal" onclick="closeModal()">
+  <div class="modal" id="modal" onclick="closeSurprise()">
     <div class="modal-card" onclick="event.stopPropagation()">
-      <span class="modal-rose" id="modalRose">🌹</span>
-      <h2 class="modal-title" id="modalTitle">اليوم الأول</h2>
-      <p class="modal-message" id="modalMessage"></p>
-      <button class="close-btn" onclick="closeModal()">رجوع للباقة</button>
+      <h2>أحلى تهنئة لقلبك 🌸</h2>
+      <p>يا أحلى شي بحياتي،
+عدّت هالأيام وكنتِ قدها وقدود.
+هلق رجعلك نشاطك وراحتك، وبدي شوف ضحكتك راجعة متل ما بحبها وأحلى.
+الله يديم عليكِ الصحة والعافية، ويبقى قلبي دايماً سندك وفرحتك.</p>
+      <button class="close-btn" onclick="closeSurprise()">يا رب 🤍</button>
     </div>
   </div>
 
   <script>
-    const roses = [
-      {
-        icon: "🪷",
-        title: "الوردة الأولى — اليوم الأول",
-        message: "ما على قلبك شر يا حبيبتي.\nاليوم أول يوم بهالوعكة، بس بدي إياك تعرفي إنك مو لحالك، قلبي معك وعم يدعيلك بكل لحظة.\nارتاحي ونامي منيح وبإذن الله بتعدي على خير."
-      },
-      {
-        icon: "🌸",
-        title: "الوردة الثانية — اليوم الثاني",
-        message: "أجر وعافية يا روحي.\nلا تستعجلي، خدي وقتك بالراحة واشربي شي دافي وخدي دواك بوقته.\nضحكتك عندي بالدنيا كلها، وإن شاء الله بتردلك عافيتك شوي شوي."
-      },
-      {
-        icon: "🌷",
-        title: "الوردة الثالثة — اليوم الثالث",
-        message: "يا ريت الوجع عندي ولا عندك.\nيمكن اليوم لسا حاسة بشوية تعب، بس تذكري إنو هالفترة مؤقتة ورح تخلص.\nخلي بالك من حالك، ولا تفكري بشي يزعلك أو يشغل بالك."
-      },
-      {
-        icon: "🌼",
-        title: "الوردة الرابعة — اليوم الرابع",
-        message: "هانت يا عمري، إن شاء الله أحسن اليوم.\nقوتك وصبرك دايماً بيخلوني فخور فيكِ.\nبتستاهلي كل الدفا والراحة، وما بدي شوف غير الابتسامة راجعة لوجهك الحلو."
-      },
-      {
-        icon: "🌹",
-        title: "الوردة الحمراء — اليوم الخامس.. المميزة",
-        message: "هي الوردة الحمرا.. لأنك إنتِ الوحيدة يلي بتستاهلي أحلى ورد بالعالم وما بيدبل أبداً.\nإذا كان غيري بيجيب ورد بيدبل بأسبوع، فأنا جبتلك باقة تضل معك كل يوم وتذكّرك إني جنبك بكل تعبك قبل فرحك.\nالحمد لله عسلامتك مقدماً يا حبيبتي، الله لا يحرمني منك، وكل يوم بحبك أكتر من يلي قبله."
-      }
+    const notes = [
+      "ابدئي يومك بكاسة قهوة أو شاي بتحبيها، وعيشي اللحظة بهدوء من دون أي ثقل.",
+      "رجعتلك خفتك وحيويتك، وكل شي حلو عم يستناك من اليوم وطالع.",
+      "اليوم مسموحلك تختاري الحلو يلي بنفسك: أكلة طيبة، طلعة رايقة، أو جلسة بتفرح قلبك."
     ];
 
-    const openedSet = new Set();
-
-    function openRose(index) {
-      const data = roses[index];
-      document.getElementById("modalRose").textContent = data.icon;
-      document.getElementById("modalTitle").textContent = data.title;
-      document.getElementById("modalMessage").textContent = data.message;
-      document.getElementById("modal").classList.add("show");
-
-      if (!openedSet.has(index)) {
-        openedSet.add(index);
-        const btn = document.querySelectorAll(".rose-btn")[index];
-        btn.classList.add("opened");
-        document.getElementById("counter").textContent = `${openedSet.size} من ${roses.length}`;
-      }
+    function showNote(index, el) {
+      document.getElementById("noteBox").textContent = notes[index];
+      document.querySelectorAll(".chip").forEach(btn => btn.classList.remove("active"));
+      el.classList.add("active");
     }
 
-    function closeModal() {
+    function openSurprise() {
+      document.getElementById("modal").classList.add("show");
+      launchConfetti();
+    }
+
+    function closeSurprise() {
       document.getElementById("modal").classList.remove("show");
+    }
+
+    function launchConfetti() {
+      const layer = document.getElementById("confettiLayer");
+      const icons = ["🌸", "🌷", "✨", "🤍", "🌿"];
+      for (let i = 0; i < 18; i++) {
+        const piece = document.createElement("div");
+        piece.className = "float-piece";
+        piece.textContent = icons[i % icons.length];
+        piece.style.left = Math.random() * 100 + "%";
+        piece.style.animationDuration = (2.6 + Math.random() * 2.2) + "s";
+        piece.style.animationDelay = (Math.random() * 0.6) + "s";
+        layer.appendChild(piece);
+        setTimeout(() => piece.remove(), 5500);
+      }
     }
   </script>
 </body>
