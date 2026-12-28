@@ -172,9 +172,7 @@
       position: relative;
     }
 
-    .dress-card:hover {
-      transform: translateY(-2px);
-    }
+    .dress-card:hover { transform: translateY(-2px); }
 
     .dress-card.selected {
       border-color: #ff2e6c;
@@ -182,13 +180,19 @@
       box-shadow: 0 0 12px rgba(255, 46, 108, 0.4);
     }
 
-    .dress-preview-img {
+    .dress-thumb {
       width: 100%;
-      height: 130px;
-      object-fit: cover;
+      height: 118px;
       border-radius: 10px;
       margin-bottom: 6px;
-      border: 1px solid rgba(255, 92, 141, 0.15);
+      border: 1px solid rgba(255, 92, 141, 0.18);
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #1c0711;
     }
 
     .dress-name {
@@ -201,7 +205,6 @@
     .dress-tagline {
       font-size: 0.65rem;
       color: #ff7aa2;
-      font-weight: normal;
     }
 
     .dress-check {
@@ -217,11 +220,10 @@
       display: none;
       align-items: center;
       justify-content: center;
+      z-index: 2;
     }
 
-    .dress-card.selected .dress-check {
-      display: flex;
-    }
+    .dress-card.selected .dress-check { display: flex; }
 
     .chips {
       display: grid;
@@ -283,7 +285,6 @@
       box-shadow: 0 8px 24px rgba(255, 46, 108, 0.35);
     }
 
-    /* عارض الفستان 360 بملء الشاشة */
     .viewer-overlay {
       position: fixed;
       inset: 0;
@@ -297,9 +298,7 @@
       touch-action: none;
     }
 
-    .viewer-overlay.show {
-      display: flex;
-    }
+    .viewer-overlay.show { display: flex; }
 
     .viewer-top {
       width: 100%;
@@ -340,13 +339,11 @@
       user-select: none;
     }
 
-    .stage-3d-wrap:active {
-      cursor: grabbing;
-    }
+    .stage-3d-wrap:active { cursor: grabbing; }
 
     .dress-3d-pivot {
       width: 260px;
-      height: 380px;
+      height: 370px;
       position: relative;
       transform-style: preserve-3d;
       transition: transform 0.06s linear;
@@ -360,16 +357,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: 20px;
+      border-radius: 22px;
       background-size: cover;
       background-position: center;
+      background-color: #1c0711;
       border: 1px solid rgba(247, 198, 110, 0.3);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
     }
 
-    .dress-face.back {
-      transform: rotateY(180deg);
-    }
+    .dress-face.back { transform: rotateY(180deg); }
 
     .viewer-hint {
       margin-top: 12px;
@@ -485,7 +482,6 @@
       خلصت أيام الأعذار، ورجعتي بكامل فتنتك. جهّزي حالك من هلق لليلة نار ما رح تنساها أبداً.
     </p>
 
-    <!-- مؤقت السهرة -->
     <div class="timer-box">
       <div class="timer-label" id="timerLabel">⏳ باقي على بداية سهرتنا (10:00 المسا)</div>
       <div class="timer-grid">
@@ -495,31 +491,27 @@
       </div>
     </div>
 
-    <!-- قسم اختيار الفستان -->
     <div class="dress-section">
       <div class="dress-title">💋 اختاري الفستان يلي رح تلبسيلي ياه الليلة:</div>
       <div class="dress-hint">اضغطي عالفستان ليعرضه بملء الشاشة وتفتليه من كل الجهات</div>
       <div class="dress-grid">
-        <!-- فستان 1 -->
         <div class="dress-card" onclick="openViewer(0)">
           <div class="dress-check">✓</div>
-          <img class="dress-preview-img" src="archive_932f04_copy.jpg" style="object-position: 0% 0%;" alt="المخملي العنابي">
+          <div class="dress-thumb" id="thumb0"></div>
           <div class="dress-name">المخملي العنابي</div>
           <div class="dress-tagline">مثيرة وجريئة</div>
         </div>
 
-        <!-- فستان 2 -->
         <div class="dress-card" onclick="openViewer(1)">
           <div class="dress-check">✓</div>
-          <img class="dress-preview-img" src="archive_932f04_copy.jpg" style="object-position: 50% 0%;" alt="الحرير الأسود">
+          <div class="dress-thumb" id="thumb1"></div>
           <div class="dress-name">الحرير الأسود</div>
           <div class="dress-tagline">قمة الجاذبية</div>
         </div>
 
-        <!-- فستان 3 -->
         <div class="dress-card" onclick="openViewer(2)">
           <div class="dress-check">✓</div>
-          <img class="dress-preview-img" src="archive_932f04_copy.jpg" style="object-position: 100% 0%;" alt="الأخضر الزمردي">
+          <div class="dress-thumb" id="thumb2"></div>
           <div class="dress-name">الأخضر الزمردي</div>
           <div class="dress-tagline">سحر وأنوثة</div>
         </div>
@@ -539,7 +531,6 @@
     <button class="surprise-btn" onclick="openSurprise()">افتحي خطة الليلة 💌</button>
   </main>
 
-  <!-- عارض 360 بملء الشاشة -->
   <section class="viewer-overlay" id="viewerOverlay" aria-label="معاينة الفستان بزاوية 360">
     <div class="viewer-top">
       <div class="viewer-title" id="viewerTitle">المخملي العنابي 🍷</div>
@@ -579,28 +570,34 @@
   <script>
     var dresses = [
       {
+        file: "dress1.jpg",
+        backFile: "dress1-back.jpg",
         name: "المخملي العنابي 🍷",
         note: "اخترتِ المخملي العنابي 🍷؟ لون الإثارة والدلع.. الليلة رح تطلعي فيه بتجنني!",
         modalTitle: "خطة الليلة بالمخملي العنابي 😈🔥",
         modalText: "تجهّزي للمخملي العنابي 🍷\n\nلون دافئ ومثير وجريء لأقصى حد..\nرح تطلعي فيه أميرة ليلتي، وجهّزي حالك لأنو الشوق واصل حده ومستحيل أقاوم جمالك فيه!",
-        imgPosFront: "0% 0%",
-        imgPosBack: "0% 100%"
+        frontSvg: '<svg viewBox="0 0 140 190" width="88%" height="88%"><path d="M70 18 L56 30 Q70 26 84 30 Z" fill="#d4af37"/><path d="M46 34 C38 34 35 46 42 60 C48 70 56 68 70 72 C84 68 92 70 98 60 C105 46 102 34 94 34 C84 34 76 44 70 44 C64 44 56 34 46 34 Z" fill="#7c0824"/><path d="M42 60 C40 84 38 116 34 170 C58 178 82 178 106 170 C102 116 100 84 98 60 C84 68 56 68 42 60 Z" fill="#a81038"/><path d="M48 86 Q70 96 92 86" stroke="#ff6b94" stroke-width="2.5" fill="none"/><path d="M42 124 Q70 134 98 124" stroke="#ff6b94" stroke-width="2.5" fill="none"/></svg>',
+        backSvg: '<svg viewBox="0 0 140 190" width="88%" height="88%"><path d="M46 34 C38 34 35 46 42 60 L54 115 L34 170 C58 178 82 178 106 170 L86 115 L98 60 C105 46 102 34 94 34 L82 34 L76 110 L64 110 L58 34 Z" fill="#6b061e"/><path d="M52 52 L88 76 M88 52 L52 76 M50 84 L90 104 M90 84 L50 104" stroke="#f7c66e" stroke-width="2.4" stroke-linecap="round"/></svg>'
       },
       {
+        file: "dress2.jpg",
+        backFile: "dress2-back.jpg",
         name: "الحرير الأسود 🖤",
         note: "اخترتِ الحرير الأسود 🖤؟ قمة الجاذبية والجرأة.. رح تدوخيني فيه الليلة!",
         modalTitle: "خطة الليلة بالحرير الأسود 😈🔥",
         modalText: "تجهّزي للحرير الأسود 🖤\n\nالأسود دايماً بياخد العقل، فكيف لما يكون حرير ناعم عليكي؟\nالليلة رح تدوخي قلبي وتخليني عاجز قدام فتنتك وجاذبيتك، ناطر اللحظة على أحر من الجمر!",
-        imgPosFront: "50% 0%",
-        imgPosBack: "50% 100%"
+        frontSvg: '<svg viewBox="0 0 140 190" width="88%" height="88%"><path d="M48 26 L48 56 M92 26 L92 56" stroke="#d4af37" stroke-width="2.5"/><path d="M44 48 C38 48 36 62 44 74 C56 86 84 86 96 74 C104 62 102 48 96 48 C84 56 56 56 44 48 Z" fill="#18181d"/><path d="M44 74 C42 102 40 132 34 174 C58 180 82 180 106 174 C100 132 98 102 96 74 Z" fill="#26262f"/><path d="M46 106 Q70 116 94 106" stroke="#d4af37" stroke-width="1.6" fill="none"/></svg>',
+        backSvg: '<svg viewBox="0 0 140 190" width="88%" height="88%"><path d="M48 26 L48 58 M92 26 L92 58" stroke="#d4af37" stroke-width="2.5"/><path d="M44 54 C36 72 38 110 34 174 C58 180 82 180 106 174 C102 110 104 72 96 54 L82 64 L80 125 L60 125 L58 64 Z" fill="#121216"/><line x1="70" y1="62" x2="70" y2="174" stroke="#d4af37" stroke-width="2" stroke-dasharray="5 5"/></svg>'
       },
       {
+        file: "dress3.jpg",
+        backFile: "dress3-back.jpg",
         name: "الأخضر الزمردي 💚",
         note: "اخترتِ الأخضر الزمردي 💚؟ سحر وأنوثة بياخدوا العقل.. ناطر أشوفك فيه!",
         modalTitle: "خطة الليلة بالأخضر الزمردي 😈🔥",
         modalText: "تجهّزي للأخضر الزمردي 💚\n\nلون ملكي وفاتن بيبرز كل تفاصيل جمالك وجاذبيتك..\nرح تكوني الليلة ملكة متوجة بقلبي، وجهّزي حالك لليلة مليانة غزل ودلال ما إلو نهاية!",
-        imgPosFront: "100% 0%",
-        imgPosBack: "100% 100%"
+        frontSvg: '<svg viewBox="0 0 140 190" width="88%" height="88%"><path d="M70 18 L56 30 Q70 26 84 30 Z" fill="#d4af37"/><path d="M32 42 C46 46 58 50 70 56 C82 50 94 46 108 42 C102 60 94 72 70 76 C46 72 38 60 32 42 Z" fill="#084729"/><path d="M42 70 C40 100 38 134 32 174 C58 180 82 180 108 174 C102 134 100 100 98 70 C82 78 58 78 42 70 Z" fill="#0f7344"/><path d="M42 112 Q70 122 98 112" stroke="#45d38f" stroke-width="2" fill="none"/></svg>',
+        backSvg: '<svg viewBox="0 0 140 190" width="88%" height="88%"><path d="M32 42 C46 46 58 50 70 56 C82 50 94 46 108 42 L96 86 L108 174 C82 180 58 180 32 174 L44 86 Z" fill="#073d23"/><path d="M54 68 Q70 84 86 68" stroke="#f7c66e" stroke-width="2.6" fill="none"/><circle cx="70" cy="84" r="5" fill="#f7c66e"/></svg>'
       }
     ];
 
@@ -609,6 +606,32 @@
       "اختاري أكتر شي بيليق بجرأتك اليوم، لأنو عيوني وقلبي ناطرينك على أحر من الجمر.",
       "اليوم ما في حدود ولا هدوء.. بس أنا وإنتِ وليلة بتشعل الجو."
     ];
+
+    function hydrateThumbnails() {
+      for (var i = 0; i < dresses.length; i++) {
+        (function(idx) {
+          var thumb = document.getElementById("thumb" + idx);
+          thumb.innerHTML = dresses[idx].frontSvg;
+          var img = new Image();
+          img.onload = function() {
+            thumb.innerHTML = "";
+            thumb.style.backgroundImage = "url('" + dresses[idx].file + "')";
+          };
+          img.src = dresses[idx].file;
+        })(i);
+      }
+    }
+
+    function setFaceImageOrSvg(el, file, fallbackSvg) {
+      el.style.backgroundImage = "none";
+      el.innerHTML = fallbackSvg;
+      var img = new Image();
+      img.onload = function() {
+        el.innerHTML = "";
+        el.style.backgroundImage = "url('" + file + "')";
+      };
+      img.src = file;
+    }
 
     var activeDressIdx = 0;
     var confirmedDressIdx = -1;
@@ -620,8 +643,7 @@
     var autoSpinTimer = null;
 
     function applyTransform() {
-      var pivot = document.getElementById("dressPivot");
-      pivot.style.transform = "rotateX(" + rotX + "deg) rotateY(" + rotY + "deg)";
+      document.getElementById("dressPivot").style.transform = "rotateX(" + rotX + "deg) rotateY(" + rotY + "deg)";
     }
 
     function stopAutoSpin() {
@@ -637,16 +659,8 @@
       activeDressIdx = idx;
       var d = dresses[idx];
       document.getElementById("viewerTitle").textContent = d.name;
-      
-      var front = document.getElementById("dressFront");
-      var back = document.getElementById("dressBack");
-      
-      front.style.backgroundImage = "url('archive_932f04_copy.jpg')";
-      front.style.backgroundPosition = d.imgPosFront;
-      
-      back.style.backgroundImage = "url('archive_932f04_copy.jpg')";
-      back.style.backgroundPosition = d.imgPosBack;
-      
+      setFaceImageOrSvg(document.getElementById("dressFront"), d.file, d.frontSvg);
+      setFaceImageOrSvg(document.getElementById("dressBack"), d.backFile, d.backSvg);
       rotY = 0;
       rotX = 0;
       stopAutoSpin();
@@ -662,9 +676,7 @@
 
     function setActiveAngleBtn(id) {
       var ids = ["btnFront", "btnSide", "btnBack", "btnAuto"];
-      for (var i = 0; i < ids.length; i++) {
-        document.getElementById(ids[i]).classList.remove("active");
-      }
+      for (var i = 0; i < ids.length; i++) document.getElementById(ids[i]).classList.remove("active");
       if (id) document.getElementById(id).classList.add("active");
     }
 
@@ -677,10 +689,7 @@
     }
 
     function toggleAutoSpin(btn) {
-      if (autoSpinTimer) {
-        stopAutoSpin();
-        return;
-      }
+      if (autoSpinTimer) { stopAutoSpin(); return; }
       setActiveAngleBtn(btn.id);
       autoSpinTimer = setInterval(function() {
         rotY = (rotY + 2.2) % 360;
@@ -718,9 +727,7 @@
       applyTransform();
     });
 
-    window.addEventListener("pointerup", function() {
-      isDragging = false;
-    });
+    window.addEventListener("pointerup", function() { isDragging = false; });
 
     function showNote(index, el) {
       document.getElementById("noteBox").textContent = notes[index];
@@ -743,9 +750,7 @@
       launchConfetti();
     }
 
-    function closeSurprise() {
-      document.getElementById("modal").classList.remove("show");
-    }
+    function closeSurprise() { document.getElementById("modal").classList.remove("show"); }
 
     function launchConfetti() {
       var layer = document.getElementById("confettiLayer");
@@ -769,10 +774,8 @@
       var now = new Date();
       var target = new Date();
       target.setHours(22, 0, 0, 0);
-
       var diff = target.getTime() - now.getTime();
       var label = document.getElementById("timerLabel");
-
       if (diff <= 0) {
         label.textContent = "🔥 بلشت سهرتنا.. ما عاد في وقت للانتظار";
         document.getElementById("hours").textContent = "00";
@@ -780,17 +783,13 @@
         document.getElementById("seconds").textContent = "00";
         return;
       }
-
       var totalSec = Math.floor(diff / 1000);
-      var h = Math.floor(totalSec / 3600);
-      var m = Math.floor((totalSec % 3600) / 60);
-      var s = totalSec % 60;
-
-      document.getElementById("hours").textContent = pad(h);
-      document.getElementById("minutes").textContent = pad(m);
-      document.getElementById("seconds").textContent = pad(s);
+      document.getElementById("hours").textContent = pad(Math.floor(totalSec / 3600));
+      document.getElementById("minutes").textContent = pad(Math.floor((totalSec % 3600) / 60));
+      document.getElementById("seconds").textContent = pad(totalSec % 60);
     }
 
+    hydrateThumbnails();
     updateTimer();
     setInterval(updateTimer, 1000);
   </script>
