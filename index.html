@@ -267,12 +267,9 @@
       border-radius: 24px; border: 1px solid var(--gold-soft);
       background: #050304; overflow: hidden; position: relative;
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
-      display: flex; justify-content: center; align-items: center;
     }
 
-    .rose-stage-box img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
+    canvas#roseCanvas { width: 100%; height: 100%; display: block; }
 
     .rose-caption {
       position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 4;
@@ -282,11 +279,11 @@
       pointer-events: none;
     }
 
-    .rose-actions { width: 100%; max-width: 430px; display: grid; grid-template-columns: 1fr; }
+    .rose-actions { width: 100%; max-width: 430px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .gift-confirm-btn {
-      border: none; border-radius: 999px; padding: 13px 14px;
+      border: none; border-radius: 999px; padding: 12px 14px;
       background: linear-gradient(135deg, #ff3b73, #9b0d38); color: #fff;
-      font-family: inherit; font-weight: bold; cursor: pointer; font-size: 0.95rem;
+      font-family: inherit; font-weight: bold; cursor: pointer;
     }
 
     .modal {
@@ -384,13 +381,14 @@
     </div>
 
     <div class="rose-stage-box">
-      <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=800&auto=format&fit=crop" alt="أول وردة بـ 2027" />
+      <canvas id="roseCanvas"></canvas>
       <div class="rose-caption" id="roseCaption">
         أول وردة بـ 2027 محفوظة إلك وحدك.
       </div>
     </div>
 
     <div class="rose-actions">
+      <button class="nav-btn" onclick="replayRoseAnim()">إعادة الرسم ↻</button>
       <button class="gift-confirm-btn" onclick="sendFirstRose()">أهديها الوردة 🌹</button>
     </div>
   </section>
@@ -426,7 +424,7 @@
     var dedicatedLetterTitle = "إلى من أحبها في كل عام، وكأنني أحبها للمرة الأولى";
     var dedicatedLetterText =
       "إلى الإنسانة التي لا أجد للكلمات قدرةً على وصف مكانتها في قلبي، ها نحن على أعتاب عام جديد، ولا أمنية تسكن قلبي أعظم من أن تبقي معي، أن تظلّ عيناكِ موطني، وصوتكِ طمأنينتي، وقربكِ أجمل ما تهبني إياه الحياة. أحبّكِ حبًّا لا يُقاس بعدد الأيام، ولا تحدّه المسافات، ولا تُنقص منه تقلّبات الزمان. أحبّكِ كما لو أنكِ الشيء الوحيد الذي أحسنت الحياة اختياره لي، وكأنّ كلّ ما مضى من عمري كان طريقًا يقودني إليكِ.\n\n" +
-      "وفي بداية هذا العام, أودّ أن أخبركِ بأنني لا أريد من السنين كثرتها، بل أريدها برفقتكِ. أريد أن يمرّ العمر ونحن نكتشف في بعضنا أسبابًا جديدة للحب، وأن نشيب ونحن نحمل في قلوبنا دهشة اللقاء الأول، وأن تبقى يدكِ في يدي مهما تبدّلت بنا الأحوال. أعشقكِ إلى الحدّ الذي يجعلني أرى في سعادتكِ غايتي، وفي حزنكِ وجعًا يخصّني، وفي تفاصيلكِ الصغيرة عالمًا لا أملّ تأمّله. فما عدتِ جزءًا من حياتي فحسب، بل أصبحتِ المعنى الذي يمنح حياتي قيمتها، والحنان الذي ألوذ به من قسوة العالم. ولو خُيّرت بين أن أعيش ألف عام دونكِ، أو عامًا واحدًا بقربكِ، لاخترت عامًا تكونين فيه لي رفيقة العمر، وحبيبة الروح، وأنيسة القلب.";
+      "وفي بداية هذا العام، أودّ أن أخبركِ بأنني لا أريد من السنين كثرتها، بل أريدها برفقتكِ. أريد أن يمرّ العمر ونحن نكتشف في بعضنا أسبابًا جديدة للحب، وأن نشيب ونحن نحمل في قلوبنا دهشة اللقاء الأول، وأن تبقى يدكِ في يدي مهما تبدّلت بنا الأحوال. أعشقكِ إلى الحدّ الذي يجعلني أرى في سعادتكِ غايتي، وفي حزنكِ وجعًا يخصّني، وفي تفاصيلكِ الصغيرة عالمًا لا أملّ تأمّله. فما عدتِ جزءًا من حياتي فحسب، بل أصبحتِ المعنى الذي يمنح حياتي قيمتها، والحنان الذي ألوذ به من قسوة العالم. ولو خُيّرت بين أن أعيش ألف عام دونكِ، أو عامًا واحدًا بقربكِ، لاخترت عامًا تكونين فيه لي رفيقة العمر، وحبيبة الروح، وأنيسة القلب.";
 
     document.getElementById("letterPreview").textContent = dedicatedLetterText;
 
@@ -573,12 +571,140 @@
       requestAnimationFrame(renderFireworks);
     }
 
+    var roseCanvas = document.getElementById("roseCanvas");
+    var rctx = roseCanvas.getContext("2d");
+    var roseProgress = 0, roseRaf = null, petals = [];
+
+    function resizeRoseCanvas() {
+      var rect = roseCanvas.getBoundingClientRect();
+      var w = rect.width || roseCanvas.parentElement.clientWidth || 360;
+      var h = rect.height || roseCanvas.parentElement.clientHeight || 420;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      roseCanvas.width = Math.round(w * dpr);
+      roseCanvas.height = Math.round(h * dpr);
+      rctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function initPetals(w, h) {
+      petals = [];
+      for (var i = 0; i < 18; i++) {
+        petals.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: 3 + Math.random() * 4,
+          vy: 0.5 + Math.random() * 0.9,
+          vx: (Math.random() - 0.5) * 0.7,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.04,
+          alpha: 0.35 + Math.random() * 0.45
+        });
+      }
+    }
+
+    function drawRoseFrame() {
+      var w = roseCanvas.clientWidth || 360;
+      var h = roseCanvas.clientHeight || 420;
+      rctx.clearRect(0, 0, w, h);
+
+      var bg = rctx.createRadialGradient(w * 0.5, h * 0.42, 10, w * 0.5, h * 0.45, h * 0.65);
+      bg.addColorStop(0, "#3b0c1d");
+      bg.addColorStop(0.6, "#14060b");
+      bg.addColorStop(1, "#050304");
+      rctx.fillStyle = bg;
+      rctx.fillRect(0, 0, w, h);
+
+      roseProgress = Math.min(1, roseProgress + 0.022);
+      var cx = w * 0.5;
+      var baseY = h * 0.78;
+      var headY = h * 0.42;
+
+      // بتلات متساقطة
+      for (var i = 0; i < petals.length; i++) {
+        var p = petals[i];
+        p.y += p.vy;
+        p.x += p.vx + Math.sin(p.y * 0.02) * 0.35;
+        p.rot += p.vr;
+        if (p.y > h + 12) { p.y = -12; p.x = Math.random() * w; }
+        rctx.save();
+        rctx.translate(p.x, p.y);
+        rctx.rotate(p.rot);
+        rctx.globalAlpha = p.alpha;
+        rctx.fillStyle = "#ff5c8d";
+        rctx.beginPath();
+        rctx.ellipse(0, 0, p.r * 1.3, p.r * 0.7, 0, 0, Math.PI * 2);
+        rctx.fill();
+        rctx.restore();
+      }
+
+      // الساق
+      var stemP = Math.min(1, roseProgress * 2.2);
+      rctx.save();
+      rctx.strokeStyle = "#2f855a";
+      rctx.lineWidth = 6;
+      rctx.lineCap = "round";
+      rctx.beginPath();
+      rctx.moveTo(cx, baseY);
+      rctx.quadraticCurveTo(cx - 10, (baseY + headY) * 0.5, cx, headY + (baseY - headY) * (1 - stemP));
+      rctx.stroke();
+
+      // الأوراق
+      if (roseProgress > 0.3) {
+        var leafS = Math.min(1, (roseProgress - 0.3) / 0.35);
+        rctx.fillStyle = "#276749";
+        rctx.beginPath();
+        rctx.ellipse(cx - 26 * leafS, baseY - 58, 22 * leafS, 9 * leafS, -0.45, 0, Math.PI * 2);
+        rctx.fill();
+        rctx.beginPath();
+        rctx.ellipse(cx + 26 * leafS, baseY - 78, 22 * leafS, 9 * leafS, 0.45, 0, Math.PI * 2);
+        rctx.fill();
+      }
+
+      // طبقات الوردة
+      if (roseProgress > 0.35) {
+        var layers = [
+          { r: 54, count: 8, color: "#9b0d38", start: 0.35 },
+          { r: 38, count: 7, color: "#d61c4e", start: 0.52 },
+          { r: 23, count: 6, color: "#ff4d7d", start: 0.68 },
+          { r: 11, count: 5, color: "#ff9ab8", start: 0.82 }
+        ];
+        for (var l = 0; l < layers.length; l++) {
+          var ly = layers[l];
+          var lp = Math.max(0, Math.min(1, (roseProgress - ly.start) / 0.25));
+          if (lp <= 0) continue;
+          for (var k = 0; k < ly.count; k++) {
+            var ang = (Math.PI * 2 * k) / ly.count + l * 0.4;
+            var px = cx + Math.cos(ang) * ly.r * 0.55 * lp;
+            var py = headY + Math.sin(ang) * ly.r * 0.55 * lp;
+            rctx.fillStyle = ly.color;
+            rctx.beginPath();
+            rctx.arc(px, py, ly.r * 0.52 * lp, 0, Math.PI * 2);
+            rctx.fill();
+          }
+        }
+      }
+      rctx.restore();
+
+      roseRaf = requestAnimationFrame(drawRoseFrame);
+    }
+
+    function replayRoseAnim() {
+      roseProgress = 0;
+      resizeRoseCanvas();
+      initPetals(roseCanvas.clientWidth || 360, roseCanvas.clientHeight || 420);
+    }
+
     function openRoseScreen() {
       document.getElementById("roseScreen").classList.add("show");
+      replayRoseAnim();
+      if (!roseRaf) drawRoseFrame();
     }
 
     function closeRoseScreen() {
       document.getElementById("roseScreen").classList.remove("show");
+      if (roseRaf) {
+        cancelAnimationFrame(roseRaf);
+        roseRaf = null;
+      }
     }
 
     function sendFirstRose() {
@@ -586,7 +712,10 @@
       openDedicatedLetter();
     }
 
-    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("resize", function() {
+      resizeCanvas();
+      if (document.getElementById("roseScreen").classList.contains("show")) resizeRoseCanvas();
+    });
     resizeCanvas();
     selectMemory(0, document.querySelector(".tab-btn"));
     updateCounter();
