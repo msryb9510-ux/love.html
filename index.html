@@ -139,30 +139,7 @@
     .counter-num { display: block; font-size: 1.12rem; font-weight: bold; color: #fff; font-variant-numeric: tabular-nums; }
     .counter-label { font-size: 0.68rem; color: var(--gold); }
 
-    .letter-showcase.kraft-heart {
-      position: relative; overflow: hidden;
-      background:
-        radial-gradient(circle at 50% 46%, rgba(196, 138, 122, 0.34) 0%, rgba(196, 138, 122, 0.24) 36%, rgba(203, 178, 154, 0) 68%),
-        linear-gradient(170deg, #d7c3ae 0%, #cbb39c 55%, #bfa48b 100%);
-      border: 1px solid rgba(116, 52, 58, 0.38); border-radius: 20px; padding: 16px 14px; margin-bottom: 14px;
-      text-align: right; color: #2c1a16; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
-    }
-
-    .letter-showcase.kraft-heart::before {
-      content: "♥"; position: absolute; left: 50%; top: 52%; transform: translate(-50%, -50%);
-      font-size: 11.5rem; color: rgba(164, 92, 86, 0.14); pointer-events: none; line-height: 1;
-    }
-
-    .letter-showcase.kraft-heart > * { position: relative; z-index: 1; }
-    .letter-kicker { font-size: 0.72rem; color: #6e2831; font-weight: bold; margin-bottom: 5px; }
-    .letter-heading { font-size: 0.96rem; color: #4d1922; font-weight: bold; line-height: 1.65; margin-bottom: 9px; padding-bottom: 7px; border-bottom: 1px dashed rgba(110, 40, 49, 0.32); }
-    .letter-preview { font-family: "Traditional Arabic", "Amiri", Georgia, serif; font-size: 0.96rem; color: #2a1814; line-height: 1.85; max-height: 126px; overflow: hidden; position: relative; white-space: pre-line; }
-    .letter-preview::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 42px; background: linear-gradient(to bottom, rgba(203, 179, 156, 0), #c8af97); pointer-events: none; }
-    .letter-actions-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; margin-top: 10px; }
-    .open-letter-btn { border: none; border-radius: 999px; padding: 9px 14px; background: #6b1d2b; color: #f6eadc; font-family: inherit; font-size: 0.83rem; font-weight: bold; cursor: pointer; }
-    .copy-letter-btn { border: 1px solid rgba(107, 29, 43, 0.45); border-radius: 999px; padding: 9px 12px; background: rgba(246, 234, 220, 0.55); color: #4d1922; font-family: inherit; font-size: 0.81rem; font-weight: bold; cursor: pointer; }
-
-    .story-section-head { text-align: center; margin: 16px 0 12px; }
+    .story-section-head { text-align: center; margin: 14px 0 12px; }
     .story-section-title { font-size: 1.05rem; font-weight: bold; color: var(--gold); margin-bottom: 3px; }
     .story-section-sub { font-size: 0.78rem; color: var(--muted); }
 
@@ -190,10 +167,58 @@
     }
     .story-panel.show { display: block; }
 
+    /* ورقة الرسالة داخل البطاقة 1 */
+    .letter-paper {
+      display: none;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 46%, rgba(196, 138, 122, 0.36) 0%, rgba(196, 138, 122, 0.24) 38%, rgba(203, 178, 154, 0) 70%),
+        linear-gradient(170deg, #d7c3ae 0%, #cbb39c 55%, #bfa48b 100%);
+      padding: 18px 15px 16px;
+      text-align: right;
+      color: #2c1a16;
+    }
+    .letter-paper.show { display: block; }
+    .letter-paper::before {
+      content: "♥";
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      font-size: 12rem;
+      color: rgba(164, 92, 86, 0.16);
+      pointer-events: none;
+      line-height: 1;
+    }
+    .letter-paper > * { position: relative; z-index: 1; }
+    .letter-kicker { font-size: 0.74rem; color: #6e2831; font-weight: bold; margin-bottom: 4px; }
+    .letter-heading {
+      font-size: 0.98rem; color: #4d1922; font-weight: bold; line-height: 1.65;
+      margin-bottom: 10px; padding-bottom: 7px; border-bottom: 1px dashed rgba(110, 40, 49, 0.35);
+    }
+    .letter-preview {
+      font-family: "Traditional Arabic", "Amiri", Georgia, serif;
+      font-size: 1rem; color: #2a1814; line-height: 1.88;
+      max-height: 165px; overflow: hidden; position: relative; white-space: pre-line;
+    }
+    .letter-preview::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 48px;
+      background: linear-gradient(to bottom, rgba(203, 179, 156, 0), #c8af97); pointer-events: none;
+    }
+    .letter-actions-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; margin-top: 12px; }
+    .open-letter-btn {
+      border: none; border-radius: 999px; padding: 9px 14px;
+      background: #6b1d2b; color: #f6eadc; font-family: inherit; font-size: 0.84rem; font-weight: bold; cursor: pointer;
+    }
+    .copy-letter-btn {
+      border: 1px solid rgba(107, 29, 43, 0.45); border-radius: 999px; padding: 9px 12px;
+      background: rgba(246, 234, 220, 0.58); color: #4d1922; font-family: inherit; font-size: 0.82rem; font-weight: bold; cursor: pointer;
+    }
+
     .rose-canvas-wrap { position: relative; height: 255px; width: 100%; }
     canvas#roseCanvas { width: 100%; height: 100%; display: block; }
 
-    /* إطار صورة البطاقة 3 */
     .night-photo-wrap {
       display: none;
       position: relative;
@@ -202,32 +227,16 @@
     }
     .night-photo-wrap.show { display: block; }
     .night-photo-frame {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid rgba(245, 201, 107, 0.42);
-      background: #14070d;
-      min-height: 235px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: relative; border-radius: 18px; overflow: hidden;
+      border: 1px solid rgba(245, 201, 107, 0.42); background: #14070d;
+      min-height: 235px; display: flex; align-items: center; justify-content: center;
     }
-    .night-photo-frame img {
-      width: 100%;
-      max-height: 330px;
-      object-fit: cover;
-      display: block;
-    }
-    .photo-placeholder {
-      padding: 26px 16px;
-      text-align: center;
-      color: #f6cedb;
-      font-size: 0.84rem;
-      line-height: 1.75;
-    }
+    .night-photo-frame img { width: 100%; max-height: 330px; object-fit: cover; display: block; }
+    .photo-placeholder { padding: 26px 16px; text-align: center; color: #f6cedb; font-size: 0.84rem; line-height: 1.75; }
     .photo-placeholder strong { color: var(--gold); display: block; margin-bottom: 4px; }
 
-    .panel-body { padding: 16px 15px 18px; text-align: right; }
+    .panel-body { padding: 15px 15px 17px; text-align: right; display: none; }
+    .panel-body.show { display: block; }
     .panel-title { color: var(--gold); font-size: 1.02rem; font-weight: bold; margin-bottom: 8px; }
     .panel-text { font-family: "Traditional Arabic", "Amiri", Georgia, serif; color: #fff2f6; font-size: 1.04rem; line-height: 1.92; white-space: pre-line; margin-bottom: 12px; }
     .panel-actions { display: flex; gap: 8px; }
@@ -302,16 +311,6 @@
           <div class="counter-box"><span class="counter-num" id="minsNum">00</span><span class="counter-label">دقيقة</span></div>
         </div>
 
-        <section class="letter-showcase kraft-heart">
-          <div class="letter-kicker">رسالتكِ في 2027 • إهداء مدمج</div>
-          <div class="letter-heading">إلى من أحبها في كل عام، وتطيب الحياة بقربها</div>
-          <div class="letter-preview" id="mergedLetterPreview"></div>
-          <div class="letter-actions-row">
-            <button class="open-letter-btn" onclick="openMergedLetter()">قراءة الرسالة كاملة</button>
-            <button class="copy-letter-btn" id="copyMergedBtn" onclick="copyMergedLetter()">نسخ النص</button>
-          </div>
-        </section>
-
         <div class="story-section-head">
           <div class="story-section-title">تفاصيل 2027 إلك</div>
           <div class="story-section-sub">اضغطي على كل رقم ليفتح محتواه</div>
@@ -347,6 +346,16 @@
         </div>
 
         <section class="story-panel" id="storyPanel">
+          <div class="letter-paper" id="letterPaper">
+            <div class="letter-kicker">1 • رسالتكِ المدمجة في 2027</div>
+            <div class="letter-heading">إلى من أحبها في كل عام، وتطيب الحياة بقربها</div>
+            <div class="letter-preview" id="mergedLetterPreview"></div>
+            <div class="letter-actions-row">
+              <button class="open-letter-btn" onclick="openMergedLetter()">قراءة الرسالة كاملة</button>
+              <button class="copy-letter-btn" id="copyMergedBtn" onclick="copyMergedLetter()">نسخ النص</button>
+            </div>
+          </div>
+
           <div class="rose-canvas-wrap" id="roseWrap" style="display:none;">
             <canvas id="roseCanvas"></canvas>
           </div>
@@ -363,7 +372,7 @@
             </div>
           </div>
 
-          <div class="panel-body">
+          <div class="panel-body" id="panelBody">
             <div class="panel-title" id="panelTitle"></div>
             <div class="panel-text" id="panelText"></div>
             <div class="panel-actions" id="panelActions"></div>
@@ -451,25 +460,26 @@
       document.getElementById("card" + num).classList.add("active");
 
       var panel = document.getElementById("storyPanel");
+      var letterPaper = document.getElementById("letterPaper");
       var roseWrap = document.getElementById("roseWrap");
       var nightPhotoWrap = document.getElementById("nightPhotoWrap");
+      var panelBody = document.getElementById("panelBody");
       var titleEl = document.getElementById("panelTitle");
       var textEl = document.getElementById("panelText");
       var actionsEl = document.getElementById("panelActions");
 
       panel.classList.add("show");
+      letterPaper.classList.remove("show");
       roseWrap.style.display = "none";
       nightPhotoWrap.classList.remove("show");
+      panelBody.classList.remove("show");
       if (roseRaf) { cancelAnimationFrame(roseRaf); roseRaf = null; }
 
       if (num === 1) {
-        titleEl.textContent = "1 • رسالتكِ المدمجة في 2027";
-        textEl.textContent = "رسالتكِ كاملة جاهزة للقراءة والنسخ بوضوح — ذكرى رابعة لأول «بحبك» من 2023.";
-        actionsEl.innerHTML =
-          '<button class="panel-btn" onclick="openMergedLetter()">قراءة الرسالة كاملة</button>' +
-          '<button class="panel-btn ghost" onclick="copyMergedLetter()">نسخ النص</button>';
+        letterPaper.classList.add("show");
       } else if (num === 2) {
         roseWrap.style.display = "block";
+        panelBody.classList.add("show");
         titleEl.textContent = "2 • أول وردة بـ 2027";
         textEl.textContent = "هاي أول وردة بتتفتح بـ 2027.. قطفتها من أول ثانية بالسنة حتى تبقى إلك وحدك.";
         actionsEl.innerHTML =
@@ -479,6 +489,7 @@
         if (!roseRaf) drawRoseFrame();
       } else if (num === 3) {
         nightPhotoWrap.classList.add("show");
+        panelBody.classList.add("show");
         titleEl.textContent = "3 • سهرة اليوم";
         textEl.textContent = nightText;
         actionsEl.innerHTML = '<button class="panel-btn" onclick="burstSequence()">إشعال السهرة 🔥</button>';
