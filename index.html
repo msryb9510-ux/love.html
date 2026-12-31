@@ -66,8 +66,7 @@
       margin-bottom: 6px;
     }
 
-    .lock-title { font-size: 1.2rem; color: #fff; font-weight: bold; margin-bottom: 8px; line-height: 1.5; }
-    .lock-sub { font-size: 0.85rem; color: var(--muted); line-height: 1.75; margin-bottom: 18px; }
+    .lock-title { font-size: 1.2rem; color: #fff; font-weight: bold; margin-bottom: 18px; line-height: 1.5; }
 
     .midnight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
     .m-box { background: #170d14; border: 1px solid var(--gold-soft); border-radius: 14px; padding: 11px 6px; }
@@ -82,11 +81,7 @@
       margin: 0 auto 12px; display: flex; align-items: center; justify-content: center;
     }
 
-    .lock-hint { font-size: 0.78rem; color: #f3b8ca; margin-bottom: 14px; }
-    .preview-unlock-btn {
-      background: transparent; border: 1px dashed rgba(245, 201, 107, 0.35); color: var(--muted);
-      border-radius: 999px; padding: 6px 14px; font-family: inherit; font-size: 0.73rem; cursor: pointer;
-    }
+    .lock-hint { font-size: 0.78rem; color: #f3b8ca; }
 
     .unlocked-wrap { display: none; }
     .unlocked-wrap.show { display: block; }
@@ -331,9 +326,6 @@
       <div class="lock-badge">1/1/2023 ← 1/1/2027 • الذكرى الرابعة لارتباطنا</div>
       <div class="year-hero">2027</div>
       <div class="lock-title">الرسالة مقفولة حتى أول دقيقة بالسنة</div>
-      <p class="lock-sub">
-        بتفتح لحالها حصراً بس تصير الساعة 12:00 منتصف الليل — احتفالاً بمرور أربع سنين على ارتباطنا من 2023 وأول «بحبك» طلعت منك.
-      </p>
 
       <div class="midnight-grid">
         <div class="m-box"><span class="m-num" id="cdHours">00</span><span class="m-lbl">ساعة</span></div>
@@ -343,7 +335,6 @@
 
       <button class="seal-btn" onclick="checkUnlockStatus()" title="مقفول حتى 12:00">🔒</button>
       <div class="lock-hint" id="lockHint">خليكي هون... رح تفتح لحالها أول دقيقة بـ 2027.</div>
-      <button class="preview-unlock-btn" onclick="forceOpenForPreview()">معاينة ما بعد 12 (تجربة)</button>
     </section>
 
     <div class="unlocked-wrap" id="unlockedWrap">
@@ -474,7 +465,6 @@
 
   <script>
     var targetMidnight = new Date(2027, 0, 1, 0, 0, 0);
-    var previewUnlocked = false;
     var copyResetTimer = null;
     var audioCtx = null;
     var soundEnabled = false;
@@ -497,7 +487,6 @@
 
     function pad(n) { return n < 10 ? "0" + n : "" + n; }
 
-    /* نغمة بيانو/ماريمبا دافئة بدون أي صفير أو صوت سيارة */
     function playWarmChord(notes) {
       if (!soundEnabled) return;
       try {
@@ -557,22 +546,17 @@
     }
 
     function checkUnlockStatus() {
-      if (new Date() >= targetMidnight || previewUnlocked) {
+      if (new Date() >= targetMidnight) {
         revealUnlocked();
       } else {
         document.getElementById("lockHint").textContent = "لسا ما صارت 12:00.. القفل ما بيفك إلا بأول دقيقة بـ 2027.";
       }
     }
 
-    function forceOpenForPreview() {
-      previewUnlocked = true;
-      revealUnlocked();
-    }
-
     function tickMidnight() {
       var now = new Date();
       var rem = targetMidnight - now;
-      if (rem <= 0 || previewUnlocked) {
+      if (rem <= 0) {
         revealUnlocked();
         return;
       }
