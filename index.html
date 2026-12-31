@@ -69,11 +69,7 @@
       border: 1px solid rgba(245, 201, 107, 0.16);
     }
 
-    canvas#fireworksCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
+    canvas#fireworksCanvas { width: 100%; height: 100%; display: block; }
 
     .stage-overlay {
       position: absolute;
@@ -134,10 +130,7 @@
       cursor: pointer;
     }
 
-    .content {
-      padding: 18px 15px 20px;
-      text-align: center;
-    }
+    .content { padding: 18px 15px 20px; text-align: center; }
 
     .pill {
       display: inline-block;
@@ -151,825 +144,134 @@
       margin-bottom: 10px;
     }
 
-    h1 {
-      font-size: 1.28rem;
-      color: var(--gold);
-      margin-bottom: 6px;
-      line-height: 1.45;
-    }
+    h1 { font-size: 1.28rem; color: var(--gold); margin-bottom: 6px; line-height: 1.45; }
+    .subtitle { font-size: 0.86rem; color: var(--muted); line-height: 1.7; margin-bottom: 14px; }
 
-    .subtitle {
-      font-size: 0.86rem;
-      color: var(--muted);
-      line-height: 1.7;
-      margin-bottom: 14px;
-    }
+    .counter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
+    .counter-box { background: #1b1116; border: 1px solid var(--gold-soft); border-radius: 12px; padding: 8px 4px; }
+    .counter-num { display: block; font-size: 1.15rem; font-weight: bold; color: #fff; font-variant-numeric: tabular-nums; }
+    .counter-label { font-size: 0.68rem; color: var(--gold); }
 
-    .counter-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
-    .counter-box {
-      background: #1b1116;
-      border: 1px solid var(--gold-soft);
-      border-radius: 12px;
-      padding: 8px 4px;
-    }
-
-    .counter-num {
-      display: block;
-      font-size: 1.15rem;
-      font-weight: bold;
-      color: #fff;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .counter-label {
-      font-size: 0.68rem;
-      color: var(--gold);
-    }
-
-    .section-title {
-      font-size: 0.9rem;
-      font-weight: bold;
-      color: #ff9ab8;
-      margin-bottom: 8px;
-      text-align: right;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
+    .section-title { font-size: 0.9rem; font-weight: bold; color: #ff9ab8; margin-bottom: 8px; text-align: right; }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
     .tab-btn {
-      background: #1d1218;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--muted);
-      border-radius: 10px;
-      padding: 7px 4px;
-      font-family: inherit;
-      font-size: 0.74rem;
-      font-weight: bold;
-      cursor: pointer;
+      background: #1d1218; border: 1px solid rgba(255, 255, 255, 0.12); color: var(--muted);
+      border-radius: 10px; padding: 7px 4px; font-family: inherit; font-size: 0.74rem; font-weight: bold; cursor: pointer;
     }
-
-    .tab-btn.active {
-      background: rgba(245, 201, 107, 0.16);
-      border-color: var(--gold);
-      color: var(--gold);
-    }
+    .tab-btn.active { background: rgba(245, 201, 107, 0.16); border-color: var(--gold); color: var(--gold); }
 
     .memory-card {
-      background: #0b0709;
-      border: 1px dashed var(--gold-soft);
-      border-radius: 16px;
-      padding: 14px 12px;
-      text-align: right;
-      margin-bottom: 12px;
-      min-height: 112px;
+      background: #0b0709; border: 1px dashed var(--gold-soft); border-radius: 16px;
+      padding: 14px 12px; text-align: right; margin-bottom: 12px; min-height: 112px;
     }
+    .memory-year { font-size: 0.75rem; color: var(--gold); font-weight: bold; margin-bottom: 4px; }
+    .memory-heading { font-size: 0.98rem; color: #fff; font-weight: bold; margin-bottom: 6px; }
+    .memory-text { font-size: 0.85rem; color: #f2dce4; line-height: 1.75; }
 
-    .memory-year {
-      font-size: 0.75rem;
-      color: var(--gold);
-      font-weight: bold;
-      margin-bottom: 4px;
-    }
-
-    .memory-heading {
-      font-size: 0.98rem;
-      color: #fff;
-      font-weight: bold;
-      margin-bottom: 6px;
-    }
-
-    .memory-text {
-      font-size: 0.85rem;
-      color: #f2dce4;
-      line-height: 1.75;
-    }
-
-    .actions-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
+    .actions-stack { display: flex; flex-direction: column; gap: 9px; }
 
     .rose-btn {
-      width: 100%;
-      border: 1px solid rgba(255, 92, 141, 0.65);
-      border-radius: 999px;
-      padding: 11px 16px;
-      background: linear-gradient(135deg, rgba(168, 17, 56, 0.45), rgba(66, 9, 25, 0.75));
-      color: #fff2f6;
-      font-family: inherit;
-      font-size: 0.93rem;
-      font-weight: bold;
-      cursor: pointer;
+      width: 100%; border: 1px solid rgba(255, 92, 141, 0.65); border-radius: 999px;
+      padding: 11px 16px; background: linear-gradient(135deg, rgba(168, 17, 56, 0.45), rgba(66, 9, 25, 0.75));
+      color: #fff2f6; font-family: inherit; font-size: 0.93rem; font-weight: bold; cursor: pointer;
     }
-
     .gallery-btn {
-      width: 100%;
-      border: 1px solid var(--gold);
-      border-radius: 999px;
-      padding: 11px 16px;
-      background: rgba(245, 201, 107, 0.12);
-      color: var(--gold);
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: bold;
-      cursor: pointer;
+      width: 100%; border: 1px solid var(--gold); border-radius: 999px;
+      padding: 11px 16px; background: rgba(245, 201, 107, 0.12); color: var(--gold);
+      font-family: inherit; font-size: 0.92rem; font-weight: bold; cursor: pointer;
     }
-
     .letter-btn {
-      width: 100%;
-      border: none;
-      border-radius: 999px;
-      padding: 12px 16px;
-      background: linear-gradient(135deg, var(--gold), #d4942a);
-      color: #160b0f;
-      font-family: inherit;
-      font-size: 0.95rem;
-      font-weight: bold;
-      cursor: pointer;
+      width: 100%; border: none; border-radius: 999px; padding: 12px 16px;
+      background: linear-gradient(135deg, var(--gold), #d4942a); color: #160b0f;
+      font-family: inherit; font-size: 0.95rem; font-weight: bold; cursor: pointer;
     }
 
-    /* شاشة عرض اللحظات البديلة داخل نفس الرابط */
+    /* شاشة اللحظات */
     .moments-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 140;
+      position: fixed; inset: 0; z-index: 140;
       background: radial-gradient(circle at top, #2c0f1d 0%, #090508 75%);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
+      display: none; flex-direction: column; align-items: center; justify-content: space-between;
       padding: 18px 14px 22px;
     }
-
     .moments-screen.show { display: flex; }
-
-    .moments-top {
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .moments-heading {
-      color: var(--gold);
-      font-weight: bold;
-      font-size: 1rem;
-    }
-
+    .moments-top { width: 100%; max-width: 440px; display: flex; justify-content: space-between; align-items: center; }
+    .moments-heading { color: var(--gold); font-weight: bold; font-size: 1rem; }
     .back-btn {
-      border: 1px solid var(--gold-soft);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      cursor: pointer;
+      border: 1px solid var(--gold-soft); background: rgba(255, 255, 255, 0.08);
+      color: #fff; border-radius: 999px; padding: 6px 14px; font-family: inherit; font-size: 0.82rem; cursor: pointer;
     }
-
     .slide-card {
-      width: 100%;
-      max-width: 440px;
-      background: #140b10;
-      border: 1px solid var(--gold-soft);
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+      width: 100%; max-width: 440px; background: #140b10; border: 1px solid var(--gold-soft);
+      border-radius: 24px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
     }
-
     .slide-art {
-      height: 245px;
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
+      height: 245px; padding: 24px 20px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; text-align: center;
     }
-
     .slide-icon { font-size: 3.1rem; margin-bottom: 10px; }
     .slide-date {
-      font-size: 0.78rem;
-      color: var(--gold);
-      background: rgba(0, 0, 0, 0.4);
-      border: 1px solid var(--gold-soft);
-      padding: 3px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+      font-size: 0.78rem; color: var(--gold); background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--gold-soft); padding: 3px 12px; border-radius: 999px; margin-bottom: 8px;
     }
     .slide-title { font-size: 1.25rem; font-weight: bold; color: #fff; }
     .slide-body { padding: 16px 18px 20px; text-align: right; }
     .slide-quote { font-size: 0.9rem; color: #f6e3ea; line-height: 1.85; }
-
-    .moments-controls {
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .moments-controls { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 10px; }
     .dots { display: flex; justify-content: center; gap: 7px; }
-    .dot {
-      width: 9px; height: 9px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.22); border: none; cursor: pointer;
-    }
+    .dot { width: 9px; height: 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); border: none; cursor: pointer; }
     .dot.active { width: 24px; background: var(--gold); }
-
     .nav-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .nav-btn {
       border: 1px solid var(--gold-soft); background: #1d1117; color: #fff;
       border-radius: 999px; padding: 11px 14px; font-family: inherit; font-weight: bold; cursor: pointer;
     }
 
-    /* شاشة إهداء أول وردة 2027 (مستوحاة من الفيديو) */
+    /* شاشة إهداء أول وردة 2027 — Canvas 360° محسّنة */
     .rose-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 150;
+      position: fixed; inset: 0; z-index: 150;
       background: radial-gradient(circle at 50% 25%, #2b0915 0%, #060305 72%);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 14px 22px;
+      display: none; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 18px 14px 22px; touch-action: none;
     }
     .rose-screen.show { display: flex; }
 
     .rose-stage-box {
-      width: 100%;
-      max-width: 430px;
-      flex: 1;
-      margin: 12px 0;
-      border-radius: 24px;
-      border: 1px solid var(--gold-soft);
-      background: #050304;
-      overflow: hidden;
-      position: relative;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
+      width: 100%; max-width: 430px; flex: 1; margin: 12px 0;
+      border-radius: 24px; border: 1px solid var(--gold-soft);
+      background: #050304; overflow: hidden; position: relative;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85); cursor: grab;
     }
 
-    canvas#roseCanvas {
-      width: 100%;
-      height: 100%;
-      display: block;
+    canvas#roseCanvas { width: 100%; height: 100%; display: block; }
+
+    .rose-drag-hint {
+      position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+      background: rgba(10, 4, 7, 0.72); border: 1px solid rgba(245, 201, 107, 0.35);
+      color: var(--gold); font-size: 0.73rem; padding: 3px 12px; border-radius: 999px;
+      pointer-events: none; z-index: 4;
     }
 
     .rose-caption {
-      position: absolute;
-      bottom: 14px;
-      left: 14px;
-      right: 14px;
-      background: rgba(10, 4, 7, 0.78);
-      border: 1px solid rgba(245, 201, 107, 0.35);
-      border-radius: 14px;
-      padding: 10px 12px;
-      text-align: center;
-      font-size: 0.85rem;
-      color: #fff2f6;
-      line-height: 1.65;
+      position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 4;
+      background: rgba(10, 4, 7, 0.82); border: 1px solid rgba(245, 201, 107, 0.35);
+      border-radius: 14px; padding: 9px 12px; text-align: center;
+      font-size: 0.84rem; color: #fff2f6; line-height: 1.6;
     }
 
-    .rose-actions {
-      width: 100%;
-      max-width: 430px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
+    .rose-actions { width: 100%; max-width: 430px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .gift-confirm-btn {
-      border: none;
-      border-radius: 999px;
-      padding: 12px 14px;
-      background: linear-gradient(135deg, #ff3b73, #9b0d38);
-      color: #fff;
-      font-family: inherit;
-      font-weight: bold;
-      cursor: pointer;
+      border: none; border-radius: 999px; padding: 12px 14px;
+      background: linear-gradient(135deg, #ff3b73, #9b0d38); color: #fff;
+      font-family: inherit; font-weight: bold; cursor: pointer;
     }
 
     .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 2, 3, 0.85);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 170;
+      position: fixed; inset: 0; background: rgba(4, 2, 3, 0.85); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 170;
     }
     .modal.show { display: flex; }
-
     .modal-box {
-      width: 100%;
-      max-width: 370px;
-      background: #160d12;
-      border: 1px solid var(--gold);
-      border-radius: 22px;
-      padding: 22px 18px;
-      text-align: center;
+      width: 100%; max-width: 370px; background: #160d12; border: 1px solid var(--gold);
+      border-radius: 22px; padding: 22px 18px; text-align: center;
     }
-    .modal-box h2 { color: var(--gold); font-size: 1.12rem; margin-bottom: 10px; }
-    .modal-box p {
-      color: #fff2f6; font-size: 0.9rem; line-height: 1.85;
-      white-space: pre-line; margin-bottom: 16px;
-    }
-    .close-btn {
-      border: none; border-radius: 999px; padding: 8px 24px;
-      background: var(--rose); color: #fff; font-family: inherit; font-weight: bold; cursor: pointer;
-    }
-  </style>
-</head>
-<body>
-  <div class="app">
-    <section class="ascii-stage">
-      <div class="terminal-bar">
-        <span>anniversary.py --target 2027-01-01</span>
-        <span id="stageStatus">3</span>
-      </div>
-      <div class="canvas-wrap">
-        <canvas id="fireworksCanvas"></canvas>
-        <div class="stage-overlay" id="stageOverlay">
-          <div class="big-num" id="bigNum">3</div>
-        </div>
-      </div>
-      <button class="replay-btn" onclick="startSequence()">إعادة تشغيل العدّ والألعاب النارية ↻</button>
-    </section>
-
-    <main class="content">
-      <div class="pill">1/1/2023 ← 1/1/2027 • الذكرى الرابعة لارتباطنا</div>
-      <h1>سنة جديدة.. والذكرى الرابعة لأول «بحبك» وارتباطنا</h1>
-      <p class="subtitle">
-        من أول كلمة طلعت منك ببداية 2023 يلي صار فيها ارتباطنا، واليوم نفتح باب 2027 وإحنا سوا.
-      </p>
-
-      <div class="counter-grid">
-        <div class="counter-box"><span class="counter-num" id="yearsNum">4</span><span class="counter-label">سنوات</span></div>
-        <div class="counter-box"><span class="counter-num" id="daysNum">0</span><span class="counter-label">يوم</span></div>
-        <div class="counter-box"><span class="counter-num" id="hoursNum">00</span><span class="counter-label">ساعة</span></div>
-        <div class="counter-box"><span class="counter-num" id="minsNum">00</span><span class="counter-label">دقيقة</span></div>
-      </div>
-
-      <div class="section-title">أحلى لحظاتنا هالسنين:</div>
-      <div class="tabs">
-        <button class="tab-btn active" onclick="selectMemory(0, this)">البداية</button>
-        <button class="tab-btn" onclick="selectMemory(1, this)">الضحكة</button>
-        <button class="tab-btn" onclick="selectMemory(2, this)">الاختبار</button>
-        <button class="tab-btn" onclick="selectMemory(3, this)">2027</button>
-      </div>
-
-      <div class="memory-card" id="memoryCard"></div>
-
-      <div class="actions-stack">
-        <button class="rose-btn" onclick="openRoseScreen()">أول وردة بـ 2027 🌹</button>
-        <button class="gallery-btn" onclick="openMomentsScreen(0)">أهم لحظاتنا هالسنة 🎞️</button>
-        <button class="letter-btn" onclick="openModal()">افتحي رسالة الذكرى الرابعة 💌</button>
-      </div>
-    </main>
-  </div>
-
-  <!-- شاشة إهداء أول وردة 2027 -->
-  <section class="rose-screen" id="roseScreen">
-    <div class="moments-top">
-      <div class="moments-heading">أول وردة بـ 2027</div>
-      <button class="back-btn" onclick="closeRoseScreen()">رجوع ✕</button>
-    </div>
-
-    <div class="rose-stage-box">
-      <canvas id="roseCanvas"></canvas>
-      <div class="rose-caption" id="roseCaption">
-        الكتاب عم يفتح.. وأول وردة بـ 2027 محفوظة إلك وحدك.
-      </div>
-    </div>
-
-    <div class="rose-actions">
-      <button class="nav-btn" onclick="replayRoseAnim()">إعادة الفتح ↻</button>
-      <button class="gift-confirm-btn" onclick="sendFirstRose()">أهديها الوردة 🌹</button>
-    </div>
-  </section>
-
-  <!-- شاشة عرض اللحظات البديلة -->
-  <section class="moments-screen" id="momentsScreen">
-    <div class="moments-top">
-      <div class="moments-heading">أهم لحظاتنا هالسنة</div>
-      <button class="back-btn" onclick="closeMomentsScreen()">رجوع ✕</button>
-    </div>
-
-    <div class="slide-card" id="slideCard"></div>
-
-    <div class="moments-controls">
-      <div class="dots" id="dotsWrap"></div>
-      <div class="nav-row">
-        <button class="nav-btn" onclick="prevMoment()">→ السابقة</button>
-        <button class="nav-btn" onclick="nextMoment()">التالية ←</button>
-      </div>
-    </div>
-  </section>
-
-  <div class="modal" id="modal" onclick="closeModal()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <h2 id="modalTitle">إلى صاحبة أول «بحبك» 🥂</h2>
-      <p id="modalBody">1/1/2023 كان اليوم يلي غيّر كل شي وربطنا ببعض،
-واليوم بـ 2027 صاروا أربع سنين من الحكايات والعتب والضحك والرجعة لبعض.
-
-كل سنة وإنتِ البداية يلي ما بتتكرر،
-وكل عام ونحنا أقرب وأحلى.</p>
-      <button class="close-btn" onclick="closeModal()">أحبكِ 🤍</button>
-    </div>
-  </div>
-
-  <script>
-    var memories = [
-      {
-        year: "1 / 1 / 2023",
-        title: "أول مرة قلتيلي بحبك",
-        icon: "🕯️",
-        bg: "radial-gradient(circle at top, #6b1432 0%, #1c0811 82%)",
-        text: "اللحظة يلي انكتب فيها أول سطر حقيقي بيناتنا، ومن يومها صارت كل بداية سنة إلها طعم تاني."
-      },
-      {
-        year: "2024 — سهرة وقهوة",
-        title: "تفاصيلنا الصغيرة والضحكات",
-        icon: "☕",
-        bg: "radial-gradient(circle at top, #6b4416 0%, #1a1109 82%)",
-        text: "المكالمات الطويلة، المزح يلي بلا سبب، والرسائل يلي كانت تهوّن أثقل الأيام."
-      },
-      {
-        year: "2025 — 2026 — عهد وبقاء",
-        title: "إننا بقينا سوا رغم كل شي",
-        icon: "🌹",
-        bg: "radial-gradient(circle at top, #4c1338 0%, #140712 82%)",
-        text: "مو بس الأيام السهلة بتحكي، أكتر شي حلو إننا عرفنا نرجع نختار بعض بكل مرة."
-      },
-      {
-        year: "1 / 1 / 2027 — الذكرى الرابعة",
-        title: "الذكرى الرابعة وبداية فصل جديد",
-        icon: "🥂",
-        bg: "radial-gradient(circle at top, #174b38 0%, #091712 82%)",
-        text: "أربع سنين مرّوا، ولسا عندي نفس اللهفة لأشوف شو مخبيتنا هالسنة الجديدة سوا."
-      }
-    ];
-
-    var currentSlide = 0;
-
-    function selectMemory(idx, btn) {
-      currentSlide = idx;
-      var m = memories[idx];
-      document.getElementById("memoryCard").innerHTML =
-        '<div class="memory-year">' + m.year + '</div>' +
-        '<div class="memory-heading">' + m.title + '</div>' +
-        '<div class="memory-text">' + m.text + '</div>';
-      document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
-      if (btn) btn.classList.add("active");
-    }
-
-    function renderSlide() {
-      var m = memories[currentSlide];
-      document.getElementById("slideCard").innerHTML =
-        '<div class="slide-art" style="background:' + m.bg + ';">' +
-          '<div class="slide-icon">' + m.icon + '</div>' +
-          '<div class="slide-date">' + m.year + '</div>' +
-          '<div class="slide-title">' + m.title + '</div>' +
-        '</div>' +
-        '<div class="slide-body">' +
-          '<div class="slide-quote">' + m.text + '</div>' +
-        '</div>';
-
-      var dotsHtml = "";
-      for (var i = 0; i < memories.length; i++) {
-        dotsHtml += '<button class="dot ' + (i === currentSlide ? "active" : "") + '" onclick="goMoment(' + i + ')"></button>';
-      }
-      document.getElementById("dotsWrap").innerHTML = dotsHtml;
-    }
-
-    function openMomentsScreen(idx) {
-      currentSlide = typeof idx === "number" ? idx : currentSlide;
-      renderSlide();
-      document.getElementById("momentsScreen").classList.add("show");
-    }
-    function closeMomentsScreen() { document.getElementById("momentsScreen").classList.remove("show"); }
-    function goMoment(idx) { currentSlide = (idx + memories.length) % memories.length; renderSlide(); }
-    function nextMoment() { goMoment(currentSlide + 1); }
-    function prevMoment() { goMoment(currentSlide - 1); }
-
-    var defaultModalTitle = "إلى صاحبة أول «بحبك» 🥂";
-    var defaultModalBody =
-      "1/1/2023 كان اليوم يلي غيّر كل شي وربطنا ببعض،\n" +
-      "واليوم بـ 2027 صاروا أربع سنين من الحكايات والعتب والضحك والرجعة لبعض.\n\n" +
-      "كل سنة وإنتِ البداية يلي ما بتتكرر،\n" +
-      "وكل عام ونحنا أقرب وأحلى.";
-
-    function openModal() {
-      document.getElementById("modalTitle").textContent = defaultModalTitle;
-      document.getElementById("modalBody").textContent = defaultModalBody;
-      document.getElementById("modal").classList.add("show");
-    }
-    function closeModal() { document.getElementById("modal").classList.remove("show"); }
-    function pad(n) { return n < 10 ? "0" + n : "" + n; }
-
-    function updateCounter() {
-      var startDate = new Date(2023, 0, 1, 0, 0, 0);
-      var anniv4 = new Date(2027, 0, 1, 0, 0, 0);
-      var now = new Date();
-      var diff = Math.max(0, now - startDate);
-      var totalHours = Math.floor(diff / 3600000);
-      var days = Math.floor(totalHours / 24);
-      var years = now >= anniv4 ? 4 : 3;
-
-      document.getElementById("yearsNum").textContent = years;
-      document.getElementById("daysNum").textContent = days;
-      document.getElementById("hoursNum").textContent = pad(totalHours % 24);
-      document.getElementById("minsNum").textContent = pad(Math.floor(diff / 60000) % 60);
-    }
-
-    /* ألعاب نارية + عد تنازلي */
-    var canvas = document.getElementById("fireworksCanvas");
-    var ctx = canvas.getContext("2d");
-    var timers = [];
-    var isFinal = false;
-    var sparks = [];
-
-    function resizeCanvas(c, context) {
-      var rect = c.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      c.width = rect.width * dpr;
-      c.height = rect.height * dpr;
-      context.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function burst(cx, cy, color, count) {
-      for (var i = 0; i < count; i++) {
-        var angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-        var speed = 1.1 + Math.random() * 2.9;
-        sparks.push({
-          x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-          r: 1.4 + Math.random() * 1.8, life: 45 + Math.random() * 28, maxLife: 73, color: color
-        });
-      }
-    }
-
-    function setOverlayNumber(num) {
-      isFinal = false;
-      document.getElementById("stageStatus").textContent = num;
-      document.getElementById("stageOverlay").innerHTML = '<div class="big-num">' + num + '</div>';
-    }
-
-    function setOverlayFinal() {
-      isFinal = true;
-      document.getElementById("stageStatus").textContent = "2027 • 4Y";
-      document.getElementById("stageOverlay").innerHTML =
-        '<div class="final-badge">HAPPY NEW YEAR</div>' +
-        '<div class="final-year">2027</div>' +
-        '<div class="final-sub">الذكرى الرابعة لارتباطنا • 1/1/2023</div>';
-    }
-
-    function startSequence() {
-      timers.forEach(function(id) { clearTimeout(id); });
-      timers = [];
-      var w = canvas.clientWidth, h = canvas.clientHeight;
-      setOverlayNumber("3");
-      burst(w * 0.5, h * 0.5, "#f5c96b", 32);
-      timers.push(setTimeout(function() { setOverlayNumber("2"); burst(w * 0.3, h * 0.45, "#ff5c8d", 36); }, 900));
-      timers.push(setTimeout(function() { setOverlayNumber("1"); burst(w * 0.7, h * 0.45, "#f5c96b", 40); }, 1800));
-      timers.push(setTimeout(function() {
-        setOverlayFinal();
-        burst(w * 0.5, h * 0.45, "#f5c96b", 64);
-        burst(w * 0.22, h * 0.35, "#ff5c8d", 36);
-        burst(w * 0.78, h * 0.35, "#ffe4a8", 36);
-      }, 2700));
-    }
-
-    function renderFireworks() {
-      var w = canvas.clientWidth, h = canvas.clientHeight;
-      ctx.fillStyle = "rgba(4, 3, 4, 0.24)";
-      ctx.fillRect(0, 0, w, h);
-      if (isFinal && Math.random() < 0.065) {
-        burst(w * (0.18 + Math.random() * 0.64), h * (0.2 + Math.random() * 0.5), Math.random() > 0.45 ? "#f5c96b" : "#ff5c8d", 28);
-      }
-      for (var i = sparks.length - 1; i >= 0; i--) {
-        var s = sparks[i];
-        s.x += s.vx; s.y += s.vy; s.vy += 0.032; s.life--;
-        ctx.globalAlpha = Math.max(0, s.life / s.maxLife);
-        ctx.fillStyle = s.color;
-        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
-        if (s.life <= 0) sparks.splice(i, 1);
-      }
-      ctx.globalAlpha = 1;
-      requestAnimationFrame(renderFireworks);
-    }
-
-    /* أنيميشن الكتاب + القبة الزجاجية + الوردة الحمراء + الشمعتين */
-    var roseCanvas = document.getElementById("roseCanvas");
-    var rctx = roseCanvas.getContext("2d");
-    var roseStart = 0;
-    var petals = [];
-    var roseSent = false;
-
-    function initPetals() {
-      petals = [];
-      for (var i = 0; i < 16; i++) {
-        petals.push({
-          x: Math.random(),
-          y: Math.random(),
-          speed: 0.002 + Math.random() * 0.003,
-          drift: (Math.random() - 0.5) * 0.0025,
-          size: 3.5 + Math.random() * 3.5,
-          rot: Math.random() * Math.PI * 2
-        });
-      }
-    }
-
-    function openRoseScreen() {
-      document.getElementById("roseScreen").classList.add("show");
-      resizeCanvas(roseCanvas, rctx);
-      replayRoseAnim();
-    }
-
-    function closeRoseScreen() {
-      document.getElementById("roseScreen").classList.remove("show");
-    }
-
-    function replayRoseAnim() {
-      roseStart = performance.now();
-      roseSent = false;
-      initPetals();
-      document.getElementById("roseCaption").textContent = "الكتاب عم يفتح.. وأول وردة بـ 2027 محفوظة إلك وحدك.";
-    }
-
-    function sendFirstRose() {
-      roseSent = true;
-      document.getElementById("roseCaption").textContent = "تم إهداء أول وردة بـ 2027 🌹 — ذكرى رابعة ما بتتنسي.";
-      document.getElementById("modalTitle").textContent = "أول وردة بـ 2027 وصلتها 🌹";
-      document.getElementById("modalBody").textContent =
-        "بداية 2027، والذكرى الرابعة لأول «بحبك» وارتباطنا.\n" +
-        "هديتك الأولى هالسنة وردة حمراء جوا قبة مضاءة بشمعتين، لأنك أرقى شي مرّ بحياتي.";
-      document.getElementById("modal").classList.add("show");
-    }
-
-    function drawCandle(x, baseY, t) {
-      var h = 62;
-      rctx.fillStyle = "#f2e4cf";
-      rctx.fillRect(x - 7, baseY - h, 14, h);
-      rctx.fillStyle = "rgba(245, 201, 107, 0.22)";
-      rctx.beginPath();
-      rctx.arc(x, baseY - h - 14, 18 + Math.sin(t * 9 + x) * 2.5, 0, Math.PI * 2);
-      rctx.fill();
-      rctx.fillStyle = "#ffcf66";
-      rctx.beginPath();
-      rctx.ellipse(x, baseY - h - 12, 4.2, 10 + Math.sin(t * 11 + x) * 1.4, 0, 0, Math.PI * 2);
-      rctx.fill();
-    }
-
-    function renderRoseLoop(now) {
-      var w = roseCanvas.clientWidth, h = roseCanvas.clientHeight;
-      if (w && h) {
-        var elapsed = (now - roseStart) / 1000;
-        var openP = Math.min(1, Math.max(0, elapsed / 2.2));
-        var bloomP = Math.min(1, Math.max(0, (elapsed - 1.3) / 2.4));
-
-        rctx.clearRect(0, 0, w, h);
-        var bgGrad = rctx.createRadialGradient(w * 0.5, h * 0.45, 10, w * 0.5, h * 0.5, h * 0.65);
-        bgGrad.addColorStop(0, roseSent ? "#3a0b1d" : "#210812");
-        bgGrad.addColorStop(1, "#050304");
-        rctx.fillStyle = bgGrad;
-        rctx.fillRect(0, 0, w, h);
-
-        var baseY = h * 0.78;
-        var bookW = Math.min(250, w * 0.74);
-
-        /* الكتاب المخملي العنابي */
-        rctx.save();
-        rctx.translate(w * 0.5, baseY + 12);
-        rctx.fillStyle = "#5c0d24";
-        rctx.strokeStyle = "#f5c96b";
-        rctx.lineWidth = 1.6;
-        rctx.beginPath();
-        rctx.roundRect(-bookW * 0.5, -14, bookW, 34, 8);
-        rctx.fill();
-        rctx.stroke();
-        rctx.restore();
-
-        /* قاعدة ذهبية */
-        rctx.fillStyle = "#2b160d";
-        rctx.strokeStyle = "#f5c96b";
-        rctx.lineWidth = 1.5;
-        rctx.beginPath();
-        rctx.ellipse(w * 0.5, baseY, bookW * 0.36, 13, 0, 0, Math.PI * 2);
-        rctx.fill();
-        rctx.stroke();
-
-        /* الشمعتين */
-        drawCandle(w * 0.5 - bookW * 0.44, baseY + 2, elapsed);
-        drawCandle(w * 0.5 + bookW * 0.44, baseY + 2, elapsed + 1.4);
-
-        /* الساق والأوراق */
-        var stemTop = baseY - 125 * openP;
-        if (openP > 0.15) {
-          rctx.strokeStyle = "#2f9e44";
-          rctx.lineWidth = 5;
-          rctx.lineCap = "round";
-          rctx.beginPath();
-          rctx.moveTo(w * 0.5, baseY - 4);
-          rctx.quadraticCurveTo(w * 0.5 + 8, (baseY + stemTop) * 0.5, w * 0.5, stemTop);
-          rctx.stroke();
-
-          rctx.fillStyle = "#2b8a3e";
-          rctx.beginPath();
-          rctx.ellipse(w * 0.5 - 18, baseY - 54 * openP, 16, 7, -0.45, 0, Math.PI * 2);
-          rctx.ellipse(w * 0.5 + 18, baseY - 72 * openP, 16, 7, 0.45, 0, Math.PI * 2);
-          rctx.fill();
-        }
-
-        /* الوردة الحمراء */
-        if (bloomP > 0) {
-          var rSize = (18 + bloomP * 26) * (roseSent ? 1.08 + Math.sin(elapsed * 4) * 0.04 : 1);
-          rctx.save();
-          rctx.translate(w * 0.5, stemTop - 6);
-
-          var glow = rctx.createRadialGradient(0, 0, 4, 0, 0, rSize * 2.1);
-          glow.addColorStop(0, "rgba(255, 59, 115, 0.48)");
-          glow.addColorStop(1, "rgba(255, 59, 115, 0)");
-          rctx.fillStyle = glow;
-          rctx.beginPath(); rctx.arc(0, 0, rSize * 2.1, 0, Math.PI * 2); rctx.fill();
-
-          for (var p = 0; p < 7; p++) {
-            var a = (Math.PI * 2 * p) / 7 + elapsed * 0.15;
-            rctx.fillStyle = p % 2 === 0 ? "#c9184a" : "#ff4d6d";
-            rctx.beginPath();
-            rctx.ellipse(Math.cos(a) * rSize * 0.42, Math.sin(a) * rSize * 0.35, rSize * 0.56, rSize * 0.36, a, 0, Math.PI * 2);
-            rctx.fill();
-          }
-          rctx.fillStyle = "#800f2f";
-          rctx.beginPath(); rctx.arc(0, 0, rSize * 0.42, 0, Math.PI * 2); rctx.fill();
-          rctx.restore();
-        }
-
-        /* القبة الزجاجية */
-        var domeW = bookW * 0.32;
-        var domeH = Math.min(198, h * 0.54);
-        var domeGrad = rctx.createLinearGradient(w * 0.5 - domeW, baseY - domeH, w * 0.5 + domeW, baseY);
-        domeGrad.addColorStop(0, "rgba(255,255,255,0.18)");
-        domeGrad.addColorStop(0.5, "rgba(255,255,255,0.04)");
-        domeGrad.addColorStop(1, "rgba(245,201,107,0.14)");
-        rctx.fillStyle = domeGrad;
-        rctx.strokeStyle = "rgba(255,255,255,0.34)";
-        rctx.lineWidth = 1.6;
-        rctx.beginPath();
-        rctx.moveTo(w * 0.5 - domeW, baseY - 2);
-        rctx.quadraticCurveTo(w * 0.5 - domeW, baseY - domeH, w * 0.5, baseY - domeH);
-        rctx.quadraticCurveTo(w * 0.5 + domeW, baseY - domeH, w * 0.5 + domeW, baseY - 2);
-        rctx.closePath();
-        rctx.fill();
-        rctx.stroke();
-
-        /* بتلات متساقطة */
-        for (var i = 0; i < petals.length; i++) {
-          var pt = petals[i];
-          pt.y += pt.speed;
-          pt.x += pt.drift + Math.sin(elapsed * 2 + i) * 0.0008;
-          pt.rot += 0.03;
-          if (pt.y > 0.92) { pt.y = 0.08; pt.x = 0.2 + Math.random() * 0.6; }
-          rctx.save();
-          rctx.translate(pt.x * w, pt.y * h);
-          rctx.rotate(pt.rot);
-          rctx.fillStyle = "rgba(255, 77, 109, 0.72)";
-          rctx.beginPath();
-          rctx.ellipse(0, 0, pt.size, pt.size * 0.52, 0, 0, Math.PI * 2);
-          rctx.fill();
-          rctx.restore();
-        }
-      }
-      requestAnimationFrame(renderRoseLoop);
-    }
-
-    window.addEventListener("resize", function() {
-      resizeCanvas(canvas, ctx);
-      resizeCanvas(roseCanvas, rctx);
-    });
-
-    resizeCanvas(canvas, ctx);
-    selectMemory(0, document.querySelector(".tab-btn"));
-    updateCounter();
-    setInterval(updateCounter, 30000);
-    initPetals();
-    startSequence();
-    renderFireworks();
-    requestAnimationFrame(renderRoseLoop);
-  </script>
-</body>
-</html>
+    .modal-
