@@ -96,7 +96,6 @@
       font-size: 0.76rem;
       letter-spacing: 1.5px;
       color: #ff9ab8;
-      text-transform: uppercase;
       margin-bottom: 4px;
       font-weight: bold;
     }
@@ -162,11 +161,91 @@
 
     .memory-card {
       background: #0b0709; border: 1px dashed var(--gold-soft); border-radius: 16px;
-      padding: 14px 12px; text-align: right; margin-bottom: 12px; min-height: 112px;
+      padding: 14px 12px; text-align: right; margin-bottom: 12px; min-height: 106px;
     }
     .memory-year { font-size: 0.75rem; color: var(--gold); font-weight: bold; margin-bottom: 4px; }
     .memory-heading { font-size: 0.98rem; color: #fff; font-weight: bold; margin-bottom: 6px; }
     .memory-text { font-size: 0.85rem; color: #f2dce4; line-height: 1.75; }
+
+    /* بطاقة الرسالة المهداة بتصميم ورقي/ذهبي أنيق */
+    .letter-showcase {
+      background: linear-gradient(165deg, #241219 0%, #140a0f 55%, #1d1210 100%);
+      border: 1px solid rgba(245, 201, 107, 0.45);
+      border-radius: 20px;
+      padding: 16px 14px;
+      margin-bottom: 12px;
+      text-align: right;
+      position: relative;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .letter-kicker {
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    .letter-heading {
+      font-size: 1rem;
+      color: #ffe8ee;
+      font-weight: bold;
+      line-height: 1.65;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(245, 201, 107, 0.32);
+    }
+
+    .letter-preview {
+      font-size: 0.86rem;
+      color: #f6e7ec;
+      line-height: 1.9;
+      max-height: 132px;
+      overflow: hidden;
+      position: relative;
+      white-space: pre-line;
+    }
+
+    .letter-preview::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 44px;
+      background: linear-gradient(to bottom, rgba(20, 10, 15, 0), #140a0f);
+      pointer-events: none;
+    }
+
+    .letter-actions-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .open-letter-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 9px 14px;
+      background: linear-gradient(135deg, var(--gold), #d4942a);
+      color: #160b0f;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .copy-letter-btn {
+      border: 1px solid rgba(245, 201, 107, 0.45);
+      border-radius: 999px;
+      padding: 9px 12px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffe8ee;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
     .actions-stack { display: flex; flex-direction: column; gap: 9px; }
 
@@ -179,11 +258,6 @@
       width: 100%; border: 1px solid var(--gold); border-radius: 999px;
       padding: 11px 16px; background: rgba(245, 201, 107, 0.12); color: var(--gold);
       font-family: inherit; font-size: 0.92rem; font-weight: bold; cursor: pointer;
-    }
-    .letter-btn {
-      width: 100%; border: none; border-radius: 999px; padding: 12px 16px;
-      background: linear-gradient(135deg, var(--gold), #d4942a); color: #160b0f;
-      font-family: inherit; font-size: 0.95rem; font-weight: bold; cursor: pointer;
     }
 
     /* شاشة اللحظات */
@@ -226,7 +300,7 @@
       border-radius: 999px; padding: 11px 14px; font-family: inherit; font-weight: bold; cursor: pointer;
     }
 
-    /* شاشة إهداء أول وردة 2027 — Canvas 360° محسّنة */
+    /* شاشة إهداء أول وردة 2027 */
     .rose-screen {
       position: fixed; inset: 0; z-index: 150;
       background: radial-gradient(circle at 50% 25%, #2b0915 0%, #060305 72%);
@@ -236,7 +310,7 @@
     .rose-screen.show { display: flex; }
 
     .rose-stage-box {
-      width: 100%; max-width: 430px; flex: 1; margin: 12px 0;
+      width: 100%; max-width: 430px; height: 390px; margin: 10px 0;
       border-radius: 24px; border: 1px solid var(--gold-soft);
       background: #050304; overflow: hidden; position: relative;
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85); cursor: grab;
@@ -265,13 +339,500 @@
       font-family: inherit; font-weight: bold; cursor: pointer;
     }
 
+    /* نافذة قراءة الرسالة كاملة */
     .modal {
-      position: fixed; inset: 0; background: rgba(4, 2, 3, 0.85); display: none;
+      position: fixed; inset: 0; background: rgba(4, 2, 3, 0.88); display: none;
       align-items: center; justify-content: center; padding: 16px; z-index: 170;
     }
     .modal.show { display: flex; }
     .modal-box {
-      width: 100%; max-width: 370px; background: #160d12; border: 1px solid var(--gold);
-      border-radius: 22px; padding: 22px 18px; text-align: center;
+      width: 100%; max-width: 410px; max-height: 86vh; overflow-y: auto;
+      background: linear-gradient(180deg, #211018 0%, #140a0f 100%);
+      border: 1px solid var(--gold); border-radius: 24px; padding: 22px 18px; text-align: right;
     }
-    .modal-
+    .modal-box h2 { color: var(--gold); font-size: 1.05rem; line-height: 1.7; margin-bottom: 12px; text-align: center; }
+    .modal-box p { color: #fff4f7; font-size: 0.94rem; line-height: 2; white-space: pre-line; margin-bottom: 18px; }
+    .modal-center { text-align: center; }
+    .close-btn {
+      border: none; border-radius: 999px; padding: 9px 26px;
+      background: var(--rose); color: #fff; font-family: inherit; font-weight: bold; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="ascii-stage">
+      <div class="terminal-bar">
+        <span>anniversary.py --target 2027-01-01</span>
+        <span id="stageStatus">3</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="fireworksCanvas"></canvas>
+        <div class="stage-overlay" id="stageOverlay">
+          <div class="big-num" id="bigNum">3</div>
+        </div>
+      </div>
+      <button class="replay-btn" onclick="startSequence()">إعادة تشغيل العدّ والألعاب النارية ↻</button>
+    </section>
+
+    <main class="content">
+      <div class="pill">1/1/2023 ← 1/1/2027 • الذكرى الرابعة لارتباطنا</div>
+      <h1>سنة جديدة.. والذكرى الرابعة لأول «بحبك» وارتباطنا</h1>
+      <p class="subtitle">
+        من أول كلمة طلعت منك ببداية 2023 يلي صار فيها ارتباطنا، واليوم نفتح باب 2027 وإحنا سوا.
+      </p>
+
+      <div class="counter-grid">
+        <div class="counter-box"><span class="counter-num" id="yearsNum">4</span><span class="counter-label">سنوات</span></div>
+        <div class="counter-box"><span class="counter-num" id="daysNum">0</span><span class="counter-label">يوم</span></div>
+        <div class="counter-box"><span class="counter-num" id="hoursNum">00</span><span class="counter-label">ساعة</span></div>
+        <div class="counter-box"><span class="counter-num" id="minsNum">00</span><span class="counter-label">دقيقة</span></div>
+      </div>
+
+      <div class="section-title">أحلى لحظاتنا هالسنين:</div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="selectMemory(0, this)">البداية</button>
+        <button class="tab-btn" onclick="selectMemory(1, this)">الضحكة</button>
+        <button class="tab-btn" onclick="selectMemory(2, this)">الاختبار</button>
+        <button class="tab-btn" onclick="selectMemory(3, this)">2027</button>
+      </div>
+
+      <div class="memory-card" id="memoryCard"></div>
+
+      <!-- بطاقة الرسالة المهداة -->
+      <section class="letter-showcase">
+        <div class="letter-kicker">💌 رسالة إهداء لذكرانا</div>
+        <div class="letter-heading">إلى من أحبها في كل عام، وكأنني أحبها للمرة الأولى</div>
+        <div class="letter-preview" id="letterPreview"></div>
+        <div class="letter-actions-row">
+          <button class="open-letter-btn" onclick="openDedicatedLetter()">قراءة الرسالة كاملة</button>
+          <button class="copy-letter-btn" id="copyBtn" onclick="copyDedicatedLetter()">نسخ النص</button>
+        </div>
+      </section>
+
+      <div class="actions-stack">
+        <button class="rose-btn" onclick="openRoseScreen()">أول وردة بـ 2027 🌹</button>
+        <button class="gallery-btn" onclick="openMomentsScreen(0)">أهم لحظاتنا هالسنة 🎞️</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- شاشة إهداء أول وردة 2027 -->
+  <section class="rose-screen" id="roseScreen">
+    <div class="moments-top">
+      <div class="moments-heading">أول وردة بـ 2027</div>
+      <button class="back-btn" onclick="closeRoseScreen()">رجوع ✕</button>
+    </div>
+
+    <div class="rose-stage-box" id="roseStageBox">
+      <div class="rose-drag-hint">اسحبي يمين ويسار للدوران 360°</div>
+      <canvas id="roseCanvas"></canvas>
+      <div class="rose-caption" id="roseCaption">
+        أول وردة بـ 2027 محفوظة إلك وحدك.. اسحبي لتلف 360°.
+      </div>
+    </div>
+
+    <div class="rose-actions">
+      <button class="nav-btn" onclick="toggleRoseSpin()">إيقاف / تشغيل 360° ↻</button>
+      <button class="gift-confirm-btn" onclick="sendFirstRose()">أهديها الوردة 🌹</button>
+    </div>
+  </section>
+
+  <!-- شاشة اللحظات -->
+  <section class="moments-screen" id="momentsScreen">
+    <div class="moments-top">
+      <div class="moments-heading">أهم لحظاتنا هالسنة</div>
+      <button class="back-btn" onclick="closeMomentsScreen()">رجوع ✕</button>
+    </div>
+
+    <div class="slide-card" id="slideCard"></div>
+
+    <div class="moments-controls">
+      <div class="dots" id="dotsWrap"></div>
+      <div class="nav-row">
+        <button class="nav-btn" onclick="prevMoment()">→ السابقة</button>
+        <button class="nav-btn" onclick="nextMoment()">التالية ←</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal" id="modal" onclick="closeModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <h2 id="modalTitle">إلى من أحبها في كل عام، وكأنني أحبها للمرة الأولى</h2>
+      <p id="modalBody"></p>
+      <div class="modal-center">
+        <button class="close-btn" onclick="closeModal()">أحبكِ 🤍</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    var dedicatedLetterTitle = "إلى من أحبها في كل عام، وكأنني أحبها للمرة الأولى";
+    var dedicatedLetterText =
+      "إلى الإنسانة التي لا أجد للكلمات قدرةً على وصف مكانتها في قلبي، ها نحن على أعتاب عام جديد، ولا أمنية تسكن قلبي أعظم من أن تبقي معي، أن تظلّ عيناكِ موطني، وصوتكِ طمأنينتي، وقربكِ أجمل ما تهبني إياه الحياة. أحبّكِ حبًّا لا يُقاس بعدد الأيام، ولا تحدّه المسافات، ولا تُنقص منه تقلّبات الزمان. أحبّكِ كما لو أنكِ الشيء الوحيد الذي أحسنت الحياة اختياره لي، وكأنّ كلّ ما مضى من عمري كان طريقًا يقودني إليكِ.\n\n" +
+      "وفي بداية هذا العام، أودّ أن أخبركِ بأنني لا أريد من السنين كثرتها، بل أريدها برفقتكِ. أريد أن يمرّ العمر ونحن نكتشف في بعضنا أسبابًا جديدة للحب، وأن نشيب ونحن نحمل في قلوبنا دهشة اللقاء الأول، وأن تبقى يدكِ في يدي مهما تبدّلت بنا الأحوال. أعشقكِ إلى الحدّ الذي يجعلني أرى في سعادتكِ غايتي، وفي حزنكِ وجعًا يخصّني، وفي تفاصيلكِ الصغيرة عالمًا لا أملّ تأمّله. فما عدتِ جزءًا من حياتي فحسب، بل أصبحتِ المعنى الذي يمنح حياتي قيمتها، والحنان الذي ألوذ به من قسوة العالم. ولو خُيّرت بين أن أعيش ألف عام دونكِ، أو عامًا واحدًا بقربكِ، لاخترت عامًا تكونين فيه لي رفيقة العمر، وحبيبة الروح، وأنيسة القلب.";
+
+    document.getElementById("letterPreview").textContent = dedicatedLetterText;
+
+    function openDedicatedLetter() {
+      document.getElementById("modalTitle").textContent = dedicatedLetterTitle;
+      document.getElementById("modalBody").textContent = dedicatedLetterText;
+      document.getElementById("modal").classList.add("show");
+    }
+
+    function copyDedicatedLetter() {
+      var full = dedicatedLetterTitle + "\n\n" + dedicatedLetterText;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(full).then(function() {
+          document.getElementById("copyBtn").textContent = "تم النسخ ✓";
+        });
+      }
+    }
+
+    var memories = [
+      { year: "1 / 1 / 2023", title: "أول مرة قلتيلي بحبك", icon: "🕯️", bg: "radial-gradient(circle at top, #6b1432 0%, #1c0811 82%)", text: "اللحظة يلي انكتب فيها أول سطر حقيقي بيناتنا، ومن يومها صارت كل بداية سنة إلها طعم تاني." },
+      { year: "2024 — سهرة وقهوة", title: "تفاصيلنا الصغيرة والضحكات", icon: "☕", bg: "radial-gradient(circle at top, #6b4416 0%, #1a1109 82%)", text: "المكالمات الطويلة، المزح يلي بلا سبب، والرسائل يلي كانت تهوّن أثقل الأيام." },
+      { year: "2025 — 2026 — عهد وبقاء", title: "إننا بقينا سوا رغم كل شي", icon: "🌹", bg: "radial-gradient(circle at top, #4c1338 0%, #140712 82%)", text: "مو بس الأيام السهلة بتحكي، أكتر شي حلو إننا عرفنا نرجع نختار بعض بكل مرة." },
+      { year: "1 / 1 / 2027 — الذكرى الرابعة", title: "الذكرى الرابعة وبداية فصل جديد", icon: "🥂", bg: "radial-gradient(circle at top, #174b38 0%, #091712 82%)", text: "أربع سنين مرّوا، ولسا عندي نفس اللهفة لأشوف شو مخبيتنا هالسنة الجديدة سوا." }
+    ];
+
+    var currentSlide = 0;
+
+    function selectMemory(idx, btn) {
+      currentSlide = idx; var m = memories[idx];
+      document.getElementById("memoryCard").innerHTML =
+        '<div class="memory-year">' + m.year + '</div>' +
+        '<div class="memory-heading">' + m.title + '</div>' +
+        '<div class="memory-text">' + m.text + '</div>';
+      document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
+      if (btn) btn.classList.add("active");
+    }
+
+    function renderSlide() {
+      var m = memories[currentSlide];
+      document.getElementById("slideCard").innerHTML =
+        '<div class="slide-art" style="background:' + m.bg + ';">' +
+          '<div class="slide-icon">' + m.icon + '</div>' +
+          '<div class="slide-date">' + m.year + '</div>' +
+          '<div class="slide-title">' + m.title + '</div>' +
+        '</div>' +
+        '<div class="slide-body"><div class="slide-quote">' + m.text + '</div></div>';
+      var dotsHtml = "";
+      for (var i = 0; i < memories.length; i++) {
+        dotsHtml += '<button class="dot ' + (i === currentSlide ? "active" : "") + '" onclick="goMoment(' + i + ')"></button>';
+      }
+      document.getElementById("dotsWrap").innerHTML = dotsHtml;
+    }
+
+    function openMomentsScreen(idx) { currentSlide = typeof idx === "number" ? idx : currentSlide; renderSlide(); document.getElementById("momentsScreen").classList.add("show"); }
+    function closeMomentsScreen() { document.getElementById("momentsScreen").classList.remove("show"); }
+    function goMoment(idx) { currentSlide = (idx + memories.length) % memories.length; renderSlide(); }
+    function nextMoment() { goMoment(currentSlide + 1); }
+    function prevMoment() { goMoment(currentSlide - 1); }
+
+    function closeModal() { document.getElementById("modal").classList.remove("show"); }
+    function pad(n) { return n < 10 ? "0" + n : "" + n; }
+
+    function updateCounter() {
+      var startDate = new Date(2023, 0, 1, 0, 0, 0);
+      var anniv4 = new Date(2027, 0, 1, 0, 0, 0);
+      var now = new Date();
+      var diff = Math.max(0, now - startDate);
+      var totalHours = Math.floor(diff / 3600000);
+      var days = Math.floor(totalHours / 24);
+      var years = now >= anniv4 ? 4 : 3;
+
+      document.getElementById("yearsNum").textContent = years;
+      document.getElementById("daysNum").textContent = days;
+      document.getElementById("hoursNum").textContent = pad(totalHours % 24);
+      document.getElementById("minsNum").textContent = pad(Math.floor(diff / 60000) % 60);
+    }
+
+    /* ألعاب نارية */
+    var canvas = document.getElementById("fireworksCanvas");
+    var ctx = canvas.getContext("2d");
+    var timers = [], isFinal = false, sparks = [];
+
+    function resizeCanvas(c, context) {
+      var rect = c.getBoundingClientRect();
+      var w = rect.width || c.parentElement.clientWidth || 360;
+      var h = rect.height || c.parentElement.clientHeight || 225;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      c.width = Math.round(w * dpr);
+      c.height = Math.round(h * dpr);
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function burst(cx, cy, color, count) {
+      for (var i = 0; i < count; i++) {
+        var angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+        var speed = 1.1 + Math.random() * 2.9;
+        sparks.push({ x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, r: 1.4 + Math.random() * 1.8, life: 45 + Math.random() * 28, maxLife: 73, color: color });
+      }
+    }
+
+    function setOverlayNumber(num) {
+      isFinal = false;
+      document.getElementById("stageStatus").textContent = num;
+      document.getElementById("stageOverlay").innerHTML = '<div class="big-num">' + num + '</div>';
+    }
+
+    function setOverlayFinal() {
+      isFinal = true;
+      document.getElementById("stageStatus").textContent = "2027 • 4Y";
+      document.getElementById("stageOverlay").innerHTML =
+        '<div class="final-badge">HAPPY NEW YEAR</div>' +
+        '<div class="final-year">2027</div>' +
+        '<div class="final-sub">الذكرى الرابعة لارتباطنا • 1/1/2023</div>';
+    }
+
+    function startSequence() {
+      timers.forEach(function(id) { clearTimeout(id); });
+      timers = [];
+      resizeCanvas(canvas, ctx);
+      var w = canvas.clientWidth || 360, h = canvas.clientHeight || 225;
+      setOverlayNumber("3"); burst(w * 0.5, h * 0.5, "#f5c96b", 32);
+      timers.push(setTimeout(function() { setOverlayNumber("2"); burst(w * 0.3, h * 0.45, "#ff5c8d", 36); }, 900));
+      timers.push(setTimeout(function() { setOverlayNumber("1"); burst(w * 0.7, h * 0.45, "#f5c96b", 40); }, 1800));
+      timers.push(setTimeout(function() {
+        setOverlayFinal();
+        burst(w * 0.5, h * 0.45, "#f5c96b", 64);
+        burst(w * 0.22, h * 0.35, "#ff5c8d", 36);
+        burst(w * 0.78, h * 0.35, "#ffe4a8", 36);
+      }, 2700));
+    }
+
+    function renderFireworks() {
+      var w = canvas.clientWidth || 360, h = canvas.clientHeight || 225;
+      ctx.fillStyle = "rgba(4, 3, 4, 0.24)"; ctx.fillRect(0, 0, w, h);
+      if (isFinal && Math.random() < 0.065) {
+        burst(w * (0.18 + Math.random() * 0.64), h * (0.2 + Math.random() * 0.5), Math.random() > 0.45 ? "#f5c96b" : "#ff5c8d", 28);
+      }
+      for (var i = sparks.length - 1; i >= 0; i--) {
+        var s = sparks[i]; s.x += s.vx; s.y += s.vy; s.vy += 0.032; s.life--;
+        ctx.globalAlpha = Math.max(0, s.life / s.maxLife); ctx.fillStyle = s.color;
+        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        if (s.life <= 0) sparks.splice(i, 1);
+      }
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(renderFireworks);
+    }
+
+    /* وردة متدرّجة داخل قبة زجاجية + شمعتين + دوران 360° */
+    var roseCanvas = document.getElementById("roseCanvas");
+    var rctx = roseCanvas.getContext("2d");
+    var roseAngleY = 0, roseDragging = false, rLastX = 0, roseAutoSpin = true, roseSent = false;
+    var rosePetals = [];
+
+    function initRosePetals() {
+      rosePetals = [];
+      for (var i = 0; i < 18; i++) {
+        rosePetals.push({
+          x: 0.15 + Math.random() * 0.7,
+          y: Math.random(),
+          vy: 0.0018 + Math.random() * 0.0024,
+          vx: (Math.random() - 0.5) * 0.0015,
+          r: 3 + Math.random() * 3,
+          rot: Math.random() * Math.PI * 2
+        });
+      }
+    }
+
+    function openRoseScreen() {
+      roseAngleY = 0; roseAutoSpin = true; roseSent = false;
+      document.getElementById("roseCaption").textContent = "أول وردة بـ 2027 محفوظة إلك وحدك.. اسحبي لتلف 360°.";
+      document.getElementById("roseScreen").classList.add("show");
+      requestAnimationFrame(function() { resizeCanvas(roseCanvas, rctx); });
+      initRosePetals();
+    }
+
+    function closeRoseScreen() {
+      roseAutoSpin = false;
+      document.getElementById("roseScreen").classList.remove("show");
+    }
+
+    function toggleRoseSpin() { roseAutoSpin = !roseAutoSpin; }
+
+    function sendFirstRose() {
+      roseSent = true;
+      document.getElementById("roseCaption").textContent = "تم إهداء أول وردة بـ 2027 🌹 — ذكرى رابعة ما بتتنسي.";
+      document.getElementById("modalTitle").textContent = "أول وردة بـ 2027 وصلتها 🌹";
+      document.getElementById("modalBody").textContent = dedicatedLetterText;
+      document.getElementById("modal").classList.add("show");
+    }
+
+    var roseBox = document.getElementById("roseStageBox");
+    roseBox.addEventListener("pointerdown", function(e) { roseDragging = true; roseAutoSpin = false; rLastX = e.clientX; });
+    window.addEventListener("pointermove", function(e) {
+      if (!roseDragging) return;
+      roseAngleY += (e.clientX - rLastX) * 0.7;
+      rLastX = e.clientX;
+    });
+    window.addEventListener("pointerup", function() { roseDragging = false; });
+
+    function drawCandle3D(x, baseY, t, depthScale) {
+      var h = 76 * depthScale, w = 14 * depthScale;
+      var grad = rctx.createLinearGradient(x - w, 0, x + w, 0);
+      grad.addColorStop(0, "#a88b5a"); grad.addColorStop(0.45, "#f7e7c6"); grad.addColorStop(1, "#7d6239");
+      rctx.fillStyle = grad;
+      rctx.fillRect(x - w * 0.5, baseY - h, w, h);
+
+      var glow = rctx.createRadialGradient(x, baseY - h - 14, 2, x, baseY - h - 14, 34 * depthScale);
+      glow.addColorStop(0, "rgba(255, 214, 120, 0.55)");
+      glow.addColorStop(1, "rgba(255, 214, 120, 0)");
+      rctx.fillStyle = glow;
+      rctx.beginPath(); rctx.arc(x, baseY - h - 14, 34 * depthScale, 0, Math.PI * 2); rctx.fill();
+
+      rctx.fillStyle = "#ffe599";
+      rctx.beginPath();
+      rctx.ellipse(x, baseY - h - 12, 4.5 * depthScale, 12 * depthScale + Math.sin(t * 10 + x) * 1.4, 0, 0, Math.PI * 2);
+      rctx.fill();
+    }
+
+    function drawLayeredRose(cx, cy, spinRad, pulse) {
+      var layers = [
+        { count: 7, rx: 34, ry: 22, color: "#69071d", offset: 0 },
+        { count: 6, rx: 27, ry: 18, color: "#9e0b2b", offset: 0.45 },
+        { count: 5, rx: 19, ry: 13, color: "#d61842", offset: 0.9 },
+        { count: 4, rx: 11, ry: 8,  color: "#ff3b6b", offset: 1.35 }
+      ];
+      rctx.save();
+      rctx.translate(cx, cy);
+      rctx.scale(pulse, pulse);
+
+      var aura = rctx.createRadialGradient(0, 0, 6, 0, 0, 72);
+      aura.addColorStop(0, "rgba(255, 46, 99, 0.42)");
+      aura.addColorStop(1, "rgba(255, 46, 99, 0)");
+      rctx.fillStyle = aura;
+      rctx.beginPath(); rctx.arc(0, 0, 72, 0, Math.PI * 2); rctx.fill();
+
+      for (var l = 0; l < layers.length; l++) {
+        var lay = layers[l];
+        for (var i = 0; i < lay.count; i++) {
+          var a = (Math.PI * 2 * i) / lay.count + spinRad * (l % 2 === 0 ? 1 : -0.65) + lay.offset;
+          var px = Math.cos(a) * lay.rx * 0.55;
+          var py = Math.sin(a) * lay.ry * 0.48;
+          rctx.save();
+          rctx.translate(px, py);
+          rctx.rotate(a + Math.PI * 0.5);
+          var g = rctx.createRadialGradient(-2, -3, 2, 0, 0, lay.rx * 0.65);
+          g.addColorStop(0, "#ff6b8b");
+          g.addColorStop(0.55, lay.color);
+          g.addColorStop(1, "#3b0311");
+          rctx.fillStyle = g;
+          rctx.beginPath();
+          rctx.ellipse(0, 0, lay.rx * 0.52, lay.ry * 0.66, 0, 0, Math.PI * 2);
+          rctx.fill();
+          rctx.restore();
+        }
+      }
+      rctx.fillStyle = "#4d0416";
+      rctx.beginPath(); rctx.arc(0, 0, 7, 0, Math.PI * 2); rctx.fill();
+      rctx.restore();
+    }
+
+    function renderRoseLoop(now) {
+      var isOpen = document.getElementById("roseScreen").classList.contains("show");
+      var w = roseCanvas.clientWidth || 360;
+      var h = roseCanvas.clientHeight || 390;
+      if (isOpen) {
+        if (roseCanvas.width === 0 || roseCanvas.height === 0) resizeCanvas(roseCanvas, rctx);
+        if (roseAutoSpin) roseAngleY = (roseAngleY + 0.65) % 360;
+        var rad = (roseAngleY * Math.PI) / 180;
+        var cosR = Math.cos(rad);
+        var depthScale = 0.92 + Math.abs(cosR) * 0.08;
+        var t = (now || 0) / 1000;
+
+        rctx.clearRect(0, 0, w, h);
+        var bg = rctx.createRadialGradient(w * 0.5, h * 0.45, 16, w * 0.5, h * 0.5, h * 0.72);
+        bg.addColorStop(0, roseSent ? "#3b0c1f" : "#220813");
+        bg.addColorStop(1, "#050304");
+        rctx.fillStyle = bg;
+        rctx.fillRect(0, 0, w, h);
+
+        var baseY = h * 0.77;
+        var cx = w * 0.5;
+        var domeW = Math.min(118, w * 0.34);
+        var domeH = Math.min(230, h * 0.56);
+
+        var candleOffset = domeW + 34;
+        drawCandle3D(cx - candleOffset * (0.86 + cosR * 0.14), baseY + 6, t, depthScale);
+        drawCandle3D(cx + candleOffset * (0.86 - cosR * 0.14), baseY + 6, t + 1.5, depthScale);
+
+        var baseGrad = rctx.createLinearGradient(cx - domeW * 1.15, baseY, cx + domeW * 1.15, baseY + 26);
+        baseGrad.addColorStop(0, "#4a0b1d"); baseGrad.addColorStop(0.5, "#8f1637"); baseGrad.addColorStop(1, "#380614");
+        rctx.fillStyle = baseGrad;
+        rctx.strokeStyle = "#f5c96b";
+        rctx.lineWidth = 2;
+        rctx.beginPath();
+        rctx.ellipse(cx, baseY + 8, domeW * 1.12, 20, 0, 0, Math.PI * 2);
+        rctx.fill(); rctx.stroke();
+
+        var stemTop = baseY - domeH * 0.56;
+        rctx.strokeStyle = "#2f9e44";
+        rctx.lineWidth = 6;
+        rctx.lineCap = "round";
+        rctx.beginPath();
+        rctx.moveTo(cx, baseY + 4);
+        rctx.quadraticCurveTo(cx + cosR * 18, (baseY + stemTop) * 0.5, cx, stemTop);
+        rctx.stroke();
+
+        rctx.fillStyle = "#2b8a3e";
+        rctx.beginPath();
+        rctx.ellipse(cx - 26 * cosR, baseY - 72, 22, 9, -0.4, 0, Math.PI * 2);
+        rctx.ellipse(cx + 26 * cosR, baseY - 98, 22, 9, 0.4, 0, Math.PI * 2);
+        rctx.fill();
+
+        drawLayeredRose(cx, stemTop - 10, rad, roseSent ? 1.07 + Math.sin(t * 4) * 0.035 : 1);
+
+        var glassGrad = rctx.createLinearGradient(cx - domeW, baseY - domeH, cx + domeW, baseY);
+        glassGrad.addColorStop(0, "rgba(255,255,255,0.22)");
+        glassGrad.addColorStop(0.5, "rgba(255,255,255,0.03)");
+        glassGrad.addColorStop(1, "rgba(245,201,107,0.12)");
+        rctx.fillStyle = glassGrad;
+        rctx.strokeStyle = "rgba(255,255,255,0.38)";
+        rctx.lineWidth = 1.8;
+        rctx.beginPath();
+        rctx.moveTo(cx - domeW, baseY + 6);
+        rctx.quadraticCurveTo(cx - domeW, baseY - domeH, cx, baseY - domeH);
+        rctx.quadraticCurveTo(cx + domeW, baseY - domeH, cx + domeW, baseY + 6);
+        rctx.closePath();
+        rctx.fill(); rctx.stroke();
+
+        rctx.strokeStyle = "rgba(255,255,255,0.35)";
+        rctx.lineWidth = 3;
+        rctx.beginPath();
+        rctx.moveTo(cx - domeW * 0.65, baseY - 26);
+        rctx.quadraticCurveTo(cx - domeW * 0.62, baseY - domeH * 0.78, cx - 10, baseY - domeH + 22);
+        rctx.stroke();
+
+        for (var i = 0; i < rosePetals.length; i++) {
+          var pt = rosePetals[i];
+          pt.y += pt.vy; pt.x += pt.vx + Math.sin(t * 1.8 + i) * 0.0007; pt.rot += 0.025;
+          if (pt.y > 0.88) { pt.y = 0.08; pt.x = 0.2 + Math.random() * 0.6; }
+          rctx.save();
+          rctx.translate(pt.x * w, pt.y * h); rctx.rotate(pt.rot);
+          rctx.fillStyle = "rgba(255, 64, 110, 0.72)";
+          rctx.beginPath(); rctx.ellipse(0, 0, pt.r * 1.3, pt.r * 0.65, 0, 0, Math.PI * 2); rctx.fill();
+          rctx.restore();
+        }
+      }
+      requestAnimationFrame(renderRoseLoop);
+    }
+
+    window.addEventListener("resize", function() {
+      resizeCanvas(canvas, ctx);
+      if (document.getElementById("roseScreen").classList.contains("show")) resizeCanvas(roseCanvas, rctx);
+    });
+
+    resizeCanvas(canvas, ctx);
+    selectMemory(0, document.querySelector(".tab-btn"));
+    updateCounter();
+    setInterval(updateCounter, 30000);
+    initRosePetals();
+    startSequence();
+    renderFireworks();
+    requestAnimationFrame(renderRoseLoop);
+  </script>
+</body>
+</html>
