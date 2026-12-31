@@ -179,6 +179,50 @@
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
     }
 
+    /* نمط الرسالة الثانية المطابق لألوان الصور المرفقة */
+    .letter-showcase.kraft-heart {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 46%, rgba(196, 138, 122, 0.34) 0%, rgba(196, 138, 122, 0.24) 36%, rgba(203, 178, 154, 0) 68%),
+        linear-gradient(170deg, #d7c3ae 0%, #cbb39c 55%, #bfa48b 100%);
+      border: 1px solid rgba(116, 52, 58, 0.38);
+      color: #2c1a16;
+    }
+
+    .letter-showcase.kraft-heart::before {
+      content: "♥";
+      position: absolute;
+      left: 50%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      font-size: 11.5rem;
+      color: rgba(164, 92, 86, 0.14);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .letter-showcase.kraft-heart > * { position: relative; z-index: 1; }
+
+    .letter-showcase.kraft-heart .letter-kicker { color: #6e2831; }
+    .letter-showcase.kraft-heart .letter-heading {
+      color: #4d1922;
+      border-bottom: 1px dashed rgba(110, 40, 49, 0.32);
+    }
+    .letter-showcase.kraft-heart .letter-preview { color: #2a1814; }
+    .letter-showcase.kraft-heart .letter-preview::after {
+      background: linear-gradient(to bottom, rgba(203, 179, 156, 0), #c8af97);
+    }
+    .letter-showcase.kraft-heart .open-letter-btn {
+      background: #6b1d2b;
+      color: #f6eadc;
+    }
+    .letter-showcase.kraft-heart .copy-letter-btn {
+      border-color: rgba(107, 29, 43, 0.45);
+      background: rgba(246, 234, 220, 0.55);
+      color: #4d1922;
+    }
+
     .letter-kicker { font-size: 0.72rem; color: #7c5624; font-weight: bold; margin-bottom: 5px; }
     .letter-heading {
       font-size: 0.98rem; color: #1c120e; font-weight: bold; line-height: 1.65;
@@ -301,6 +345,27 @@
       border-radius: 20px; padding: 26px 20px 22px; text-align: right; color: #241814;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
     }
+
+    .modal-box.kraft-modal {
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(196, 138, 122, 0.36) 0%, rgba(196, 138, 122, 0.22) 38%, rgba(203, 178, 154, 0) 70%),
+        linear-gradient(175deg, #d8c4b0 0%, #ccb49d 58%, #bfa58d 100%);
+      border: 1px solid #7d363e;
+      outline: 3px solid rgba(125, 54, 62, 0.24);
+      color: #2c1a16;
+    }
+
+    .modal-box.kraft-modal h2 {
+      color: #5b1824;
+      border-bottom: 1px dashed rgba(91, 24, 36, 0.35);
+    }
+
+    .modal-box.kraft-modal .close-btn {
+      background: #6b1d2b;
+      color: #f6eadc;
+    }
+
     .modal-box h2 {
       font-family: "Traditional Arabic", "Amiri", Georgia, serif;
       color: #3d111f; font-size: 1.25rem; line-height: 1.65;
@@ -334,394 +399,4 @@
     </section>
 
     <main class="content">
-      <div class="pill">1/1/2023 ← 1/1/2027 • الذكرى الرابعة لارتباطنا</div>
-      <h1>سنة جديدة.. والذكرى الرابعة لأول «بحبك» وارتباطنا</h1>
-      <p class="subtitle">
-        من أول كلمة طلعت منك ببداية 2023 يلي صار فيها ارتباطنا، واليوم نفتح باب 2027 وإحنا سوا.
-      </p>
-
-      <div class="counter-grid">
-        <div class="counter-box"><span class="counter-num" id="yearsNum">4</span><span class="counter-label">سنوات</span></div>
-        <div class="counter-box"><span class="counter-num" id="daysNum">0</span><span class="counter-label">يوم</span></div>
-        <div class="counter-box"><span class="counter-num" id="hoursNum">00</span><span class="counter-label">ساعة</span></div>
-        <div class="counter-box"><span class="counter-num" id="minsNum">00</span><span class="counter-label">دقيقة</span></div>
-      </div>
-
-      <div class="section-title">أحلى لحظاتنا هالسنين:</div>
-      <div class="tabs">
-        <button class="tab-btn active" onclick="selectMemory(0, this)">البداية</button>
-        <button class="tab-btn" onclick="selectMemory(1, this)">الضحكة</button>
-        <button class="tab-btn" onclick="selectMemory(2, this)">الاختبار</button>
-        <button class="tab-btn" onclick="selectMemory(3, this)">2027</button>
-      </div>
-
-      <div class="memory-card" id="memoryCard"></div>
-
-      <section class="letter-showcase">
-        <div class="letter-kicker">💌 رسالة إهداء كلاسيكية</div>
-        <div class="letter-heading">إلى من أحبها في كل عام، وكأنني أحبها للمرة الأولى</div>
-        <div class="letter-preview" id="letterPreview"></div>
-        <div class="letter-actions-row">
-          <button class="open-letter-btn" onclick="openDedicatedLetter()">قراءة الرسالة كاملة</button>
-          <button class="copy-letter-btn" id="copyBtn" onclick="copyDedicatedLetter()">نسخ النص</button>
-        </div>
-      </section>
-
-      <div class="actions-stack">
-        <button class="rose-btn" onclick="openRoseScreen()">أول وردة بـ 2027 🌹</button>
-        <button class="gallery-btn" onclick="openMomentsScreen(0)">أهم لحظاتنا هالسنة 🎞️</button>
-      </div>
-    </main>
-  </div>
-
-  <section class="rose-screen" id="roseScreen">
-    <div class="moments-top">
-      <div class="moments-heading">أول وردة بـ 2027</div>
-      <button class="back-btn" onclick="closeRoseScreen()">رجوع ✕</button>
-    </div>
-
-    <div class="rose-stage-box">
-      <canvas id="roseCanvas"></canvas>
-      <div class="rose-caption" id="roseCaption">
-        أول وردة بـ 2027 محفوظة إلك وحدك.
-      </div>
-    </div>
-
-    <div class="rose-actions">
-      <button class="nav-btn" onclick="replayRoseAnim()">إعادة الرسم ↻</button>
-      <button class="gift-confirm-btn" onclick="sendFirstRose()">أهديها الوردة 🌹</button>
-    </div>
-  </section>
-
-  <section class="moments-screen" id="momentsScreen">
-    <div class="moments-top">
-      <div class="moments-heading">أهم لحظاتنا هالسنة</div>
-      <button class="back-btn" onclick="closeMomentsScreen()">رجوع ✕</button>
-    </div>
-
-    <div class="slide-card" id="slideCard"></div>
-
-    <div class="moments-controls">
-      <div class="dots" id="dotsWrap"></div>
-      <div class="nav-row">
-        <button class="nav-btn" onclick="prevMoment()">→ السابقة</button>
-        <button class="nav-btn" onclick="nextMoment()">التالية ←</button>
-      </div>
-    </div>
-  </section>
-
-  <div class="modal" id="modal" onclick="closeModal()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <h2 id="modalTitle">إلى من أحبها في كل عام، وكأنني أحبها للمرة الأولى</h2>
-      <p id="modalBody"></p>
-      <div class="modal-center">
-        <button class="close-btn" onclick="closeModal()">أحبكِ 🤍</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    var dedicatedLetterTitle = "إلى من أحبها في كل عام، وكأنني أحبها للمرة الأولى";
-    var dedicatedLetterText =
-      "إلى الإنسانة التي لا أجد للكلمات قدرةً على وصف مكانتها في قلبي، ها نحن على أعتاب عام جديد، ولا أمنية تسكن قلبي أعظم من أن تبقي معي، أن تظلّ عيناكِ موطني، وصوتكِ طمأنينتي، وقربكِ أجمل ما تهبني إياه الحياة. أحبّكِ حبًّا لا يُقاس بعدد الأيام، ولا تحدّه المسافات، ولا تُنقص منه تقلّبات الزمان. أحبّكِ كما لو أنكِ الشيء الوحيد الذي أحسنت الحياة اختياره لي، وكأنّ كلّ ما مضى من عمري كان طريقًا يقودني إليكِ.\n\n" +
-      "وفي بداية هذا العام، أودّ أن أخبركِ بأنني لا أريد من السنين كثرتها، بل أريدها برفقتكِ. أريد أن يمرّ العمر ونحن نكتشف في بعضنا أسبابًا جديدة للحب، وأن نشيب ونحن نحمل في قلوبنا دهشة اللقاء الأول، وأن تبقى يدكِ في يدي مهما تبدّلت بنا الأحوال. أعشقكِ إلى الحدّ الذي يجعلني أرى في سعادتكِ غايتي، وفي حزنكِ وجعًا يخصّني، وفي تفاصيلكِ الصغيرة عالمًا لا أملّ تأمّله. فما عدتِ جزءًا من حياتي فحسب، بل أصبحتِ المعنى الذي يمنح حياتي قيمتها، والحنان الذي ألوذ به من قسوة العالم. ولو خُيّرت بين أن أعيش ألف عام دونكِ، أو عامًا واحدًا بقربكِ، لاخترت عامًا تكونين فيه لي رفيقة العمر، وحبيبة الروح، وأنيسة القلب.";
-
-    document.getElementById("letterPreview").textContent = dedicatedLetterText;
-
-    function openDedicatedLetter() {
-      document.getElementById("modalTitle").textContent = dedicatedLetterTitle;
-      document.getElementById("modalBody").textContent = dedicatedLetterText;
-      document.getElementById("modal").classList.add("show");
-    }
-
-    function copyDedicatedLetter() {
-      var full = dedicatedLetterTitle + "\n\n" + dedicatedLetterText;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(full).then(function() {
-          document.getElementById("copyBtn").textContent = "تم النسخ ✓";
-        }).catch(function() {});
-      }
-    }
-
-    var memories = [
-      { year: "1 / 1 / 2023", title: "أول مرة قلتيلي بحبك", icon: "🕯️", bg: "radial-gradient(circle at top, #6b1432 0%, #1c0811 82%)", text: "اللحظة يلي انكتب فيها أول سطر حقيقي بيناتنا، ومن يومها صارت كل بداية سنة إلها طعم تاني." },
-      { year: "2024 — سهرة وقهوة", title: "تفاصيلنا الصغيرة والضحكات", icon: "☕", bg: "radial-gradient(circle at top, #6b4416 0%, #1a1109 82%)", text: "المكالمات الطويلة، المزح يلي بلا سبب، والرسائل يلي كانت تهوّن أثقل الأيام." },
-      { year: "2025 — 2026 — عهد وبقاء", title: "إننا بقينا سوا رغم كل شي", icon: "🌹", bg: "radial-gradient(circle at top, #4c1338 0%, #140712 82%)", text: "مو بس الأيام السهلة بتحكي، أكتر شي حلو إننا عرفنا نرجع نختار بعض بكل مرة." },
-      { year: "1 / 1 / 2027 — الذكرى الرابعة", title: "الذكرى الرابعة وبداية فصل جديد", icon: "🥂", bg: "radial-gradient(circle at top, #174b38 0%, #091712 82%)", text: "أربع سنين مرّوا، ولسا عندي نفس اللهفة لأشوف شو مخبيتنا هالسنة الجديدة سوا." }
-    ];
-
-    var currentSlide = 0;
-
-    function selectMemory(idx, btn) {
-      currentSlide = idx; var m = memories[idx];
-      document.getElementById("memoryCard").innerHTML =
-        '<div class="memory-year">' + m.year + '</div>' +
-        '<div class="memory-heading">' + m.title + '</div>' +
-        '<div class="memory-text">' + m.text + '</div>';
-      document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
-      if (btn) btn.classList.add("active");
-    }
-
-    function renderSlide() {
-      var m = memories[currentSlide];
-      document.getElementById("slideCard").innerHTML =
-        '<div class="slide-art" style="background:' + m.bg + ';">' +
-          '<div class="slide-icon">' + m.icon + '</div>' +
-          '<div class="slide-date">' + m.year + '</div>' +
-          '<div class="slide-title">' + m.title + '</div>' +
-        '</div>' +
-        '<div class="slide-body"><div class="slide-quote">' + m.text + '</div></div>';
-      var dotsHtml = "";
-      for (var i = 0; i < memories.length; i++) {
-        dotsHtml += '<button class="dot ' + (i === currentSlide ? "active" : "") + '" onclick="goMoment(' + i + ')"></button>';
-      }
-      document.getElementById("dotsWrap").innerHTML = dotsHtml;
-    }
-
-    function openMomentsScreen(idx) { currentSlide = typeof idx === "number" ? idx : currentSlide; renderSlide(); document.getElementById("momentsScreen").classList.add("show"); }
-    function closeMomentsScreen() { document.getElementById("momentsScreen").classList.remove("show"); }
-    function goMoment(idx) { currentSlide = (idx + memories.length) % memories.length; renderSlide(); }
-    function nextMoment() { goMoment(currentSlide + 1); }
-    function prevMoment() { goMoment(currentSlide - 1); }
-
-    function closeModal() { document.getElementById("modal").classList.remove("show"); }
-    function pad(n) { return n < 10 ? "0" + n : "" + n; }
-
-    function updateCounter() {
-      var startDate = new Date(2023, 0, 1, 0, 0, 0);
-      var anniv4 = new Date(2027, 0, 1, 0, 0, 0);
-      var now = new Date();
-      var diff = Math.max(0, now - startDate);
-      var totalHours = Math.floor(diff / 3600000);
-      var days = Math.floor(totalHours / 24);
-      var years = now >= anniv4 ? 4 : 3;
-
-      document.getElementById("yearsNum").textContent = years;
-      document.getElementById("daysNum").textContent = days;
-      document.getElementById("hoursNum").textContent = pad(totalHours % 24);
-      document.getElementById("minsNum").textContent = pad(Math.floor(diff / 60000) % 60);
-    }
-
-    var canvas = document.getElementById("fireworksCanvas");
-    var ctx = canvas.getContext("2d");
-    var timers = [], isFinal = false, sparks = [];
-
-    function resizeCanvas() {
-      var rect = canvas.getBoundingClientRect();
-      var w = rect.width || canvas.parentElement.clientWidth || 360;
-      var h = rect.height || canvas.parentElement.clientHeight || 225;
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function burst(cx, cy, color, count) {
-      for (var i = 0; i < count; i++) {
-        var angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-        var speed = 1.1 + Math.random() * 2.9;
-        sparks.push({ x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, r: 1.4 + Math.random() * 1.8, life: 45 + Math.random() * 28, maxLife: 73, color: color });
-      }
-    }
-
-    function setOverlayNumber(num) {
-      isFinal = false;
-      document.getElementById("stageStatus").textContent = num;
-      document.getElementById("stageOverlay").innerHTML = '<div class="big-num">' + num + '</div>';
-    }
-
-    function setOverlayFinal() {
-      isFinal = true;
-      document.getElementById("stageStatus").textContent = "2027 • 4Y";
-      document.getElementById("stageOverlay").innerHTML =
-        '<div class="final-badge">HAPPY NEW YEAR</div>' +
-        '<div class="final-year">2027</div>' +
-        '<div class="final-sub">الذكرى الرابعة لارتباطنا • 1/1/2023</div>';
-    }
-
-    function startSequence() {
-      timers.forEach(function(id) { clearTimeout(id); });
-      timers = [];
-      resizeCanvas();
-      var w = canvas.clientWidth || 360, h = canvas.clientHeight || 225;
-      setOverlayNumber("3"); burst(w * 0.5, h * 0.5, "#f5c96b", 32);
-      timers.push(setTimeout(function() { setOverlayNumber("2"); burst(w * 0.3, h * 0.45, "#ff5c8d", 36); }, 900));
-      timers.push(setTimeout(function() { setOverlayNumber("1"); burst(w * 0.7, h * 0.45, "#f5c96b", 40); }, 1800));
-      timers.push(setTimeout(function() {
-        setOverlayFinal();
-        burst(w * 0.5, h * 0.45, "#f5c96b", 64);
-        burst(w * 0.22, h * 0.35, "#ff5c8d", 36);
-        burst(w * 0.78, h * 0.35, "#ffe4a8", 36);
-      }, 2700));
-    }
-
-    function renderFireworks() {
-      var w = canvas.clientWidth || 360, h = canvas.clientHeight || 225;
-      ctx.fillStyle = "rgba(4, 3, 4, 0.24)"; ctx.fillRect(0, 0, w, h);
-      if (isFinal && Math.random() < 0.065) {
-        burst(w * (0.18 + Math.random() * 0.64), h * (0.2 + Math.random() * 0.5), Math.random() > 0.45 ? "#f5c96b" : "#ff5c8d", 28);
-      }
-      for (var i = sparks.length - 1; i >= 0; i--) {
-        var s = sparks[i]; s.x += s.vx; s.y += s.vy; s.vy += 0.032; s.life--;
-        ctx.globalAlpha = Math.max(0, s.life / s.maxLife); ctx.fillStyle = s.color;
-        ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
-        if (s.life <= 0) sparks.splice(i, 1);
-      }
-      ctx.globalAlpha = 1;
-      requestAnimationFrame(renderFireworks);
-    }
-
-    var roseCanvas = document.getElementById("roseCanvas");
-    var rctx = roseCanvas.getContext("2d");
-    var roseProgress = 0, roseRaf = null, petals = [];
-
-    function resizeRoseCanvas() {
-      var rect = roseCanvas.getBoundingClientRect();
-      var w = rect.width || roseCanvas.parentElement.clientWidth || 360;
-      var h = rect.height || roseCanvas.parentElement.clientHeight || 420;
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
-      roseCanvas.width = Math.round(w * dpr);
-      roseCanvas.height = Math.round(h * dpr);
-      rctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function initPetals(w, h) {
-      petals = [];
-      for (var i = 0; i < 18; i++) {
-        petals.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: 3 + Math.random() * 4,
-          vy: 0.5 + Math.random() * 0.9,
-          vx: (Math.random() - 0.5) * 0.7,
-          rot: Math.random() * Math.PI * 2,
-          vr: (Math.random() - 0.5) * 0.04,
-          alpha: 0.35 + Math.random() * 0.45
-        });
-      }
-    }
-
-    function drawRoseFrame() {
-      var w = roseCanvas.clientWidth || 360;
-      var h = roseCanvas.clientHeight || 420;
-      rctx.clearRect(0, 0, w, h);
-
-      var bg = rctx.createRadialGradient(w * 0.5, h * 0.42, 10, w * 0.5, h * 0.45, h * 0.65);
-      bg.addColorStop(0, "#3b0c1d");
-      bg.addColorStop(0.6, "#14060b");
-      bg.addColorStop(1, "#050304");
-      rctx.fillStyle = bg;
-      rctx.fillRect(0, 0, w, h);
-
-      roseProgress = Math.min(1, roseProgress + 0.022);
-      var cx = w * 0.5;
-      var baseY = h * 0.78;
-      var headY = h * 0.42;
-
-      // بتلات متساقطة
-      for (var i = 0; i < petals.length; i++) {
-        var p = petals[i];
-        p.y += p.vy;
-        p.x += p.vx + Math.sin(p.y * 0.02) * 0.35;
-        p.rot += p.vr;
-        if (p.y > h + 12) { p.y = -12; p.x = Math.random() * w; }
-        rctx.save();
-        rctx.translate(p.x, p.y);
-        rctx.rotate(p.rot);
-        rctx.globalAlpha = p.alpha;
-        rctx.fillStyle = "#ff5c8d";
-        rctx.beginPath();
-        rctx.ellipse(0, 0, p.r * 1.3, p.r * 0.7, 0, 0, Math.PI * 2);
-        rctx.fill();
-        rctx.restore();
-      }
-
-      // الساق
-      var stemP = Math.min(1, roseProgress * 2.2);
-      rctx.save();
-      rctx.strokeStyle = "#2f855a";
-      rctx.lineWidth = 6;
-      rctx.lineCap = "round";
-      rctx.beginPath();
-      rctx.moveTo(cx, baseY);
-      rctx.quadraticCurveTo(cx - 10, (baseY + headY) * 0.5, cx, headY + (baseY - headY) * (1 - stemP));
-      rctx.stroke();
-
-      // الأوراق
-      if (roseProgress > 0.3) {
-        var leafS = Math.min(1, (roseProgress - 0.3) / 0.35);
-        rctx.fillStyle = "#276749";
-        rctx.beginPath();
-        rctx.ellipse(cx - 26 * leafS, baseY - 58, 22 * leafS, 9 * leafS, -0.45, 0, Math.PI * 2);
-        rctx.fill();
-        rctx.beginPath();
-        rctx.ellipse(cx + 26 * leafS, baseY - 78, 22 * leafS, 9 * leafS, 0.45, 0, Math.PI * 2);
-        rctx.fill();
-      }
-
-      // طبقات الوردة
-      if (roseProgress > 0.35) {
-        var layers = [
-          { r: 54, count: 8, color: "#9b0d38", start: 0.35 },
-          { r: 38, count: 7, color: "#d61c4e", start: 0.52 },
-          { r: 23, count: 6, color: "#ff4d7d", start: 0.68 },
-          { r: 11, count: 5, color: "#ff9ab8", start: 0.82 }
-        ];
-        for (var l = 0; l < layers.length; l++) {
-          var ly = layers[l];
-          var lp = Math.max(0, Math.min(1, (roseProgress - ly.start) / 0.25));
-          if (lp <= 0) continue;
-          for (var k = 0; k < ly.count; k++) {
-            var ang = (Math.PI * 2 * k) / ly.count + l * 0.4;
-            var px = cx + Math.cos(ang) * ly.r * 0.55 * lp;
-            var py = headY + Math.sin(ang) * ly.r * 0.55 * lp;
-            rctx.fillStyle = ly.color;
-            rctx.beginPath();
-            rctx.arc(px, py, ly.r * 0.52 * lp, 0, Math.PI * 2);
-            rctx.fill();
-          }
-        }
-      }
-      rctx.restore();
-
-      roseRaf = requestAnimationFrame(drawRoseFrame);
-    }
-
-    function replayRoseAnim() {
-      roseProgress = 0;
-      resizeRoseCanvas();
-      initPetals(roseCanvas.clientWidth || 360, roseCanvas.clientHeight || 420);
-    }
-
-    function openRoseScreen() {
-      document.getElementById("roseScreen").classList.add("show");
-      replayRoseAnim();
-      if (!roseRaf) drawRoseFrame();
-    }
-
-    function closeRoseScreen() {
-      document.getElementById("roseScreen").classList.remove("show");
-      if (roseRaf) {
-        cancelAnimationFrame(roseRaf);
-        roseRaf = null;
-      }
-    }
-
-    function sendFirstRose() {
-      document.getElementById("roseCaption").textContent = "تم إهداء أول وردة بـ 2027 🌹 — ذكرى رابعة ما بتتنسي.";
-      openDedicatedLetter();
-    }
-
-    window.addEventListener("resize", function() {
-      resizeCanvas();
-      if (document.getElementById("roseScreen").classList.contains("show")) resizeRoseCanvas();
-    });
-    resizeCanvas();
-    selectMemory(0, document.querySelector(".tab-btn"));
-    updateCounter();
-    setInterval(updateCounter, 30000);
-    startSequence();
-    renderFireworks();
-  </script>
-</body>
-</html>
+      <div
