@@ -171,7 +171,6 @@
     .story-card-desc { color: var(--muted); font-size: 0.79rem; }
     .story-arrow { color: var(--gold); font-size: 0.95rem; opacity: 0.85; }
 
-    /* صفحة كاملة ملء الشاشة عند الضغط على البطاقة */
     .fullscreen-view {
       position: fixed;
       inset: 0;
@@ -248,7 +247,6 @@
       flex: 1;
     }
 
-    /* صفحة 1: الورقة والقلب الخلفي */
     .fs-paper {
       position: relative;
       overflow: hidden;
@@ -285,7 +283,6 @@
       color: #241814; font-size: 1.15rem; line-height: 1.98; white-space: pre-line; margin-bottom: 20px;
     }
 
-    /* صفحة 2: الوردة ملء الإطار */
     .fs-rose-box {
       border-radius: 22px; overflow: hidden; border: 1px solid rgba(255, 92, 141, 0.45);
       background: #080406; margin-bottom: 16px;
@@ -293,7 +290,6 @@
     .fs-rose-wrap { width: 100%; height: 360px; }
     canvas#roseCanvas { width: 100%; height: 100%; display: block; }
 
-    /* صفحة 3: صورة السهرة والرسالة */
     .fs-photo-frame {
       border-radius: 22px; overflow: hidden; border: 1px solid rgba(245, 201, 107, 0.45);
       background: #14070d; min-height: 300px; display: flex; align-items: center; justify-content: center;
@@ -366,7 +362,7 @@
         </div>
         <div class="stage-controls">
           <button class="replay-btn" onclick="burstSequence()">إطلاق الألعاب النارية ↻</button>
-          <button class="replay-btn" id="soundToggleBtn" onclick="toggleAmbientSound()">صوت هادئ: مغلق 🔇</button>
+          <button class="replay-btn" id="soundToggleBtn" onclick="toggleAmbientSound()">موسيقى هادئة: مغلقة 🔇</button>
         </div>
       </section>
 
@@ -421,7 +417,6 @@
     </div>
   </div>
 
-  <!-- شاشة ملء الشاشة للبطاقات 1 و 2 و 3 -->
   <div class="fullscreen-view" id="fullscreenView" onscroll="updateReadingProgress()">
     <div class="fs-progress-track" id="fsProgressTrack">
       <div class="fs-progress-bar" id="fsProgressBar"></div>
@@ -433,7 +428,6 @@
     </div>
 
     <div class="fs-body">
-      <!-- صفحة 1 -->
       <div class="fs-paper" id="fsPage1" style="display:none;">
         <h2 id="fsLetterTitle"></h2>
         <p id="fsLetterBody"></p>
@@ -443,7 +437,6 @@
         </div>
       </div>
 
-      <!-- صفحة 2 -->
       <div id="fsPage2" style="display:none;">
         <div class="fs-rose-box">
           <div class="fs-rose-wrap"><canvas id="roseCanvas"></canvas></div>
@@ -458,7 +451,6 @@
         </div>
       </div>
 
-      <!-- صفحة 3 -->
       <div id="fsPage3" style="display:none;">
         <div class="fs-photo-frame">
           <img id="nightPhotoImg" src="night-photo-3.jpg" alt="سهرة 2027"
@@ -505,32 +497,55 @@
 
     function pad(n) { return n < 10 ? "0" + n : "" + n; }
 
-    function playChime(freq) {
+    /* نغمة بيانو/ماريمبا دافئة بدون أي صفير أو صوت سيارة */
+    function playWarmChord(notes) {
       if (!soundEnabled) return;
       try {
         var Ctx = window.AudioContext || window.webkitAudioContext;
         if (!Ctx) return;
         if (!audioCtx) audioCtx = new Ctx();
         if (audioCtx.state === "suspended") audioCtx.resume();
-        var osc = audioCtx.createOscillator();
-        var gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq || 523.25, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.05, audioCtx.currentTime + 0.05);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.2);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 1.25);
+
+        var now = audioCtx.currentTime;
+        var masterFilter = audioCtx.createBiquadFilter();
+        masterFilter.type = "lowpass";
+        masterFilter.frequency.setValueAtTime(920, now);
+        masterFilter.Q.setValueAtTime(0.7, now);
+        masterFilter.connect(audioCtx.destination);
+
+        notes.forEach(function(freq, idx) {
+          var start = now + idx * 0.14;
+          var osc = audioCtx.createOscillator();
+          var sub = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(freq, start);
+
+          sub.type = "sine";
+          sub.frequency.setValueAtTime(freq * 0.5, start);
+
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.linearRampToValueAtTime(0.032 / (idx * 0.35 + 1), start + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 2.3);
+
+          osc.connect(gain);
+          sub.connect(gain);
+          gain.connect(masterFilter);
+
+          osc.start(start);
+          sub.start(start);
+          osc.stop(start + 2.4);
+          sub.stop(start + 2.4);
+        });
       } catch (e) {}
     }
 
     function toggleAmbientSound() {
       soundEnabled = !soundEnabled;
       var btn = document.getElementById("soundToggleBtn");
-      btn.textContent = soundEnabled ? "صوت هادئ: مشغّل 🔊" : "صوت هادئ: مغلق 🔇";
-      if (soundEnabled) playChime(587.33);
+      btn.textContent = soundEnabled ? "موسيقى هادئة: مشغّلة 🎶" : "موسيقى هادئة: مغلقة 🔇";
+      if (soundEnabled) playWarmChord([261.63, 329.63, 392.0]);
     }
 
     function revealUnlocked() {
@@ -603,11 +618,11 @@
         document.getElementById("fsTitle").textContent = "رسالتكِ في 2027";
         document.getElementById("fsPage1").style.display = "block";
         track.classList.add("show");
-        playChime(523.25);
+        playWarmChord([293.66, 369.99, 440.0]);
       } else if (num === 2) {
         document.getElementById("fsTitle").textContent = "أول وردة بـ 2027";
         document.getElementById("fsPage2").style.display = "block";
-        playChime(659.25);
+        playWarmChord([329.63, 415.3, 493.88]);
         view.classList.add("show");
         view.scrollTop = 0;
         replayRoseAnim();
@@ -616,7 +631,7 @@
       } else if (num === 3) {
         document.getElementById("fsTitle").textContent = "سهرة اليوم";
         document.getElementById("fsPage3").style.display = "block";
-        playChime(440);
+        playWarmChord([220.0, 277.18, 329.63]);
       }
 
       view.classList.add("show");
@@ -675,7 +690,7 @@
       burst(w * 0.5, h * 0.45, "#f5c96b", 56);
       burst(w * 0.25, h * 0.35, "#ff5c8d", 36);
       burst(w * 0.75, h * 0.35, "#ffe4a8", 36);
-      playChime(783.99);
+      playWarmChord([261.63, 392.0, 523.25]);
     }
 
     function renderFireworks() {
