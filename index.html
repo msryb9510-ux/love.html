@@ -124,7 +124,7 @@
       font-family: inherit; font-size: 0.78rem; font-weight: bold; cursor: pointer;
     }
 
-    .content { padding: 18px 15px 22px; text-align: center; }
+    .content { padding: 18px 15px 24px; text-align: center; }
 
     .pill {
       display: inline-block; background: rgba(255, 92, 141, 0.15); border: 1px solid rgba(255, 92, 141, 0.35);
@@ -148,8 +148,10 @@
       width: 100%; background: linear-gradient(180deg, rgba(24, 15, 24, 0.96), rgba(13, 8, 14, 0.98));
       border: 1px solid rgba(245, 201, 107, 0.36); border-radius: 18px; padding: 14px 15px;
       display: flex; align-items: center; gap: 13px; text-align: right; cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
-    .story-card.active { border-color: var(--gold); box-shadow: 0 0 24px rgba(245, 201, 107, 0.16); }
+    .story-card:active { transform: scale(0.985); }
+    .story-card:hover { border-color: var(--gold); }
 
     .story-num {
       width: 34px; height: 34px; flex-shrink: 0; border-radius: 10px;
@@ -161,102 +163,138 @@
     .story-card-desc { color: var(--muted); font-size: 0.79rem; }
     .story-arrow { color: var(--gold); font-size: 0.95rem; opacity: 0.85; }
 
-    .story-panel {
-      margin-top: 12px; background: #0a0609; border: 1px solid rgba(255, 92, 141, 0.45);
-      border-radius: 22px; overflow: hidden; display: none;
-    }
-    .story-panel.show { display: block; }
-
-    /* ورقة الرسالة داخل البطاقة 1 */
-    .letter-paper {
+    /* صفحة كاملة ملء الشاشة عند الضغط على البطاقة */
+    .fullscreen-view {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background: radial-gradient(circle at 50% 0%, #2a0b19 0%, #070407 70%);
       display: none;
+      flex-direction: column;
+      overflow-y: auto;
+      animation: pageEnter 0.22s ease;
+    }
+    .fullscreen-view.show { display: flex; }
+
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fs-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      background: rgba(10, 5, 9, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(245, 201, 107, 0.25);
+    }
+
+    .fs-back-btn {
+      border: 1px solid rgba(245, 201, 107, 0.45);
+      background: rgba(245, 201, 107, 0.14);
+      color: var(--gold);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .fs-title { color: #fff; font-size: 0.95rem; font-weight: bold; }
+    .fs-num-badge {
+      width: 30px; height: 30px; border-radius: 9px;
+      background: rgba(255, 92, 141, 0.2); border: 1px solid rgba(255, 92, 141, 0.5);
+      color: #ff9ab8; font-weight: 900; font-size: 0.9rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .fs-body {
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 18px 14px 36px;
+      flex: 1;
+    }
+
+    /* صفحة 1: الورقة والقلب الخلفي */
+    .fs-paper {
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(circle at 50% 46%, rgba(196, 138, 122, 0.36) 0%, rgba(196, 138, 122, 0.24) 38%, rgba(203, 178, 154, 0) 70%),
-        linear-gradient(170deg, #d7c3ae 0%, #cbb39c 55%, #bfa48b 100%);
-      padding: 18px 15px 16px;
-      text-align: right;
+        radial-gradient(circle at 50% 42%, rgba(196, 138, 122, 0.36) 0%, rgba(196, 138, 122, 0.22) 38%, rgba(203, 178, 154, 0) 70%),
+        linear-gradient(175deg, #d8c4b0 0%, #ccb49d 58%, #bfa58d 100%);
+      border: 1px solid #7d363e;
+      outline: 3px solid rgba(245, 201, 107, 0.22);
+      border-radius: 24px;
+      padding: 24px 18px 22px;
       color: #2c1a16;
+      text-align: right;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
     }
-    .letter-paper.show { display: block; }
-    .letter-paper::before {
+    .fs-paper::before {
       content: "♥";
       position: absolute;
       left: 50%;
-      top: 52%;
+      top: 50%;
       transform: translate(-50%, -50%);
-      font-size: 12rem;
-      color: rgba(164, 92, 86, 0.16);
+      font-size: 18rem;
+      color: rgba(164, 92, 86, 0.14);
       pointer-events: none;
       line-height: 1;
     }
-    .letter-paper > * { position: relative; z-index: 1; }
-    .letter-kicker { font-size: 0.74rem; color: #6e2831; font-weight: bold; margin-bottom: 4px; }
-    .letter-heading {
-      font-size: 0.98rem; color: #4d1922; font-weight: bold; line-height: 1.65;
-      margin-bottom: 10px; padding-bottom: 7px; border-bottom: 1px dashed rgba(110, 40, 49, 0.35);
-    }
-    .letter-preview {
+    .fs-paper > * { position: relative; z-index: 1; }
+    .fs-paper h2 {
       font-family: "Traditional Arabic", "Amiri", Georgia, serif;
-      font-size: 1rem; color: #2a1814; line-height: 1.88;
-      max-height: 165px; overflow: hidden; position: relative; white-space: pre-line;
+      color: #5b1824; font-size: 1.3rem; line-height: 1.65; text-align: center;
+      padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px dashed rgba(91, 24, 36, 0.35);
     }
-    .letter-preview::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 48px;
-      background: linear-gradient(to bottom, rgba(203, 179, 156, 0), #c8af97); pointer-events: none;
-    }
-    .letter-actions-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; margin-top: 12px; }
-    .open-letter-btn {
-      border: none; border-radius: 999px; padding: 9px 14px;
-      background: #6b1d2b; color: #f6eadc; font-family: inherit; font-size: 0.84rem; font-weight: bold; cursor: pointer;
-    }
-    .copy-letter-btn {
-      border: 1px solid rgba(107, 29, 43, 0.45); border-radius: 999px; padding: 9px 12px;
-      background: rgba(246, 234, 220, 0.58); color: #4d1922; font-family: inherit; font-size: 0.82rem; font-weight: bold; cursor: pointer;
+    .fs-paper p {
+      font-family: "Traditional Arabic", "Amiri", Georgia, serif;
+      color: #241814; font-size: 1.15rem; line-height: 1.98; white-space: pre-line; margin-bottom: 20px;
     }
 
-    .rose-canvas-wrap { position: relative; height: 255px; width: 100%; }
+    /* صفحة 2: الوردة ملء الإطار */
+    .fs-rose-box {
+      border-radius: 22px; overflow: hidden; border: 1px solid rgba(255, 92, 141, 0.45);
+      background: #080406; margin-bottom: 16px;
+    }
+    .fs-rose-wrap { width: 100%; height: 360px; }
     canvas#roseCanvas { width: 100%; height: 100%; display: block; }
 
-    .night-photo-wrap {
-      display: none;
-      position: relative;
-      background: radial-gradient(circle at top, rgba(168, 17, 56, 0.35), #090407 80%);
-      padding: 12px 12px 0;
+    /* صفحة 3: صورة السهرة والرسالة */
+    .fs-photo-frame {
+      border-radius: 22px; overflow: hidden; border: 1px solid rgba(245, 201, 107, 0.45);
+      background: #14070d; min-height: 300px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
-    .night-photo-wrap.show { display: block; }
-    .night-photo-frame {
-      position: relative; border-radius: 18px; overflow: hidden;
-      border: 1px solid rgba(245, 201, 107, 0.42); background: #14070d;
-      min-height: 235px; display: flex; align-items: center; justify-content: center;
-    }
-    .night-photo-frame img { width: 100%; max-height: 330px; object-fit: cover; display: block; }
-    .photo-placeholder { padding: 26px 16px; text-align: center; color: #f6cedb; font-size: 0.84rem; line-height: 1.75; }
-    .photo-placeholder strong { color: var(--gold); display: block; margin-bottom: 4px; }
+    .fs-photo-frame img { width: 100%; max-height: 460px; object-fit: cover; display: block; }
+    .photo-placeholder { padding: 36px 18px; text-align: center; color: #f6cedb; font-size: 0.88rem; line-height: 1.8; }
+    .photo-placeholder strong { color: var(--gold); display: block; margin-bottom: 6px; font-size: 1rem; }
 
-    .panel-body { padding: 15px 15px 17px; text-align: right; display: none; }
-    .panel-body.show { display: block; }
-    .panel-title { color: var(--gold); font-size: 1.02rem; font-weight: bold; margin-bottom: 8px; }
-    .panel-text { font-family: "Traditional Arabic", "Amiri", Georgia, serif; color: #fff2f6; font-size: 1.04rem; line-height: 1.92; white-space: pre-line; margin-bottom: 12px; }
-    .panel-actions { display: flex; gap: 8px; }
-    .panel-btn { flex: 1; border: none; border-radius: 999px; padding: 10px 14px; background: linear-gradient(135deg, #ff3b73, #8f0c33); color: #fff; font-family: inherit; font-size: 0.86rem; font-weight: bold; cursor: pointer; }
-    .panel-btn.ghost { background: rgba(245, 201, 107, 0.14); border: 1px solid var(--gold-soft); color: var(--gold); }
-
-    .modal { position: fixed; inset: 0; background: rgba(4, 2, 3, 0.84); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 170; }
-    .modal.show { display: flex; }
-    .modal-box {
-      width: 100%; max-width: 410px; max-height: 88vh; overflow-y: auto;
-      background:
-        radial-gradient(circle at 50% 42%, rgba(196, 138, 122, 0.36) 0%, rgba(196, 138, 122, 0.22) 38%, rgba(203, 178, 154, 0) 70%),
-        linear-gradient(175deg, #d8c4b0 0%, #ccb49d 58%, #bfa58d 100%);
-      border: 1px solid #7d363e; outline: 3px solid rgba(125, 54, 62, 0.24);
-      border-radius: 20px; padding: 26px 20px 22px; text-align: right; color: #2c1a16; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+    .fs-card-dark {
+      background: rgba(18, 10, 17, 0.92); border: 1px solid rgba(245, 201, 107, 0.32);
+      border-radius: 20px; padding: 18px 16px; text-align: right;
     }
-    .modal-box h2 { font-family: "Traditional Arabic", "Amiri", Georgia, serif; color: #5b1824; font-size: 1.25rem; line-height: 1.65; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px dashed rgba(91, 24, 36, 0.35); text-align: center; }
-    .modal-box p { font-family: "Traditional Arabic", "Amiri", Georgia, serif; color: #241814; font-size: 1.15rem; line-height: 1.95; white-space: pre-line; margin-bottom: 20px; }
-    .modal-center { text-align: center; }
-    .close-btn { border: none; border-radius: 999px; padding: 9px 28px; background: #6b1d2b; color: #f6eadc; font-family: Tahoma, Arial, sans-serif; font-weight: bold; cursor: pointer; }
+    .fs-card-title { color: var(--gold); font-size: 1.05rem; font-weight: bold; margin-bottom: 10px; }
+    .fs-card-text {
+      font-family: "Traditional Arabic", "Amiri", Georgia, serif;
+      color: #fff2f6; font-size: 1.1rem; line-height: 1.95; white-space: pre-line; margin-bottom: 14px;
+    }
+    .fs-actions { display: flex; gap: 8px; }
+    .fs-btn {
+      flex: 1; border: none; border-radius: 999px; padding: 11px 14px;
+      background: linear-gradient(135deg, #ff3b73, #8f0c33); color: #fff;
+      font-family: inherit; font-size: 0.88rem; font-weight: bold; cursor: pointer;
+    }
+    .fs-btn.ghost {
+      background: rgba(245, 201, 107, 0.14); border: 1px solid var(--gold-soft); color: var(--gold);
+    }
   </style>
 </head>
 <body>
@@ -313,11 +351,11 @@
 
         <div class="story-section-head">
           <div class="story-section-title">تفاصيل 2027 إلك</div>
-          <div class="story-section-sub">اضغطي على كل رقم ليفتح محتواه</div>
+          <div class="story-section-sub">اضغطي على كل رقم لتفتح صفحته كاملة</div>
         </div>
 
         <div class="story-stack">
-          <button class="story-card" id="card1" onclick="openStoryItem(1)">
+          <button class="story-card" onclick="openFullPage(1)">
             <span class="story-num">1</span>
             <span class="story-meta">
               <span class="story-card-title">رسالتكِ في 2027</span>
@@ -326,7 +364,7 @@
             <span class="story-arrow">←</span>
           </button>
 
-          <button class="story-card" id="card2" onclick="openStoryItem(2)">
+          <button class="story-card" onclick="openFullPage(2)">
             <span class="story-num">2</span>
             <span class="story-meta">
               <span class="story-card-title">أول وردة بـ 2027</span>
@@ -335,7 +373,7 @@
             <span class="story-arrow">←</span>
           </button>
 
-          <button class="story-card" id="card3" onclick="openStoryItem(3)">
+          <button class="story-card" onclick="openFullPage(3)">
             <span class="story-num">3</span>
             <span class="story-meta">
               <span class="story-card-title">سهرة اليوم</span>
@@ -344,50 +382,62 @@
             <span class="story-arrow">←</span>
           </button>
         </div>
-
-        <section class="story-panel" id="storyPanel">
-          <div class="letter-paper" id="letterPaper">
-            <div class="letter-kicker">1 • رسالتكِ المدمجة في 2027</div>
-            <div class="letter-heading">إلى من أحبها في كل عام، وتطيب الحياة بقربها</div>
-            <div class="letter-preview" id="mergedLetterPreview"></div>
-            <div class="letter-actions-row">
-              <button class="open-letter-btn" onclick="openMergedLetter()">قراءة الرسالة كاملة</button>
-              <button class="copy-letter-btn" id="copyMergedBtn" onclick="copyMergedLetter()">نسخ النص</button>
-            </div>
-          </div>
-
-          <div class="rose-canvas-wrap" id="roseWrap" style="display:none;">
-            <canvas id="roseCanvas"></canvas>
-          </div>
-
-          <div class="night-photo-wrap" id="nightPhotoWrap">
-            <div class="night-photo-frame">
-              <img id="nightPhotoImg" src="night-photo-3.jpg" alt="سهرة 2027"
-                   onload="document.getElementById('nightPhotoPlaceholder').style.display='none';"
-                   onerror="this.style.display='none'; document.getElementById('nightPhotoPlaceholder').style.display='block';" />
-              <div class="photo-placeholder" id="nightPhotoPlaceholder">
-                <strong>مكان صورة البطاقة 3</strong>
-                ارفع الصورة بنفس مجلد <code>index.html</code> باسم <code>night-photo-3.jpg</code> لتظهر هنا فوراً.
-              </div>
-            </div>
-          </div>
-
-          <div class="panel-body" id="panelBody">
-            <div class="panel-title" id="panelTitle"></div>
-            <div class="panel-text" id="panelText"></div>
-            <div class="panel-actions" id="panelActions"></div>
-          </div>
-        </section>
       </main>
     </div>
   </div>
 
-  <div class="modal" id="modal" onclick="closeModal()">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <h2 id="modalTitle"></h2>
-      <p id="modalBody"></p>
-      <div class="modal-center">
-        <button class="close-btn" onclick="closeModal()">أحبكِ 🤍</button>
+  <!-- شاشة ملء الشاشة للبطاقات 1 و 2 و 3 -->
+  <div class="fullscreen-view" id="fullscreenView">
+    <div class="fs-topbar">
+      <button class="fs-back-btn" onclick="closeFullPage()">→ رجوع</button>
+      <span class="fs-title" id="fsTitle"></span>
+      <span class="fs-num-badge" id="fsBadge">1</span>
+    </div>
+
+    <div class="fs-body">
+      <!-- صفحة 1 -->
+      <div class="fs-paper" id="fsPage1" style="display:none;">
+        <h2 id="fsLetterTitle"></h2>
+        <p id="fsLetterBody"></p>
+        <div class="fs-actions">
+          <button class="fs-btn" id="fsCopyBtn" onclick="copyMergedLetter()">نسخ الرسالة</button>
+          <button class="fs-btn ghost" onclick="openFullPage(2)">الوردة ←</button>
+        </div>
+      </div>
+
+      <!-- صفحة 2 -->
+      <div id="fsPage2" style="display:none;">
+        <div class="fs-rose-box">
+          <div class="fs-rose-wrap"><canvas id="roseCanvas"></canvas></div>
+        </div>
+        <div class="fs-card-dark">
+          <div class="fs-card-title">أول وردة بـ 2027</div>
+          <div class="fs-card-text">هاي أول وردة بتتفتح بـ 2027.. قطفتها من أول ثانية بالسنة حتى تبقى إلك وحدك.</div>
+          <div class="fs-actions">
+            <button class="fs-btn ghost" onclick="replayRoseAnim()">إعادة رسم الوردة ↻</button>
+            <button class="fs-btn" onclick="openFullPage(3)">سهرة اليوم ←</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- صفحة 3 -->
+      <div id="fsPage3" style="display:none;">
+        <div class="fs-photo-frame">
+          <img id="nightPhotoImg" src="night-photo-3.jpg" alt="سهرة 2027"
+               onload="document.getElementById('nightPhotoPlaceholder').style.display='none';"
+               onerror="this.style.display='none'; document.getElementById('nightPhotoPlaceholder').style.display='block';" />
+          <div class="photo-placeholder" id="nightPhotoPlaceholder">
+            <strong>مكان صورة البطاقة 3</strong>
+            ارفع الصورة بنفس مجلد <code>index.html</code> باسم <code>night-photo-3.jpg</code> لتظهر هنا ملء الشاشة.
+          </div>
+        </div>
+        <div class="fs-card-dark">
+          <div class="fs-card-title">سهرة اليوم</div>
+          <div class="fs-card-text" id="fsNightText"></div>
+          <div class="fs-actions">
+            <button class="fs-btn" onclick="burstSequence()">إشعال السهرة 🔥</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -407,7 +457,9 @@
       "الليلة مو مثل أي ليلة.. أربع سنين مرّوا من أول «بحبك» بـ 2023، واليوم ما بدي كلام رسمي، بدي سهرة بتشعل الدم وبتقرّب المسافات لآخر حد.\n\n" +
       "الأحمر عليكِ فتنة بتخليني أنسى كل شي حولي، ونظراتكِ بتسحب نفسي قبل ما أوصل لعندك.. الليلة بدي صوتكِ يذوب بأذني، وهمسة ما بتنعاد إلا لما نكون سوا بعيد عن كل الدنيا.";
 
-    document.getElementById("mergedLetterPreview").textContent = mergedLetterText;
+    document.getElementById("fsLetterTitle").textContent = mergedLetterTitle;
+    document.getElementById("fsLetterBody").textContent = mergedLetterText;
+    document.getElementById("fsNightText").textContent = nightText;
 
     function pad(n) { return n < 10 ? "0" + n : "" + n; }
 
@@ -455,63 +507,47 @@
       document.getElementById("minsNum").textContent = pad(Math.floor(diff / 60000) % 60);
     }
 
-    function openStoryItem(num) {
-      document.querySelectorAll(".story-card").forEach(function(c) { c.classList.remove("active"); });
-      document.getElementById("card" + num).classList.add("active");
-
-      var panel = document.getElementById("storyPanel");
-      var letterPaper = document.getElementById("letterPaper");
-      var roseWrap = document.getElementById("roseWrap");
-      var nightPhotoWrap = document.getElementById("nightPhotoWrap");
-      var panelBody = document.getElementById("panelBody");
-      var titleEl = document.getElementById("panelTitle");
-      var textEl = document.getElementById("panelText");
-      var actionsEl = document.getElementById("panelActions");
-
-      panel.classList.add("show");
-      letterPaper.classList.remove("show");
-      roseWrap.style.display = "none";
-      nightPhotoWrap.classList.remove("show");
-      panelBody.classList.remove("show");
+    function openFullPage(num) {
+      var view = document.getElementById("fullscreenView");
+      document.getElementById("fsBadge").textContent = "" + num;
+      document.getElementById("fsPage1").style.display = "none";
+      document.getElementById("fsPage2").style.display = "none";
+      document.getElementById("fsPage3").style.display = "none";
       if (roseRaf) { cancelAnimationFrame(roseRaf); roseRaf = null; }
 
       if (num === 1) {
-        letterPaper.classList.add("show");
+        document.getElementById("fsTitle").textContent = "رسالتكِ في 2027";
+        document.getElementById("fsPage1").style.display = "block";
       } else if (num === 2) {
-        roseWrap.style.display = "block";
-        panelBody.classList.add("show");
-        titleEl.textContent = "2 • أول وردة بـ 2027";
-        textEl.textContent = "هاي أول وردة بتتفتح بـ 2027.. قطفتها من أول ثانية بالسنة حتى تبقى إلك وحدك.";
-        actionsEl.innerHTML =
-          '<button class="panel-btn ghost" onclick="replayRoseAnim()">إعادة رسم الوردة ↻</button>' +
-          '<button class="panel-btn" onclick="openStoryItem(3)">الانتقال إلى 3 🥂</button>';
+        document.getElementById("fsTitle").textContent = "أول وردة بـ 2027";
+        document.getElementById("fsPage2").style.display = "block";
+        view.classList.add("show");
         replayRoseAnim();
-        if (!roseRaf) drawRoseFrame();
+        drawRoseFrame();
+        view.scrollTop = 0;
+        return;
       } else if (num === 3) {
-        nightPhotoWrap.classList.add("show");
-        panelBody.classList.add("show");
-        titleEl.textContent = "3 • سهرة اليوم";
-        textEl.textContent = nightText;
-        actionsEl.innerHTML = '<button class="panel-btn" onclick="burstSequence()">إشعال السهرة 🔥</button>';
+        document.getElementById("fsTitle").textContent = "سهرة اليوم";
+        document.getElementById("fsPage3").style.display = "block";
         burstSequence();
       }
+
+      view.classList.add("show");
+      view.scrollTop = 0;
     }
 
-    function openMergedLetter() {
-      document.getElementById("modalTitle").textContent = mergedLetterTitle;
-      document.getElementById("modalBody").textContent = mergedLetterText;
-      document.getElementById("modal").classList.add("show");
+    function closeFullPage() {
+      if (roseRaf) { cancelAnimationFrame(roseRaf); roseRaf = null; }
+      document.getElementById("fullscreenView").classList.remove("show");
     }
 
     function copyMergedLetter() {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(mergedLetterTitle + "\n\n" + mergedLetterText).then(function() {
-          document.getElementById("copyMergedBtn").textContent = "تم النسخ ✓";
+          document.getElementById("fsCopyBtn").textContent = "تم النسخ ✓";
         }).catch(function() {});
       }
     }
-
-    function closeModal() { document.getElementById("modal").classList.remove("show"); }
 
     var canvas = document.getElementById("fireworksCanvas");
     var ctx = canvas.getContext("2d");
@@ -568,7 +604,7 @@
     function resizeRoseCanvas() {
       var rect = roseCanvas.getBoundingClientRect();
       var w = rect.width || roseCanvas.parentElement.clientWidth || 360;
-      var h = rect.height || roseCanvas.parentElement.clientHeight || 255;
+      var h = rect.height || roseCanvas.parentElement.clientHeight || 360;
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       roseCanvas.width = Math.round(w * dpr);
       roseCanvas.height = Math.round(h * dpr);
@@ -577,10 +613,10 @@
 
     function initPetals(w, h) {
       petals = [];
-      for (var i = 0; i < 18; i++) {
+      for (var i = 0; i < 20; i++) {
         petals.push({
           x: Math.random() * w, y: Math.random() * h,
-          r: 3 + Math.random() * 3.5, vy: 0.5 + Math.random() * 0.8,
+          r: 3 + Math.random() * 3.5, vy: 0.55 + Math.random() * 0.85,
           vx: (Math.random() - 0.5) * 0.6, rot: Math.random() * Math.PI * 2,
           vr: (Math.random() - 0.5) * 0.04, alpha: 0.35 + Math.random() * 0.45
         });
@@ -588,14 +624,14 @@
     }
 
     function drawRoseFrame() {
-      var w = roseCanvas.clientWidth || 360, h = roseCanvas.clientHeight || 255;
+      var w = roseCanvas.clientWidth || 360, h = roseCanvas.clientHeight || 360;
       rctx.clearRect(0, 0, w, h);
-      var bg = rctx.createRadialGradient(w * 0.5, h * 0.45, 10, w * 0.5, h * 0.5, h * 0.7);
+      var bg = rctx.createRadialGradient(w * 0.5, h * 0.45, 10, w * 0.5, h * 0.5, h * 0.72);
       bg.addColorStop(0, "#3b0c1d"); bg.addColorStop(0.65, "#14060b"); bg.addColorStop(1, "#050304");
       rctx.fillStyle = bg; rctx.fillRect(0, 0, w, h);
 
-      roseProgress = Math.min(1, roseProgress + 0.022);
-      var cx = w * 0.5, baseY = h * 0.86, headY = h * 0.42;
+      roseProgress = Math.min(1, roseProgress + 0.02);
+      var cx = w * 0.5, baseY = h * 0.88, headY = h * 0.42;
 
       for (var i = 0; i < petals.length; i++) {
         var p = petals[i];
@@ -608,24 +644,24 @@
 
       var stemP = Math.min(1, roseProgress * 2.2);
       rctx.save();
-      rctx.strokeStyle = "#2f855a"; rctx.lineWidth = 6; rctx.lineCap = "round";
+      rctx.strokeStyle = "#2f855a"; rctx.lineWidth = 7; rctx.lineCap = "round";
       rctx.beginPath(); rctx.moveTo(cx, baseY);
-      rctx.quadraticCurveTo(cx - 8, (baseY + headY) * 0.5, cx, headY + (baseY - headY) * (1 - stemP));
+      rctx.quadraticCurveTo(cx - 10, (baseY + headY) * 0.5, cx, headY + (baseY - headY) * (1 - stemP));
       rctx.stroke();
 
       if (roseProgress > 0.3) {
         var leafS = Math.min(1, (roseProgress - 0.3) / 0.35);
         rctx.fillStyle = "#276749";
-        rctx.beginPath(); rctx.ellipse(cx - 24 * leafS, baseY - 40, 20 * leafS, 8 * leafS, -0.45, 0, Math.PI * 2); rctx.fill();
-        rctx.beginPath(); rctx.ellipse(cx + 24 * leafS, baseY - 54, 20 * leafS, 8 * leafS, 0.45, 0, Math.PI * 2); rctx.fill();
+        rctx.beginPath(); rctx.ellipse(cx - 30 * leafS, baseY - 52, 24 * leafS, 9 * leafS, -0.45, 0, Math.PI * 2); rctx.fill();
+        rctx.beginPath(); rctx.ellipse(cx + 30 * leafS, baseY - 68, 24 * leafS, 9 * leafS, 0.45, 0, Math.PI * 2); rctx.fill();
       }
 
       if (roseProgress > 0.35) {
         var layers = [
-          { r: 48, count: 8, color: "#9b0d38", start: 0.35 },
-          { r: 34, count: 7, color: "#d61c4e", start: 0.52 },
-          { r: 21, count: 6, color: "#ff4d7d", start: 0.68 },
-          { r: 10, count: 5, color: "#ff9ab8", start: 0.82 }
+          { r: 62, count: 8, color: "#9b0d38", start: 0.35 },
+          { r: 44, count: 7, color: "#d61c4e", start: 0.52 },
+          { r: 27, count: 6, color: "#ff4d7d", start: 0.68 },
+          { r: 13, count: 5, color: "#ff9ab8", start: 0.82 }
         ];
         for (var l = 0; l < layers.length; l++) {
           var ly = layers[l];
@@ -647,12 +683,12 @@
     function replayRoseAnim() {
       roseProgress = 0;
       resizeRoseCanvas();
-      initPetals(roseCanvas.clientWidth || 360, roseCanvas.clientHeight || 255);
+      initPetals(roseCanvas.clientWidth || 360, roseCanvas.clientHeight || 360);
     }
 
     window.addEventListener("resize", function() {
       resizeCanvas();
-      if (document.getElementById("roseWrap").style.display !== "none") resizeRoseCanvas();
+      if (document.getElementById("fsPage2").style.display !== "none") resizeRoseCanvas();
     });
 
     updateRelationshipCounter();
