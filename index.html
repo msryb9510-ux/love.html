@@ -267,9 +267,10 @@
       border-radius: 24px; border: 1px solid var(--gold-soft);
       background: #050304; overflow: hidden; position: relative;
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
+      display: flex; justify-content: center; align-items: center;
     }
 
-    .rose-stage-box video {
+    .rose-stage-box img {
       width: 100%; height: 100%; object-fit: cover; display: block;
     }
 
@@ -281,11 +282,11 @@
       pointer-events: none;
     }
 
-    .rose-actions { width: 100%; max-width: 430px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .rose-actions { width: 100%; max-width: 430px; display: grid; grid-template-columns: 1fr; }
     .gift-confirm-btn {
-      border: none; border-radius: 999px; padding: 12px 14px;
+      border: none; border-radius: 999px; padding: 13px 14px;
       background: linear-gradient(135deg, #ff3b73, #9b0d38); color: #fff;
-      font-family: inherit; font-weight: bold; cursor: pointer;
+      font-family: inherit; font-weight: bold; cursor: pointer; font-size: 0.95rem;
     }
 
     .modal {
@@ -383,14 +384,13 @@
     </div>
 
     <div class="rose-stage-box">
-      <video id="roseVideo" src="rose-2027.mp4" preload="metadata" autoplay loop muted playsinline controls></video>
+      <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=800&auto=format&fit=crop" alt="أول وردة بـ 2027" />
       <div class="rose-caption" id="roseCaption">
         أول وردة بـ 2027 محفوظة إلك وحدك.
       </div>
     </div>
 
     <div class="rose-actions">
-      <button class="nav-btn" onclick="replayRoseVideo()">إعادة التشغيل ↻</button>
       <button class="gift-confirm-btn" onclick="sendFirstRose()">أهديها الوردة 🌹</button>
     </div>
   </section>
@@ -426,7 +426,7 @@
     var dedicatedLetterTitle = "إلى من أحبها في كل عام، وكأنني أحبها للمرة الأولى";
     var dedicatedLetterText =
       "إلى الإنسانة التي لا أجد للكلمات قدرةً على وصف مكانتها في قلبي، ها نحن على أعتاب عام جديد، ولا أمنية تسكن قلبي أعظم من أن تبقي معي، أن تظلّ عيناكِ موطني، وصوتكِ طمأنينتي، وقربكِ أجمل ما تهبني إياه الحياة. أحبّكِ حبًّا لا يُقاس بعدد الأيام، ولا تحدّه المسافات، ولا تُنقص منه تقلّبات الزمان. أحبّكِ كما لو أنكِ الشيء الوحيد الذي أحسنت الحياة اختياره لي، وكأنّ كلّ ما مضى من عمري كان طريقًا يقودني إليكِ.\n\n" +
-      "وفي بداية هذا العام، أودّ أن أخبركِ بأنني لا أريد من السنين كثرتها، بل أريدها برفقتكِ. أريد أن يمرّ العمر ونحن نكتشف في بعضنا أسبابًا جديدة للحب، وأن نشيب ونحن نحمل في قلوبنا دهشة اللقاء الأول، وأن تبقى يدكِ في يدي مهما تبدّلت بنا الأحوال. أعشقكِ إلى الحدّ الذي يجعلني أرى في سعادتكِ غايتي، وفي حزنكِ وجعًا يخصّني، وفي تفاصيلكِ الصغيرة عالمًا لا أملّ تأمّله. فما عدتِ جزءًا من حياتي فحسب، بل أصبحتِ المعنى الذي يمنح حياتي قيمتها، والحنان الذي ألوذ به من قسوة العالم. ولو خُيّرت بين أن أعيش ألف عام دونكِ، أو عامًا واحدًا بقربكِ، لاخترت عامًا تكونين فيه لي رفيقة العمر، وحبيبة الروح، وأنيسة القلب.";
+      "وفي بداية هذا العام, أودّ أن أخبركِ بأنني لا أريد من السنين كثرتها، بل أريدها برفقتكِ. أريد أن يمرّ العمر ونحن نكتشف في بعضنا أسبابًا جديدة للحب، وأن نشيب ونحن نحمل في قلوبنا دهشة اللقاء الأول، وأن تبقى يدكِ في يدي مهما تبدّلت بنا الأحوال. أعشقكِ إلى الحدّ الذي يجعلني أرى في سعادتكِ غايتي، وفي حزنكِ وجعًا يخصّني، وفي تفاصيلكِ الصغيرة عالمًا لا أملّ تأمّله. فما عدتِ جزءًا من حياتي فحسب، بل أصبحتِ المعنى الذي يمنح حياتي قيمتها، والحنان الذي ألوذ به من قسوة العالم. ولو خُيّرت بين أن أعيش ألف عام دونكِ، أو عامًا واحدًا بقربكِ، لاخترت عامًا تكونين فيه لي رفيقة العمر، وحبيبة الروح، وأنيسة القلب.";
 
     document.getElementById("letterPreview").textContent = dedicatedLetterText;
 
@@ -573,28 +573,12 @@
       requestAnimationFrame(renderFireworks);
     }
 
-    var roseVideo = document.getElementById("roseVideo");
-
     function openRoseScreen() {
       document.getElementById("roseScreen").classList.add("show");
-      try {
-        roseVideo.currentTime = 0;
-        var p = roseVideo.play();
-        if (p && p.catch) p.catch(function() {});
-      } catch (e) {}
     }
 
     function closeRoseScreen() {
-      try { roseVideo.pause(); } catch (e) {}
       document.getElementById("roseScreen").classList.remove("show");
-    }
-
-    function replayRoseVideo() {
-      try {
-        roseVideo.currentTime = 0;
-        var p = roseVideo.play();
-        if (p && p.catch) p.catch(function() {});
-      } catch (e) {}
     }
 
     function sendFirstRose() {
