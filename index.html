@@ -8,24 +8,25 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #070607;
-      --panel: #120d10;
+      --bg: #070508;
+      --panel: #120b11;
       --gold: #f5c96b;
       --gold-soft: rgba(245, 201, 107, 0.28);
       --rose: #ff5c8d;
+      --crimson: #8f1232;
       --text: #fff5f8;
       --muted: #cbb4bd;
     }
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 0%, #2b101d 0%, var(--bg) 62%);
+      background: radial-gradient(circle at 50% 0%, #2c0d1b 0%, var(--bg) 65%);
       color: var(--text);
       font-family: Tahoma, Arial, sans-serif;
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      padding: 16px 12px 32px;
+      padding: 16px 12px 36px;
       overflow-x: hidden;
     }
 
@@ -34,10 +35,117 @@
       max-width: 440px;
       background: var(--panel);
       border: 1px solid var(--gold-soft);
-      border-radius: 26px;
+      border-radius: 28px;
       overflow: hidden;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.78);
+      box-shadow: 0 26px 80px rgba(0, 0, 0, 0.85);
     }
+
+    /* شاشة القفل والعد التنازلي لنص الليل */
+    .lock-screen {
+      padding: 26px 18px 28px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 18%, rgba(255, 92, 141, 0.16), transparent 60%), #080509;
+    }
+
+    .lock-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      color: var(--gold);
+      border: 1px solid var(--gold-soft);
+      background: rgba(245, 201, 107, 0.08);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .year-hero {
+      font-size: 3rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: var(--gold);
+      text-shadow: 0 0 30px rgba(245, 201, 107, 0.45);
+      line-height: 1.05;
+      margin-bottom: 6px;
+    }
+
+    .lock-title {
+      font-size: 1.22rem;
+      color: #fff;
+      font-weight: bold;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .lock-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 18px;
+    }
+
+    .midnight-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .m-box {
+      background: #170d14;
+      border: 1px solid var(--gold-soft);
+      border-radius: 14px;
+      padding: 11px 6px;
+    }
+
+    .m-num {
+      display: block;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .m-lbl {
+      font-size: 0.72rem;
+      color: #e7cfd8;
+    }
+
+    .seal-btn {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle at 35% 30%, #ff739e, #7b0d2c 72%);
+      color: #fff6ea;
+      font-size: 1.6rem;
+      cursor: pointer;
+      box-shadow: 0 0 28px rgba(255, 92, 141, 0.35);
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lock-hint {
+      font-size: 0.78rem;
+      color: #f3b8ca;
+      margin-bottom: 14px;
+    }
+
+    .preview-unlock-btn {
+      background: transparent;
+      border: 1px dashed rgba(245, 201, 107, 0.35);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 0.73rem;
+      cursor: pointer;
+    }
+
+    /* المحتوى المفتوح بعد 12:00 */
+    .unlocked-wrap { display: none; }
+    .unlocked-wrap.show { display: block; }
 
     .ascii-stage {
       position: relative;
@@ -62,7 +170,7 @@
     .canvas-wrap {
       position: relative;
       width: 100%;
-      height: 225px;
+      height: 210px;
       border-radius: 14px;
       overflow: hidden;
       background: #040304;
@@ -83,35 +191,26 @@
       text-align: center;
     }
 
-    .big-num {
-      font-size: 4.1rem;
-      font-weight: 900;
-      line-height: 1;
-      color: var(--gold);
-      text-shadow: 0 0 28px rgba(245, 201, 107, 0.55), 0 6px 20px rgba(0, 0, 0, 0.9);
-      font-variant-numeric: tabular-nums;
-    }
-
     .final-badge {
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       letter-spacing: 1.5px;
       color: #ff9ab8;
       text-transform: uppercase;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       font-weight: bold;
     }
 
     .final-year {
-      font-size: 2.7rem;
+      font-size: 2.5rem;
       font-weight: 900;
       line-height: 1.05;
       color: var(--gold);
       text-shadow: 0 0 32px rgba(245, 201, 107, 0.55);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .final-sub {
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       color: #fff2f6;
       font-weight: bold;
       text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
@@ -130,44 +229,43 @@
       cursor: pointer;
     }
 
-    .content { padding: 18px 15px 20px; text-align: center; }
+    .content { padding: 18px 15px 22px; text-align: center; }
 
     .pill {
       display: inline-block;
       background: rgba(255, 92, 141, 0.15);
       border: 1px solid rgba(255, 92, 141, 0.35);
       color: #ff9ab8;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: bold;
       padding: 4px 12px;
       border-radius: 999px;
       margin-bottom: 10px;
     }
 
-    h1 { font-size: 1.28rem; color: var(--gold); margin-bottom: 6px; line-height: 1.45; }
-    .subtitle { font-size: 0.86rem; color: var(--muted); line-height: 1.7; margin-bottom: 14px; }
+    h1 { font-size: 1.24rem; color: var(--gold); margin-bottom: 6px; line-height: 1.48; }
+    .subtitle { font-size: 0.85rem; color: var(--muted); line-height: 1.75; margin-bottom: 14px; }
 
-    .counter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 16px; }
+    .counter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 18px; }
     .counter-box { background: #1b1116; border: 1px solid var(--gold-soft); border-radius: 12px; padding: 8px 4px; }
-    .counter-num { display: block; font-size: 1.15rem; font-weight: bold; color: #fff; font-variant-numeric: tabular-nums; }
+    .counter-num { display: block; font-size: 1.12rem; font-weight: bold; color: #fff; font-variant-numeric: tabular-nums; }
     .counter-label { font-size: 0.68rem; color: var(--gold); }
 
-    .section-title { font-size: 0.9rem; font-weight: bold; color: #ff9ab8; margin-bottom: 8px; text-align: right; }
-    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
-    .tab-btn {
-      background: #1d1218; border: 1px solid rgba(255, 255, 255, 0.12); color: var(--muted);
-      border-radius: 10px; padding: 7px 4px; font-family: inherit; font-size: 0.74rem; font-weight: bold; cursor: pointer;
+    .band-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: bold;
+      color: var(--gold);
+      background: rgba(245, 201, 107, 0.1);
+      border: 1px solid var(--gold-soft);
+      border-radius: 999px;
+      padding: 4px 12px;
+      margin: 8px 0 10px;
     }
-    .tab-btn.active { background: rgba(245, 201, 107, 0.16); border-color: var(--gold); color: var(--gold); }
 
-    .memory-card {
-      background: #0b0709; border: 1px dashed var(--gold-soft); border-radius: 16px;
-      padding: 14px 12px; text-align: right; margin-bottom: 12px; min-height: 106px;
-    }
-    .memory-year { font-size: 0.75rem; color: var(--gold); font-weight: bold; margin-bottom: 4px; }
-    .memory-heading { font-size: 0.98rem; color: #fff; font-weight: bold; margin-bottom: 6px; }
-    .memory-text { font-size: 0.85rem; color: #f2dce4; line-height: 1.75; }
-
+    /* الرسالة الأولى */
     .letter-showcase {
       background: linear-gradient(160deg, #eae2cf 0%, #dcd1b8 100%);
       border: 1px solid rgba(138, 106, 56, 0.55);
@@ -179,6 +277,7 @@
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
     }
 
+    /* الرسالة الثانية بنمط الصور */
     .letter-showcase.kraft-heart {
       position: relative;
       overflow: hidden;
@@ -211,10 +310,7 @@
     .letter-showcase.kraft-heart .letter-preview::after {
       background: linear-gradient(to bottom, rgba(203, 179, 156, 0), #c8af97);
     }
-    .letter-showcase.kraft-heart .open-letter-btn {
-      background: #6b1d2b;
-      color: #f6eadc;
-    }
+    .letter-showcase.kraft-heart .open-letter-btn { background: #6b1d2b; color: #f6eadc; }
     .letter-showcase.kraft-heart .copy-letter-btn {
       border-color: rgba(107, 29, 43, 0.45);
       background: rgba(246, 234, 220, 0.55);
@@ -223,113 +319,92 @@
 
     .letter-kicker { font-size: 0.72rem; color: #7c5624; font-weight: bold; margin-bottom: 5px; }
     .letter-heading {
-      font-size: 0.98rem; color: #1c120e; font-weight: bold; line-height: 1.65;
+      font-size: 0.96rem; color: #1c120e; font-weight: bold; line-height: 1.65;
       margin-bottom: 9px; padding-bottom: 7px; border-bottom: 1px dashed rgba(92, 64, 34, 0.35);
     }
     .letter-preview {
       font-family: "Traditional Arabic", "Amiri", Georgia, serif;
       font-size: 0.96rem; color: #2b1d17; line-height: 1.85;
-      max-height: 124px; overflow: hidden; position: relative; white-space: pre-line;
+      max-height: 118px; overflow: hidden; position: relative; white-space: pre-line;
     }
     .letter-preview::after {
-      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40px;
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 38px;
       background: linear-gradient(to bottom, rgba(220, 209, 184, 0), #dcd1b8); pointer-events: none;
     }
     .letter-actions-row { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; margin-top: 10px; }
     .open-letter-btn {
       border: none; border-radius: 999px; padding: 9px 14px;
-      background: #4b1426; color: #fff4e6; font-family: inherit; font-size: 0.84rem; font-weight: bold; cursor: pointer;
+      background: #4b1426; color: #fff4e6; font-family: inherit; font-size: 0.83rem; font-weight: bold; cursor: pointer;
     }
     .copy-letter-btn {
       border: 1px solid rgba(75, 20, 38, 0.45); border-radius: 999px; padding: 9px 12px;
-      background: rgba(255, 255, 255, 0.45); color: #2b171d; font-family: inherit; font-size: 0.82rem; font-weight: bold; cursor: pointer;
+      background: rgba(255, 255, 255, 0.45); color: #2b171d; font-family: inherit; font-size: 0.81rem; font-weight: bold; cursor: pointer;
     }
 
-    .actions-stack { display: flex; flex-direction: column; gap: 9px; }
-    .rose-btn {
-      width: 100%; border: 1px solid rgba(255, 92, 141, 0.65); border-radius: 999px;
-      padding: 11px 16px; background: linear-gradient(135deg, rgba(168, 17, 56, 0.45), rgba(66, 9, 25, 0.75));
-      color: #fff2f6; font-family: inherit; font-size: 0.93rem; font-weight: bold; cursor: pointer;
+    /* البند الثاني: الوردة */
+    .rose-band {
+      background: #090508;
+      border: 1px solid rgba(255, 92, 141, 0.4);
+      border-radius: 22px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
     }
-    .gallery-btn {
-      width: 100%; border: 1px solid var(--gold); border-radius: 999px;
-      padding: 11px 16px; background: rgba(245, 201, 107, 0.12); color: var(--gold);
-      font-family: inherit; font-size: 0.92rem; font-weight: bold; cursor: pointer;
-    }
-
-    .moments-screen {
-      position: fixed; inset: 0; z-index: 140;
-      background: radial-gradient(circle at top, #2c0f1d 0%, #090508 75%);
-      display: none; flex-direction: column; align-items: center; justify-content: space-between;
-      padding: 18px 14px 22px;
-    }
-    .moments-screen.show { display: flex; }
-    .moments-top { width: 100%; max-width: 440px; display: flex; justify-content: space-between; align-items: center; }
-    .moments-heading { color: var(--gold); font-weight: bold; font-size: 1rem; }
-    .back-btn {
-      border: 1px solid var(--gold-soft); background: rgba(255, 255, 255, 0.08);
-      color: #fff; border-radius: 999px; padding: 6px 14px; font-family: inherit; font-size: 0.82rem; cursor: pointer;
-    }
-    .slide-card {
-      width: 100%; max-width: 440px; background: #140b10; border: 1px solid var(--gold-soft);
-      border-radius: 24px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
-    }
-    .slide-art {
-      height: 245px; padding: 24px 20px; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; text-align: center;
-    }
-    .slide-icon { font-size: 3.1rem; margin-bottom: 10px; }
-    .slide-date {
-      font-size: 0.78rem; color: var(--gold); background: rgba(0, 0, 0, 0.4);
-      border: 1px solid var(--gold-soft); padding: 3px 12px; border-radius: 999px; margin-bottom: 8px;
-    }
-    .slide-title { font-size: 1.25rem; font-weight: bold; color: #fff; }
-    .slide-body { padding: 16px 18px 20px; text-align: right; }
-    .slide-quote { font-size: 0.9rem; color: #f6e3ea; line-height: 1.85; }
-    .moments-controls { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 10px; }
-    .dots { display: flex; justify-content: center; gap: 7px; }
-    .dot { width: 9px; height: 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.22); border: none; cursor: pointer; }
-    .dot.active { width: 24px; background: var(--gold); }
-    .nav-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .nav-btn {
-      border: 1px solid var(--gold-soft); background: #1d1117; color: #fff;
-      border-radius: 999px; padding: 11px 14px; font-family: inherit; font-weight: bold; cursor: pointer;
-    }
-
-    .rose-screen {
-      position: fixed; inset: 0; z-index: 150;
-      background: radial-gradient(circle at 50% 25%, #2b0915 0%, #060305 72%);
-      display: none; flex-direction: column; align-items: center; justify-content: space-between;
-      padding: 18px 14px 22px;
-    }
-    .rose-screen.show { display: flex; }
-
-    .rose-stage-box {
-      width: 100%; max-width: 430px; flex: 1; margin: 12px 0;
-      border-radius: 24px; border: 1px solid var(--gold-soft);
-      background: #050304; overflow: hidden; position: relative;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85);
-    }
-
+    .rose-canvas-wrap { position: relative; height: 270px; width: 100%; }
     canvas#roseCanvas { width: 100%; height: 100%; display: block; }
-
-    .rose-caption {
-      position: absolute; bottom: 12px; left: 12px; right: 12px; z-index: 4;
-      background: rgba(10, 4, 7, 0.82); border: 1px solid rgba(245, 201, 107, 0.35);
-      border-radius: 14px; padding: 9px 12px; text-align: center;
-      font-size: 0.84rem; color: #fff2f6; line-height: 1.6;
-      pointer-events: none;
+    .rose-band-footer {
+      padding: 13px 14px 15px;
+      background: linear-gradient(180deg, rgba(35, 8, 19, 0.92), rgba(14, 5, 10, 0.98));
+      text-align: center;
+    }
+    .rose-band-title { color: #ff9ab8; font-size: 0.98rem; font-weight: bold; margin-bottom: 4px; }
+    .rose-band-quote { color: #fff3f7; font-size: 0.85rem; line-height: 1.75; margin-bottom: 10px; }
+    .mini-btn {
+      border: 1px solid var(--gold-soft);
+      background: rgba(245, 201, 107, 0.14);
+      color: var(--gold);
+      border-radius: 999px;
+      padding: 6px 16px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: bold;
+      cursor: pointer;
     }
 
-    .rose-actions { width: 100%; max-width: 430px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .gift-confirm-btn {
-      border: none; border-radius: 999px; padding: 12px 14px;
-      background: linear-gradient(135deg, #ff3b73, #9b0d38); color: #fff;
-      font-family: inherit; font-weight: bold; cursor: pointer;
+    /* البند الثالث: سهرة اليوم */
+    .night-band {
+      background: radial-gradient(circle at top, rgba(168, 22, 62, 0.35), rgba(18, 8, 14, 0.96) 72%);
+      border: 1px solid rgba(255, 92, 141, 0.52);
+      border-radius: 22px;
+      padding: 18px 15px;
+      text-align: right;
+      box-shadow: 0 18px 46px rgba(120, 12, 42, 0.25);
+    }
+    .night-heading { color: var(--gold); font-size: 1.05rem; font-weight: bold; margin-bottom: 8px; }
+    .night-copy {
+      font-family: "Traditional Arabic", "Amiri", Georgia, serif;
+      font-size: 1.04rem;
+      color: #fff2f6;
+      line-height: 1.95;
+      white-space: pre-line;
+      margin-bottom: 12px;
+    }
+    .night-btn {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 16px;
+      background: linear-gradient(135deg, #ff3b73, #8f0c33);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: bold;
+      cursor: pointer;
     }
 
+    /* مودال القراءة الكاملة */
     .modal {
-      position: fixed; inset: 0; background: rgba(4, 2, 3, 0.82); display: none;
+      position: fixed; inset: 0; background: rgba(4, 2, 3, 0.84); display: none;
       align-items: center; justify-content: center; padding: 16px; z-index: 170;
     }
     .modal.show { display: flex; }
@@ -343,9 +418,7 @@
       border-radius: 20px; padding: 26px 20px 22px; text-align: right; color: #241814;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
     }
-
     .modal-box.kraft-modal {
-      position: relative;
       background:
         radial-gradient(circle at 50% 42%, rgba(196, 138, 122, 0.36) 0%, rgba(196, 138, 122, 0.22) 38%, rgba(203, 178, 154, 0) 70%),
         linear-gradient(175deg, #d8c4b0 0%, #ccb49d 58%, #bfa58d 100%);
@@ -353,22 +426,12 @@
       outline: 3px solid rgba(125, 54, 62, 0.24);
       color: #2c1a16;
     }
-
-    .modal-box.kraft-modal h2 {
-      color: #5b1824;
-      border-bottom: 1px dashed rgba(91, 24, 36, 0.35);
-    }
-
-    .modal-box.kraft-modal .close-btn {
-      background: #6b1d2b;
-      color: #f6eadc;
-    }
-
     .modal-box h2 {
       font-family: "Traditional Arabic", "Amiri", Georgia, serif;
       color: #3d111f; font-size: 1.25rem; line-height: 1.65;
       margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(92, 64, 34, 0.25); text-align: center;
     }
+    .modal-box.kraft-modal h2 { color: #5b1824; border-bottom: 1px dashed rgba(91, 24, 36, 0.35); }
     .modal-box p {
       font-family: "Traditional Arabic", "Amiri", Georgia, serif;
       color: #241814; font-size: 1.15rem; line-height: 1.95; white-space: pre-line; margin-bottom: 20px;
@@ -382,110 +445,110 @@
 </head>
 <body>
   <div class="app">
-    <section class="ascii-stage">
-      <div class="terminal-bar">
-        <span>anniversary.py --target 2027-01-01</span>
-        <span id="stageStatus">3</span>
-      </div>
-      <div class="canvas-wrap">
-        <canvas id="fireworksCanvas"></canvas>
-        <div class="stage-overlay" id="stageOverlay">
-          <div class="big-num" id="bigNum">3</div>
-        </div>
-      </div>
-      <button class="replay-btn" onclick="startSequence()">إعادة تشغيل العدّ والألعاب النارية ↻</button>
-    </section>
-
-    <main class="content">
-      <div class="pill">1/1/2023 ← 1/1/2027 • الذكرى الرابعة لارتباطنا</div>
-      <h1>سنة جديدة.. والذكرى الرابعة لأول «بحبك» وارتباطنا</h1>
-      <p class="subtitle">
-        من أول كلمة طلعت منك ببداية 2023 يلي صار فيها ارتباطنا، واليوم نفتح باب 2027 وإحنا سوا.
+    <!-- شاشة القفل حتى 1/1/2027 الساعة 00:00 -->
+    <section class="lock-screen" id="lockScreen">
+      <div class="lock-badge">1/1/2023 ← 1/1/2027 • الذكرى الرابعة لارتباطنا</div>
+      <div class="year-hero">2027</div>
+      <div class="lock-title">الرسالة مقفولة حتى أول دقيقة بالسنة</div>
+      <p class="lock-sub">
+        بتفتح لحالها حصراً بس تصير الساعة 12:00 منتصف الليل — احتفالاً بمرور أربع سنين على ارتباطنا من 2023 وأول «بحبك» طلعت منك.
       </p>
 
-      <div class="counter-grid">
-        <div class="counter-box"><span class="counter-num" id="yearsNum">4</span><span class="counter-label">سنوات</span></div>
-        <div class="counter-box"><span class="counter-num" id="daysNum">0</span><span class="counter-label">يوم</span></div>
-        <div class="counter-box"><span class="counter-num" id="hoursNum">00</span><span class="counter-label">ساعة</span></div>
-        <div class="counter-box"><span class="counter-num" id="minsNum">00</span><span class="counter-label">دقيقة</span></div>
+      <div class="midnight-grid">
+        <div class="m-box"><span class="m-num" id="cdHours">00</span><span class="m-lbl">ساعة</span></div>
+        <div class="m-box"><span class="m-num" id="cdMins">00</span><span class="m-lbl">دقيقة</span></div>
+        <div class="m-box"><span class="m-num" id="cdSecs">00</span><span class="m-lbl">ثانية</span></div>
       </div>
 
-      <div class="section-title">أحلى لحظاتنا هالسنين:</div>
-      <div class="tabs">
-        <button class="tab-btn active" onclick="selectMemory(0, this)">البداية</button>
-        <button class="tab-btn" onclick="selectMemory(1, this)">الضحكة</button>
-        <button class="tab-btn" onclick="selectMemory(2, this)">الاختبار</button>
-        <button class="tab-btn" onclick="selectMemory(3, this)">2027</button>
-      </div>
+      <button class="seal-btn" onclick="checkUnlockStatus()" title="مقفول حتى 12:00">🔒</button>
+      <div class="lock-hint" id="lockHint">خليكي هون... رح تفتح لحالها أول دقيقة بـ 2027.</div>
+      <button class="preview-unlock-btn" onclick="forceOpenForPreview()">معاينة ما بعد 12 (تجربة)</button>
+    </section>
 
-      <div class="memory-card" id="memoryCard"></div>
-
-      <section class="letter-showcase">
-        <div class="letter-kicker">💌 رسالة إهداء كلاسيكية</div>
-        <div class="letter-heading">إلى من أحبها في كل عام، وكأنني أحبها للمرة الأولى</div>
-        <div class="letter-preview" id="letterPreview"></div>
-        <div class="letter-actions-row">
-          <button class="open-letter-btn" onclick="openDedicatedLetter()">قراءة الرسالة كاملة</button>
-          <button class="copy-letter-btn" id="copyBtn" onclick="copyDedicatedLetter()">نسخ النص</button>
+    <!-- المحتوى الكامل بعد الفتح -->
+    <div class="unlocked-wrap" id="unlockedWrap">
+      <section class="ascii-stage">
+        <div class="terminal-bar">
+          <span>2027-01-01 00:00 • UNLOCKED</span>
+          <span id="stageStatus">4Y</span>
         </div>
+        <div class="canvas-wrap">
+          <canvas id="fireworksCanvas"></canvas>
+          <div class="stage-overlay">
+            <div class="final-badge">HAPPY NEW YEAR</div>
+            <div class="final-year">2027</div>
+            <div class="final-sub">الذكرى الرابعة لارتباطنا • أول «بحبك» 2023</div>
+          </div>
+        </div>
+        <button class="replay-btn" onclick="burstSequence()">إطلاق الألعاب النارية ↻</button>
       </section>
 
-      <section class="letter-showcase kraft-heart">
-        <div class="letter-kicker">🌹 إهداء • مستهل كل عام</div>
-        <div class="letter-heading">إهداء — إلى التي تطيب الحياة بقربها</div>
-        <div class="letter-preview" id="secondLetterPreview"></div>
-        <div class="letter-actions-row">
-          <button class="open-letter-btn" onclick="openSecondLetter()">قراءة الرسالة كاملة</button>
-          <button class="copy-letter-btn" id="copySecondBtn" onclick="copySecondLetter()">نسخ النص</button>
-        </div>
-      </section>
+      <main class="content">
+        <div class="pill">1/1/2023 ← 1/1/2027 • أربع سنين على أول «بحبك»</div>
+        <h1>فتحت أول دقيقة بـ 2027.. والذكرى الرابعة لارتباطنا</h1>
+        <p class="subtitle">
+          من أول كلمة قلتيلي ياها ببداية 2023 وصارت عهد بيناتنا، لليوم يلي عم نفتح فيه باب 2027 وإحنا سوا.
+        </p>
 
-      <div class="actions-stack">
-        <button class="rose-btn" onclick="openRoseScreen()">أول وردة بـ 2027 🌹</button>
-        <button class="gallery-btn" onclick="openMomentsScreen(0)">أهم لحظاتنا هالسنة 🎞️</button>
-      </div>
-    </main>
+        <div class="counter-grid">
+          <div class="counter-box"><span class="counter-num" id="yearsNum">4</span><span class="counter-label">سنوات</span></div>
+          <div class="counter-box"><span class="counter-num" id="daysNum">0</span><span class="counter-label">يوم</span></div>
+          <div class="counter-box"><span class="counter-num" id="hoursNum">00</span><span class="counter-label">ساعة</span></div>
+          <div class="counter-box"><span class="counter-num" id="minsNum">00</span><span class="counter-label">دقيقة</span></div>
+        </div>
+
+        <!-- البند الأول: الرسالتين -->
+        <div class="band-tag">💌 البند الأول • رسالتيكِ في أول دقيقة</div>
+
+        <section class="letter-showcase">
+          <div class="letter-kicker">الرسالة الأولى • إهداء كلاسيكي</div>
+          <div class="letter-heading">إلى من أحبها في كل عام، وكأنني أحبها للمرة الأولى</div>
+          <div class="letter-preview" id="letterPreview"></div>
+          <div class="letter-actions-row">
+            <button class="open-letter-btn" onclick="openDedicatedLetter()">قراءة الرسالة كاملة</button>
+            <button class="copy-letter-btn" id="copyBtn" onclick="copyDedicatedLetter()">نسخ النص</button>
+          </div>
+        </section>
+
+        <section class="letter-showcase kraft-heart">
+          <div class="letter-kicker">الرسالة الثانية • مستهل كل عام</div>
+          <div class="letter-heading">إهداء — إلى التي تطيب الحياة بقربها</div>
+          <div class="letter-preview" id="secondLetterPreview"></div>
+          <div class="letter-actions-row">
+            <button class="open-letter-btn" onclick="openSecondLetter()">قراءة الرسالة كاملة</button>
+            <button class="copy-letter-btn" id="copySecondBtn" onclick="copySecondLetter()">نسخ النص</button>
+          </div>
+        </section>
+
+        <!-- البند الثاني: الوردة -->
+        <div class="band-tag">🌹 البند الثاني • أول وردة بـ 2027</div>
+        <section class="rose-band">
+          <div class="rose-canvas-wrap">
+            <canvas id="roseCanvas"></canvas>
+          </div>
+          <div class="rose-band-footer">
+            <div class="rose-band-title">أول وردة بـ 2027</div>
+            <p class="rose-band-quote">
+              هاي أول وردة بتتفتح بـ 2027.. قطفتها من أول ثانية بالسنة حتى تبقى إلك وحدك قبل أي حدا وأي شي.
+            </p>
+            <button class="mini-btn" onclick="replayRoseAnim()">إعادة رسم الوردة ↻</button>
+          </div>
+        </section>
+
+        <!-- البند الثالث: سهرة اليوم -->
+        <div class="band-tag">🕯️ البند الثالث • سهرة اليوم</div>
+        <section class="night-band">
+          <div class="night-heading">لما يهدى الكون وتبقى السهرة إلنا</div>
+          <p class="night-copy" id="nightCopy"></p>
+          <button class="night-btn" onclick="triggerNightSpark()">أشعل سهرة 2027 🥂</button>
+        </section>
+      </main>
+    </div>
   </div>
-
-  <section class="rose-screen" id="roseScreen">
-    <div class="moments-top">
-      <div class="moments-heading">أول وردة بـ 2027</div>
-      <button class="back-btn" onclick="closeRoseScreen()">رجوع ✕</button>
-    </div>
-
-    <div class="rose-stage-box">
-      <canvas id="roseCanvas"></canvas>
-      <div class="rose-caption" id="roseCaption">
-        أول وردة بـ 2027 محفوظة إلك وحدك.
-      </div>
-    </div>
-
-    <div class="rose-actions">
-      <button class="nav-btn" onclick="replayRoseAnim()">إعادة الرسم ↻</button>
-      <button class="gift-confirm-btn" onclick="sendFirstRose()">أهديها الوردة 🌹</button>
-    </div>
-  </section>
-
-  <section class="moments-screen" id="momentsScreen">
-    <div class="moments-top">
-      <div class="moments-heading">أهم لحظاتنا هالسنة</div>
-      <button class="back-btn" onclick="closeMomentsScreen()">رجوع ✕</button>
-    </div>
-
-    <div class="slide-card" id="slideCard"></div>
-
-    <div class="moments-controls">
-      <div class="dots" id="dotsWrap"></div>
-      <div class="nav-row">
-        <button class="nav-btn" onclick="prevMoment()">→ السابقة</button>
-        <button class="nav-btn" onclick="nextMoment()">التالية ←</button>
-      </div>
-    </div>
-  </section>
 
   <div class="modal" id="modal" onclick="closeModal()">
     <div class="modal-box" id="modalBox" onclick="event.stopPropagation()">
-      <h2 id="modalTitle">إلى من أحبها في كل عام، وكأنني أحبها للمرة الأولى</h2>
+      <h2 id="modalTitle"></h2>
       <p id="modalBody"></p>
       <div class="modal-center">
         <button class="close-btn" onclick="closeModal()">أحبكِ 🤍</button>
@@ -494,6 +557,9 @@
   </div>
 
   <script>
+    var targetMidnight = new Date(2027, 0, 1, 0, 0, 0);
+    var previewUnlocked = false;
+
     var dedicatedLetterTitle = "إلى من أحبها في كل عام، وكأنني أحبها للمرة الأولى";
     var dedicatedLetterText =
       "إلى الإنسانة التي لا أجد للكلمات قدرةً على وصف مكانتها في قلبي، ها نحن على أعتاب عام جديد، ولا أمنية تسكن قلبي أعظم من أن تبقي معي، أن تظلّ عيناكِ موطني، وصوتكِ طمأنينتي، وقربكِ أجمل ما تهبني إياه الحياة. أحبّكِ حبًّا لا يُقاس بعدد الأيام، ولا تحدّه المسافات، ولا تُنقص منه تقلّبات الزمان. أحبّكِ كما لو أنكِ الشيء الوحيد الذي أحسنت الحياة اختياره لي، وكأنّ كلّ ما مضى من عمري كان طريقًا يقودني إليكِ.\n\n" +
@@ -523,110 +589,112 @@
       "فكلّ عام وأنتِ قرّة عيني، وسرور نفسي، وأحبّ أمنيات العمر إلى قلبي،\n" +
       "وكلّ عامٍ ولي من الحياة حظّ رفقتكِ، ونعيم محبّتكِ، ودفء قربكِ.";
 
+    var nightText =
+      "الليلة مو مثل أي ليلة.. أربع سنين مرّوا من أول «بحبك» بـ 2023، واليوم ما بدي كلام رسمي، بدي سهرة دافية بتحرق الوقت وتقرّب المسافات.\n\n" +
+      "بدي صوتكِ يقرب أكثر، ونظراتكِ يلي بتفقدني توازني، وهمسة ما بتنعاد إلا لما نكون سوا بعيد عن كل الدنيا.. لو كنتِ قدامي هاللحظة، ما كنت خليت بيننا ولا نفس واحد.";
+
     document.getElementById("letterPreview").textContent = dedicatedLetterText;
     document.getElementById("secondLetterPreview").textContent = secondLetterText;
+    document.getElementById("nightCopy").textContent = nightText;
+
+    function pad(n) { return n < 10 ? "0" + n : "" + n; }
+
+    function revealUnlocked() {
+      document.getElementById("lockScreen").style.display = "none";
+      document.getElementById("unlockedWrap").classList.add("show");
+      resizeCanvas();
+      burstSequence();
+      replayRoseAnim();
+      if (!roseRaf) drawRoseFrame();
+    }
+
+    function checkUnlockStatus() {
+      if (new Date() >= targetMidnight || previewUnlocked) {
+        revealUnlocked();
+      } else {
+        document.getElementById("lockHint").textContent = "لسا ما صارت 12:00.. القفل ما بيفك إلا بأول دقيقة بـ 2027.";
+      }
+    }
+
+    function forceOpenForPreview() {
+      previewUnlocked = true;
+      revealUnlocked();
+    }
+
+    function tickMidnight() {
+      var now = new Date();
+      var rem = targetMidnight - now;
+      if (rem <= 0 || previewUnlocked) {
+        revealUnlocked();
+        return;
+      }
+      var totalSecs = Math.floor(rem / 1000);
+      document.getElementById("cdHours").textContent = pad(Math.floor(totalSecs / 3600));
+      document.getElementById("cdMins").textContent = pad(Math.floor((totalSecs % 3600) / 60));
+      document.getElementById("cdSecs").textContent = pad(totalSecs % 60);
+    }
+
+    function updateRelationshipCounter() {
+      var startDate = new Date(2023, 0, 1, 0, 0, 0);
+      var now = new Date();
+      var diff = Math.max(0, now - startDate);
+      var totalHours = Math.floor(diff / 3600000);
+      document.getElementById("yearsNum").textContent = now >= targetMidnight ? 4 : 3;
+      document.getElementById("daysNum").textContent = Math.floor(totalHours / 24);
+      document.getElementById("hoursNum").textContent = pad(totalHours % 24);
+      document.getElementById("minsNum").textContent = pad(Math.floor(diff / 60000) % 60);
+    }
 
     function openDedicatedLetter() {
-      var box = document.getElementById("modalBox");
-      box.classList.remove("kraft-modal");
+      document.getElementById("modalBox").classList.remove("kraft-modal");
       document.getElementById("modalTitle").textContent = dedicatedLetterTitle;
       document.getElementById("modalBody").textContent = dedicatedLetterText;
       document.getElementById("modal").classList.add("show");
     }
 
     function openSecondLetter() {
-      var box = document.getElementById("modalBox");
-      box.classList.add("kraft-modal");
+      document.getElementById("modalBox").classList.add("kraft-modal");
       document.getElementById("modalTitle").textContent = secondLetterTitle;
       document.getElementById("modalBody").textContent = secondLetterText;
       document.getElementById("modal").classList.add("show");
     }
 
     function copyDedicatedLetter() {
-      var full = dedicatedLetterTitle + "\n\n" + dedicatedLetterText;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(full).then(function() {
+        navigator.clipboard.writeText(dedicatedLetterTitle + "\n\n" + dedicatedLetterText).then(function() {
           document.getElementById("copyBtn").textContent = "تم النسخ ✓";
         }).catch(function() {});
       }
     }
 
     function copySecondLetter() {
-      var full = secondLetterTitle + "\n\n" + secondLetterText;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(full).then(function() {
+        navigator.clipboard.writeText(secondLetterTitle + "\n\n" + secondLetterText).then(function() {
           document.getElementById("copySecondBtn").textContent = "تم النسخ ✓";
         }).catch(function() {});
       }
     }
 
-    var memories = [
-      { year: "1 / 1 / 2023", title: "أول مرة قلتيلي بحبك", icon: "🕯️", bg: "radial-gradient(circle at top, #6b1432 0%, #1c0811 82%)", text: "اللحظة يلي انكتب فيها أول سطر حقيقي بيناتنا، ومن يومها صارت كل بداية سنة إلها طعم تاني." },
-      { year: "2024 — سهرة وقهوة", title: "تفاصيلنا الصغيرة والضحكات", icon: "☕", bg: "radial-gradient(circle at top, #6b4416 0%, #1a1109 82%)", text: "المكالمات الطويلة، المزح يلي بلا سبب، والرسائل يلي كانت تهوّن أثقل الأيام." },
-      { year: "2025 — 2026 — عهد وبقاء", title: "إننا بقينا سوا رغم كل شي", icon: "🌹", bg: "radial-gradient(circle at top, #4c1338 0%, #140712 82%)", text: "مو بس الأيام السهلة بتحكي، أكتر شي حلو إننا عرفنا نرجع نختار بعض بكل مرة." },
-      { year: "1 / 1 / 2027 — الذكرى الرابعة", title: "الذكرى الرابعة وبداية فصل جديد", icon: "🥂", bg: "radial-gradient(circle at top, #174b38 0%, #091712 82%)", text: "أربع سنين مرّوا، ولسا عندي نفس اللهفة لأشوف شو مخبيتنا هالسنة الجديدة سوا." }
-    ];
-
-    var currentSlide = 0;
-
-    function selectMemory(idx, btn) {
-      currentSlide = idx; var m = memories[idx];
-      document.getElementById("memoryCard").innerHTML =
-        '<div class="memory-year">' + m.year + '</div>' +
-        '<div class="memory-heading">' + m.title + '</div>' +
-        '<div class="memory-text">' + m.text + '</div>';
-      document.querySelectorAll(".tab-btn").forEach(function(b) { b.classList.remove("active"); });
-      if (btn) btn.classList.add("active");
-    }
-
-    function renderSlide() {
-      var m = memories[currentSlide];
-      document.getElementById("slideCard").innerHTML =
-        '<div class="slide-art" style="background:' + m.bg + ';">' +
-          '<div class="slide-icon">' + m.icon + '</div>' +
-          '<div class="slide-date">' + m.year + '</div>' +
-          '<div class="slide-title">' + m.title + '</div>' +
-        '</div>' +
-        '<div class="slide-body"><div class="slide-quote">' + m.text + '</div></div>';
-      var dotsHtml = "";
-      for (var i = 0; i < memories.length; i++) {
-        dotsHtml += '<button class="dot ' + (i === currentSlide ? "active" : "") + '" onclick="goMoment(' + i + ')"></button>';
-      }
-      document.getElementById("dotsWrap").innerHTML = dotsHtml;
-    }
-
-    function openMomentsScreen(idx) { currentSlide = typeof idx === "number" ? idx : currentSlide; renderSlide(); document.getElementById("momentsScreen").classList.add("show"); }
-    function closeMomentsScreen() { document.getElementById("momentsScreen").classList.remove("show"); }
-    function goMoment(idx) { currentSlide = (idx + memories.length) % memories.length; renderSlide(); }
-    function nextMoment() { goMoment(currentSlide + 1); }
-    function prevMoment() { goMoment(currentSlide - 1); }
-
     function closeModal() { document.getElementById("modal").classList.remove("show"); }
-    function pad(n) { return n < 10 ? "0" + n : "" + n; }
 
-    function updateCounter() {
-      var startDate = new Date(2023, 0, 1, 0, 0, 0);
-      var anniv4 = new Date(2027, 0, 1, 0, 0, 0);
-      var now = new Date();
-      var diff = Math.max(0, now - startDate);
-      var totalHours = Math.floor(diff / 3600000);
-      var days = Math.floor(totalHours / 24);
-      var years = now >= anniv4 ? 4 : 3;
-
-      document.getElementById("yearsNum").textContent = years;
-      document.getElementById("daysNum").textContent = days;
-      document.getElementById("hoursNum").textContent = pad(totalHours % 24);
-      document.getElementById("minsNum").textContent = pad(Math.floor(diff / 60000) % 60);
+    function triggerNightSpark() {
+      burstSequence();
+      document.getElementById("modalBox").classList.remove("kraft-modal");
+      document.getElementById("modalTitle").textContent = "سهرة 2027 • بيني وبينك";
+      document.getElementById("modalBody").textContent =
+        nightText + "\n\nكل عام وأنتِ أول حضن وأجمل شهوة حياة بـ 2027.";
+      document.getElementById("modal").classList.add("show");
     }
 
+    /* ألعاب نارية */
     var canvas = document.getElementById("fireworksCanvas");
     var ctx = canvas.getContext("2d");
-    var timers = [], isFinal = false, sparks = [];
+    var sparks = [];
 
     function resizeCanvas() {
       var rect = canvas.getBoundingClientRect();
       var w = rect.width || canvas.parentElement.clientWidth || 360;
-      var h = rect.height || canvas.parentElement.clientHeight || 225;
+      var h = rect.height || canvas.parentElement.clientHeight || 210;
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
@@ -636,51 +704,30 @@
     function burst(cx, cy, color, count) {
       for (var i = 0; i < count; i++) {
         var angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-        var speed = 1.1 + Math.random() * 2.9;
-        sparks.push({ x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, r: 1.4 + Math.random() * 1.8, life: 45 + Math.random() * 28, maxLife: 73, color: color });
+        var speed = 1.2 + Math.random() * 2.8;
+        sparks.push({ x: cx, y: cy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, r: 1.5 + Math.random() * 1.8, life: 48 + Math.random() * 24, maxLife: 72, color: color });
       }
     }
 
-    function setOverlayNumber(num) {
-      isFinal = false;
-      document.getElementById("stageStatus").textContent = num;
-      document.getElementById("stageOverlay").innerHTML = '<div class="big-num">' + num + '</div>';
-    }
-
-    function setOverlayFinal() {
-      isFinal = true;
-      document.getElementById("stageStatus").textContent = "2027 • 4Y";
-      document.getElementById("stageOverlay").innerHTML =
-        '<div class="final-badge">HAPPY NEW YEAR</div>' +
-        '<div class="final-year">2027</div>' +
-        '<div class="final-sub">الذكرى الرابعة لارتباطنا • 1/1/2023</div>';
-    }
-
-    function startSequence() {
-      timers.forEach(function(id) { clearTimeout(id); });
-      timers = [];
-      resizeCanvas();
-      var w = canvas.clientWidth || 360, h = canvas.clientHeight || 225;
-      setOverlayNumber("3"); burst(w * 0.5, h * 0.5, "#f5c96b", 32);
-      timers.push(setTimeout(function() { setOverlayNumber("2"); burst(w * 0.3, h * 0.45, "#ff5c8d", 36); }, 550));
-      timers.push(setTimeout(function() { setOverlayNumber("1"); burst(w * 0.7, h * 0.45, "#f5c96b", 40); }, 1100));
-      timers.push(setTimeout(function() {
-        setOverlayFinal();
-        burst(w * 0.5, h * 0.45, "#f5c96b", 64);
-        burst(w * 0.22, h * 0.35, "#ff5c8d", 36);
-        burst(w * 0.78, h * 0.35, "#ffe4a8", 36);
-      }, 1650));
+    function burstSequence() {
+      var w = canvas.clientWidth || 360, h = canvas.clientHeight || 210;
+      burst(w * 0.5, h * 0.45, "#f5c96b", 56);
+      burst(w * 0.25, h * 0.35, "#ff5c8d", 36);
+      burst(w * 0.75, h * 0.35, "#ffe4a8", 36);
     }
 
     function renderFireworks() {
-      var w = canvas.clientWidth || 360, h = canvas.clientHeight || 225;
-      ctx.fillStyle = "rgba(4, 3, 4, 0.24)"; ctx.fillRect(0, 0, w, h);
-      if (isFinal && Math.random() < 0.065) {
-        burst(w * (0.18 + Math.random() * 0.64), h * (0.2 + Math.random() * 0.5), Math.random() > 0.45 ? "#f5c96b" : "#ff5c8d", 28);
+      var w = canvas.clientWidth || 360, h = canvas.clientHeight || 210;
+      ctx.fillStyle = "rgba(4, 3, 4, 0.24)";
+      ctx.fillRect(0, 0, w, h);
+      if (Math.random() < 0.06) {
+        burst(w * (0.2 + Math.random() * 0.6), h * (0.2 + Math.random() * 0.48), Math.random() > 0.45 ? "#f5c96b" : "#ff5c8d", 26);
       }
       for (var i = sparks.length - 1; i >= 0; i--) {
-        var s = sparks[i]; s.x += s.vx; s.y += s.vy; s.vy += 0.032; s.life--;
-        ctx.globalAlpha = Math.max(0, s.life / s.maxLife); ctx.fillStyle = s.color;
+        var s = sparks[i];
+        s.x += s.vx; s.y += s.vy; s.vy += 0.032; s.life--;
+        ctx.globalAlpha = Math.max(0, s.life / s.maxLife);
+        ctx.fillStyle = s.color;
         ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
         if (s.life <= 0) sparks.splice(i, 1);
       }
@@ -688,6 +735,7 @@
       requestAnimationFrame(renderFireworks);
     }
 
+    /* الوردة المتحركة */
     var roseCanvas = document.getElementById("roseCanvas");
     var rctx = roseCanvas.getContext("2d");
     var roseProgress = 0, roseRaf = null, petals = [];
@@ -695,7 +743,7 @@
     function resizeRoseCanvas() {
       var rect = roseCanvas.getBoundingClientRect();
       var w = rect.width || roseCanvas.parentElement.clientWidth || 360;
-      var h = rect.height || roseCanvas.parentElement.clientHeight || 420;
+      var h = rect.height || roseCanvas.parentElement.clientHeight || 270;
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       roseCanvas.width = Math.round(w * dpr);
       roseCanvas.height = Math.round(h * dpr);
@@ -706,79 +754,53 @@
       petals = [];
       for (var i = 0; i < 18; i++) {
         petals.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: 3 + Math.random() * 4,
-          vy: 0.5 + Math.random() * 0.9,
-          vx: (Math.random() - 0.5) * 0.7,
-          rot: Math.random() * Math.PI * 2,
-          vr: (Math.random() - 0.5) * 0.04,
-          alpha: 0.35 + Math.random() * 0.45
+          x: Math.random() * w, y: Math.random() * h,
+          r: 3 + Math.random() * 3.5, vy: 0.5 + Math.random() * 0.8,
+          vx: (Math.random() - 0.5) * 0.6, rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.04, alpha: 0.35 + Math.random() * 0.45
         });
       }
     }
 
     function drawRoseFrame() {
-      var w = roseCanvas.clientWidth || 360;
-      var h = roseCanvas.clientHeight || 420;
+      var w = roseCanvas.clientWidth || 360, h = roseCanvas.clientHeight || 270;
       rctx.clearRect(0, 0, w, h);
-
-      var bg = rctx.createRadialGradient(w * 0.5, h * 0.42, 10, w * 0.5, h * 0.45, h * 0.65);
-      bg.addColorStop(0, "#3b0c1d");
-      bg.addColorStop(0.6, "#14060b");
-      bg.addColorStop(1, "#050304");
-      rctx.fillStyle = bg;
-      rctx.fillRect(0, 0, w, h);
+      var bg = rctx.createRadialGradient(w * 0.5, h * 0.45, 10, w * 0.5, h * 0.5, h * 0.7);
+      bg.addColorStop(0, "#3b0c1d"); bg.addColorStop(0.65, "#14060b"); bg.addColorStop(1, "#050304");
+      rctx.fillStyle = bg; rctx.fillRect(0, 0, w, h);
 
       roseProgress = Math.min(1, roseProgress + 0.022);
-      var cx = w * 0.5;
-      var baseY = h * 0.78;
-      var headY = h * 0.42;
+      var cx = w * 0.5, baseY = h * 0.86, headY = h * 0.42;
 
       for (var i = 0; i < petals.length; i++) {
         var p = petals[i];
-        p.y += p.vy;
-        p.x += p.vx + Math.sin(p.y * 0.02) * 0.35;
-        p.rot += p.vr;
+        p.y += p.vy; p.x += p.vx + Math.sin(p.y * 0.02) * 0.35; p.rot += p.vr;
         if (p.y > h + 12) { p.y = -12; p.x = Math.random() * w; }
-        rctx.save();
-        rctx.translate(p.x, p.y);
-        rctx.rotate(p.rot);
-        rctx.globalAlpha = p.alpha;
-        rctx.fillStyle = "#ff5c8d";
-        rctx.beginPath();
-        rctx.ellipse(0, 0, p.r * 1.3, p.r * 0.7, 0, 0, Math.PI * 2);
-        rctx.fill();
+        rctx.save(); rctx.translate(p.x, p.y); rctx.rotate(p.rot); rctx.globalAlpha = p.alpha;
+        rctx.fillStyle = "#ff5c8d"; rctx.beginPath(); rctx.ellipse(0, 0, p.r * 1.3, p.r * 0.7, 0, 0, Math.PI * 2); rctx.fill();
         rctx.restore();
       }
 
       var stemP = Math.min(1, roseProgress * 2.2);
       rctx.save();
-      rctx.strokeStyle = "#2f855a";
-      rctx.lineWidth = 6;
-      rctx.lineCap = "round";
-      rctx.beginPath();
-      rctx.moveTo(cx, baseY);
-      rctx.quadraticCurveTo(cx - 10, (baseY + headY) * 0.5, cx, headY + (baseY - headY) * (1 - stemP));
+      rctx.strokeStyle = "#2f855a"; rctx.lineWidth = 6; rctx.lineCap = "round";
+      rctx.beginPath(); rctx.moveTo(cx, baseY);
+      rctx.quadraticCurveTo(cx - 8, (baseY + headY) * 0.5, cx, headY + (baseY - headY) * (1 - stemP));
       rctx.stroke();
 
       if (roseProgress > 0.3) {
         var leafS = Math.min(1, (roseProgress - 0.3) / 0.35);
         rctx.fillStyle = "#276749";
-        rctx.beginPath();
-        rctx.ellipse(cx - 26 * leafS, baseY - 58, 22 * leafS, 9 * leafS, -0.45, 0, Math.PI * 2);
-        rctx.fill();
-        rctx.beginPath();
-        rctx.ellipse(cx + 26 * leafS, baseY - 78, 22 * leafS, 9 * leafS, 0.45, 0, Math.PI * 2);
-        rctx.fill();
+        rctx.beginPath(); rctx.ellipse(cx - 24 * leafS, baseY - 40, 20 * leafS, 8 * leafS, -0.45, 0, Math.PI * 2); rctx.fill();
+        rctx.beginPath(); rctx.ellipse(cx + 24 * leafS, baseY - 54, 20 * leafS, 8 * leafS, 0.45, 0, Math.PI * 2); rctx.fill();
       }
 
       if (roseProgress > 0.35) {
         var layers = [
-          { r: 54, count: 8, color: "#9b0d38", start: 0.35 },
-          { r: 38, count: 7, color: "#d61c4e", start: 0.52 },
-          { r: 23, count: 6, color: "#ff4d7d", start: 0.68 },
-          { r: 11, count: 5, color: "#ff9ab8", start: 0.82 }
+          { r: 48, count: 8, color: "#9b0d38", start: 0.35 },
+          { r: 34, count: 7, color: "#d61c4e", start: 0.52 },
+          { r: 21, count: 6, color: "#ff4d7d", start: 0.68 },
+          { r: 10, count: 5, color: "#ff9ab8", start: 0.82 }
         ];
         for (var l = 0; l < layers.length; l++) {
           var ly = layers[l];
@@ -789,51 +811,29 @@
             var px = cx + Math.cos(ang) * ly.r * 0.55 * lp;
             var py = headY + Math.sin(ang) * ly.r * 0.55 * lp;
             rctx.fillStyle = ly.color;
-            rctx.beginPath();
-            rctx.arc(px, py, ly.r * 0.52 * lp, 0, Math.PI * 2);
-            rctx.fill();
+            rctx.beginPath(); rctx.arc(px, py, ly.r * 0.52 * lp, 0, Math.PI * 2); rctx.fill();
           }
         }
       }
       rctx.restore();
-
       roseRaf = requestAnimationFrame(drawRoseFrame);
     }
 
     function replayRoseAnim() {
       roseProgress = 0;
       resizeRoseCanvas();
-      initPetals(roseCanvas.clientWidth || 360, roseCanvas.clientHeight || 420);
-    }
-
-    function openRoseScreen() {
-      document.getElementById("roseScreen").classList.add("show");
-      replayRoseAnim();
-      if (!roseRaf) drawRoseFrame();
-    }
-
-    function closeRoseScreen() {
-      document.getElementById("roseScreen").classList.remove("show");
-      if (roseRaf) {
-        cancelAnimationFrame(roseRaf);
-        roseRaf = null;
-      }
-    }
-
-    function sendFirstRose() {
-      document.getElementById("roseCaption").textContent = "تم إهداء أول وردة بـ 2027 🌹 — ذكرى رابعة ما بتتنسي.";
-      openSecondLetter();
+      initPetals(roseCanvas.clientWidth || 360, roseCanvas.clientHeight || 270);
     }
 
     window.addEventListener("resize", function() {
       resizeCanvas();
-      if (document.getElementById("roseScreen").classList.contains("show")) resizeRoseCanvas();
+      resizeRoseCanvas();
     });
-    resizeCanvas();
-    selectMemory(0, document.querySelector(".tab-btn"));
-    updateCounter();
-    setInterval(updateCounter, 30000);
-    startSequence();
+
+    updateRelationshipCounter();
+    tickMidnight();
+    setInterval(tickMidnight, 1000);
+    setInterval(updateRelationshipCounter, 30000);
     renderFireworks();
   </script>
 </body>
